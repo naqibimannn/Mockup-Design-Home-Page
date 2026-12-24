@@ -3,10 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#032278">
   <title>eStamp.my — Complete Homepage &amp; New User Stamp Preview</title>
+  <link rel="dns-prefetch" href="https://fonts.googleapis.com">
+  <link rel="dns-prefetch" href="https://fonts.gstatic.com">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <noscript><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet"></noscript>
   <style>
     :root {
       --white: #FFFFFF;
@@ -482,6 +486,56 @@
     .lang-opt[aria-selected="true"] { background: #EFF6FF; font-weight: 700; color: #0339B8; }
     .flag { width: 18px; height: 12px; border-radius: 2px; flex: none; display: inline-block; border: 1px solid rgba(0, 0, 0, .08); }
 
+    /* Header Documents Dropdown (minimalist 4x2 mega-menu + hover auto-open) */
+    .nav-dd { position: static; display: inline-flex; align-items: center; }
+    .nav-dd-btn { display: inline-flex; align-items: center; gap: 5px; padding: 28px 0; margin: -22px 0; border: 0; background: transparent; font: inherit; font-size: inherit; font-weight: inherit; color: inherit; cursor: pointer; transition: color .15s ease; }
+    .nav-dd-btn:hover, .nav-dd.open .nav-dd-btn { color: var(--orange-ink); }
+    .nav-dd-btn .chev { width: 14px; height: 14px; stroke: currentColor; fill: none; stroke-width: 2.2; transition: transform .16s ease; }
+    .nav-dd.open .nav-dd-btn .chev { transform: rotate(180deg); }
+    .nav-dd-menu { position: absolute; left: 0; right: 0; top: 100%; width: 100%; background: var(--white); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); box-shadow: 0 14px 32px rgba(2, 17, 61, .07); padding: 18px 0 22px; display: none; z-index: 70; }
+    .nav-dd.open .nav-dd-menu { display: block; animation: navDdFade .15s ease-out; }
+    @keyframes navDdFade { from { opacity: 0; transform: translateY(-3px); } to { opacity: 1; transform: translateY(0); } }
+    .nav-dd-inner { max-width: 1200px; margin: 0 auto; padding: 0 36px; }
+    .nav-dd-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-bottom: 10px; margin-bottom: 10px; border-bottom: 1px solid var(--line); }
+    .nav-dd-head span { font-size: 10.5px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #0339B8; }
+    .nav-dd-head small { font-size: 12px; color: var(--body-ink); }
+    .nav-dd-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px 16px; margin: 0 -12px; }
+    .nav-dd-menu .nav-dd-item { display: flex; flex-direction: column; gap: 2px; padding: 10px 12px; border-radius: 8px; border: 0; background: transparent; text-decoration: none; white-space: normal; cursor: pointer; transition: background .14s ease; }
+    .nav-dd-top { display: flex; align-items: center; gap: 8px; }
+    .nav-dd-item strong { font-family: var(--display); font-size: 14px; font-weight: 600; color: var(--charcoal); line-height: 1.3; transition: color .14s ease; }
+    .nav-dd-arr { display: none; }
+    .nav-dd-item small { font-size: 12px; font-weight: 400; color: var(--body-ink); line-height: 1.35; }
+    .nav-dd-menu .nav-dd-item:hover, .nav-dd-menu .nav-dd-item:focus-visible { background: #EFF6FF; }
+    .nav-dd-menu .nav-dd-item:hover strong, .nav-dd-menu .nav-dd-item:focus-visible strong { color: #0339B8; }
+    :root[data-theme="dark"] .nav-dd-menu { background: var(--white); border-color: var(--line); box-shadow: 0 16px 36px rgba(0, 0, 0, .4); }
+    :root[data-theme="dark"] .nav-dd-head span { color: #8EC5FF; }
+    :root[data-theme="dark"] .nav-dd-menu .nav-dd-item { background: transparent; border: 0; }
+    :root[data-theme="dark"] .nav-dd-menu .nav-dd-item:hover, :root[data-theme="dark"] .nav-dd-menu .nav-dd-item:focus-visible { background: rgba(59, 130, 246, .14); }
+    :root[data-theme="dark"] .nav-dd-menu .nav-dd-item:hover strong, :root[data-theme="dark"] .nav-dd-menu .nav-dd-item:focus-visible strong { color: #8EC5FF; }
+    .skip-link { position: absolute; left: -9999px; top: 8px; z-index: 9999; padding: 10px 16px; border-radius: 8px; background: #032278; color: #FFFFFF; font-size: 13.5px; font-weight: 700; text-decoration: none; box-shadow: 0 6px 20px rgba(2,17,61,.25); }
+    .skip-link:focus { left: 14px; }
+    .wa-float { position: fixed; right: 20px; bottom: 20px; z-index: 45; display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 999px; background: #032278; color: #FFFFFF; border: 1px solid rgba(147,197,253,.35); font-size: 13px; font-weight: 700; box-shadow: 0 8px 24px rgba(2,17,61,.22); text-decoration: none; transition: background .15s ease, transform .15s ease; }
+    .wa-float:hover { background: #0059FF; transform: translateY(-2px); }
+    .wa-float svg { width: 17px; height: 17px; flex: none; }
+    @media (max-width: 640px) { .wa-float { right: 14px; bottom: 14px; padding: 9px 13px; font-size: 12.5px; } }
+    @media print { .wa-float, .skip-link { display: none !important; } }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; } }
+    .burger { display: none; width: 38px; height: 38px; border: 1px solid var(--line); border-radius: 8px; background: var(--white); color: var(--charcoal); align-items: center; justify-content: center; cursor: pointer; }
+    .burger svg { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 2; }
+    .mnav { display: none; flex-direction: column; padding: 12px 20px 18px; border-top: 1px solid var(--line); background: var(--white); gap: 4px; }
+    .mnav.open { display: flex; }
+    .mnav > a { padding: 10px 0; font-weight: 600; font-size: 15px; border-bottom: 1px solid var(--line); cursor: pointer; }
+    .mnav-docs { border-bottom: 1px solid var(--line); padding: 6px 0; }
+    .mnav-docs summary { cursor: pointer; list-style: none; font-weight: 600; font-size: 15px; padding: 8px 0; display: flex; align-items: center; justify-content: space-between; color: var(--charcoal); }
+    .mnav-docs summary::-webkit-details-marker { display: none; }
+    .mnav-docs summary::after { content: "▾"; font-size: 13px; color: var(--body-ink); }
+    .mnav-docs-list { display: grid; gap: 4px; padding: 4px 0 8px 10px; }
+    .mnav-docs-list a { display: flex; flex-direction: column; gap: 1px; padding: 7px 10px; border-radius: 7px; cursor: pointer; }
+    .mnav-docs-list a:hover { background: var(--light-grey); }
+    .mnav-docs-list a strong { font-size: 13.5px; font-weight: 600; color: var(--charcoal); }
+    .mnav-docs-list a small { font-size: 11.5px; color: var(--body-ink); }
+    @media (max-width: 960px) { .burger { display: inline-flex; } }
+
     /* Subpages inside single HTML */
     .sub-page { display: none; }
     .sub-page.active { display: block; }
@@ -505,6 +559,8 @@
     .trk-stage.done .trk-stage-dot { background: var(--blue-gradient); border-color: var(--blue-mid); color: #FFFFFF; }
     .trk-stage.active .trk-stage-dot { background: var(--white); border: 2px solid var(--blue-bright); color: var(--blue-bright); box-shadow: 0 0 0 4px rgba(0, 89, 255, .14); }
     .login-wrap { min-height: calc(100vh - 200px); display: flex; align-items: center; justify-content: center; padding: 56px 20px; }
+    body.hide-chrome header, body.hide-chrome footer { display: none; }
+    body.hide-chrome .login-wrap { min-height: 100vh; }
     .login-card { width: 100%; max-width: 440px; background: var(--white); border: 1px solid var(--line); border-radius: 14px; padding: 34px 32px; box-shadow: 10px 12px 0 var(--light-grey); }
     .ref-card { background: var(--white); border: 1px solid var(--line); border-radius: 12px; padding: 28px; margin-bottom: 72px; }
     .ref-card h2 { font-size: 22px; margin: 0 0 22px; }
@@ -595,15 +651,94 @@
       .wrap { padding: 0 20px; }
       .stamp-workspace { padding: 20px 14px 48px; }
     }
+
+    /* Document Guide Sub-Pages (esetem.my layout + NI Studio V3 theme) */
+    .dg-hero { padding: 52px 0 58px; border-bottom: 1px solid var(--line); }
+    .dg-hero-grid { display: grid; grid-template-columns: 1.08fr .92fr; gap: 52px; align-items: center; }
+    .dg-hero h1 { font-size: clamp(30px, 3.4vw, 44px); line-height: 1.12; letter-spacing: -.025em; margin: 0 0 16px; }
+    .dg-hero .lead { max-width: 54ch; margin-bottom: 24px; }
+    .dg-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
+    .dg-crumb { display: flex; align-items: center; gap: 8px; font-size: 12.5px; color: var(--body-ink); margin-bottom: 14px; }
+    .dg-crumb a { color: var(--orange-ink); cursor: pointer; font-weight: 600; }
+    .dg-calc-card { border-radius: 14px; background: var(--white); border: 1px solid var(--line); box-shadow: 10px 12px 0 var(--light-grey); overflow: hidden; }
+    .dg-calc-hd { background: #032278; color: #FFFFFF; padding: 16px 22px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .dg-calc-hd strong { font-family: var(--display); font-size: 13px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #FFFFFF; }
+    .dg-calc-hd span { font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #93C5FD; }
+    .dg-calc-body { padding: 22px; display: grid; gap: 16px; }
+    .dg-lbl { display: block; font-size: 12.5px; font-weight: 700; color: var(--charcoal); margin-bottom: 6px; }
+    .dg-pills { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; }
+    .dg-pill { padding: 9px 8px; border-radius: 7px; border: 1px solid var(--line-strong); background: var(--white); color: var(--charcoal); font: inherit; font-size: 12.5px; font-weight: 600; cursor: pointer; text-align: center; transition: all .15s ease; }
+    .dg-pill:hover { border-color: #0059FF; background: #EFF6FF; color: #0339B8; }
+    .dg-pill.active { background: #032278; border-color: #032278; color: #FFFFFF; }
+    .dg-stepper { display: grid; grid-template-columns: 44px 1fr 44px; border: 1px solid var(--line-strong); border-radius: 8px; overflow: hidden; background: var(--white); }
+    .dg-stepper button { border: 0; background: var(--light-grey); color: var(--charcoal); font-size: 18px; font-weight: 700; cursor: pointer; }
+    .dg-stepper button:hover { background: #DBEAFE; color: #032278; }
+    .dg-stepper input { border: 0; text-align: center; font: inherit; font-size: 16px; font-weight: 700; color: var(--charcoal); background: transparent; padding: 9px 4px; outline: none; }
+    .dg-breakdown { border: 1px solid var(--line); border-radius: 10px; background: var(--light-grey); overflow: hidden; }
+    .dg-b-row { display: flex; justify-content: space-between; gap: 12px; padding: 11px 16px; font-size: 13.5px; color: var(--body-ink); border-bottom: 1px solid var(--line); }
+    .dg-b-row strong { color: var(--charcoal); font-variant-numeric: tabular-nums; }
+    .dg-b-total { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 14px 16px; background: #032278; color: #FFFFFF; }
+    .dg-b-total span { font-size: 13px; font-weight: 600; color: #DBEAFE; }
+    .dg-b-total strong { font-family: var(--display); font-size: 22px; font-weight: 800; color: #FFFFFF; font-variant-numeric: tabular-nums; }
+    .dg-sec { padding: 62px 0; border-bottom: 1px solid var(--line); }
+    .dg-cost-grid { display: grid; grid-template-columns: 1.2fr .8fr; gap: 28px; margin-top: 24px; align-items: start; }
+    .dg-table-wrap { border: 1px solid var(--line); border-radius: 10px; overflow-x: auto; background: var(--white); }
+    .dg-table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+    .dg-table th, .dg-table td { padding: 13px 16px; text-align: left; border-bottom: 1px solid var(--line); }
+    .dg-table th { background: var(--light-grey); font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--body-ink); }
+    .dg-table tr:last-child td { border-bottom: 0; }
+    .dg-table td strong { color: var(--charcoal); font-variant-numeric: tabular-nums; }
+    .dg-rate-card { border: 1px solid var(--line); border-radius: 10px; background: var(--white); overflow: hidden; }
+    .dg-rate-hd { padding: 15px 18px; background: var(--light-grey); border-bottom: 1px solid var(--line); font-family: var(--display); font-size: 15.5px; font-weight: 700; color: var(--charcoal); }
+    .dg-rate-row { display: flex; justify-content: space-between; gap: 12px; padding: 11px 18px; border-bottom: 1px solid var(--line); font-size: 13px; color: var(--body-ink); }
+    .dg-rate-row strong { color: var(--charcoal); text-align: right; }
+    .dg-rate-note { padding: 12px 18px; background: #EFF6FF; border-top: 1px solid #BFDBFE; font-size: 12px; line-height: 1.5; color: #1E3A8A; }
+    .dg-two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-top: 10px; }
+    .dg-box { border: 1px solid var(--line); border-radius: 10px; background: var(--white); padding: 26px; }
+    .dg-box h2 { font-size: 21px; margin-bottom: 16px; }
+    .dg-checklist { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+    .dg-checklist li { display: grid; grid-template-columns: 22px 1fr; gap: 10px; align-items: start; font-size: 14px; color: var(--body-ink); line-height: 1.5; }
+    .dg-checklist svg { width: 18px; height: 18px; color: #0059FF; margin-top: 2px; }
+    .dg-steps { list-style: none; margin: 0; padding: 0; display: grid; }
+    .dg-steps li { display: grid; grid-template-columns: 36px 1fr; gap: 12px; padding: 13px 0; border-bottom: 1px solid var(--line); }
+    .dg-steps li:first-child { padding-top: 0; }
+    .dg-steps li:last-child { border-bottom: 0; padding-bottom: 0; }
+    .dg-step-n { font-size: 12px; font-weight: 800; color: #0059FF; padding-top: 2px; }
+    .dg-steps strong { display: block; font-size: 14.5px; color: var(--charcoal); margin-bottom: 2px; }
+    .dg-steps span { font-size: 13.5px; color: var(--body-ink); line-height: 1.5; }
+    .dg-bulk-card { border-radius: 12px; background: #032278; color: #FFFFFF; padding: 34px 36px; display: flex; justify-content: space-between; align-items: center; gap: 28px; flex-wrap: wrap; }
+    .dg-bulk-card h2 { color: #FFFFFF; font-size: clamp(22px, 2.4vw, 28px); margin: 0 0 8px; }
+    .dg-bulk-card p { color: #DBEAFE; margin: 0; max-width: 56ch; font-size: 14.5px; }
+    .dg-bulk-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+    .dg-bulk-btn { background: #FFFFFF; color: #032278; border: 1px solid #FFFFFF; }
+    .dg-bulk-btn:hover { background: #EFF6FF; }
+    .dg-bulk-ghost { background: transparent; color: #FFFFFF; border: 1px solid rgba(255,255,255,.35); }
+    .dg-bulk-ghost:hover { background: rgba(255,255,255,.10); }
+    .dg-other-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; margin-top: 22px; }
+    .dg-other-link { display: flex; flex-direction: column; gap: 3px; padding: 15px 17px; border: 1px solid var(--line); border-radius: 9px; background: var(--white); text-decoration: none; cursor: pointer; transition: border-color .15s, background .15s; }
+    .dg-other-link strong { font-size: 14px; font-weight: 700; color: var(--charcoal); }
+    .dg-other-link small { font-size: 12px; color: var(--body-ink); }
+    .dg-other-link:hover { border-color: #0059FF; background: #EFF6FF; }
+    .dg-other-link:hover strong { color: #0339B8; }
+    .dg-cta-band { padding: 60px 0; text-align: center; }
+    .dg-cta-band h2 { font-size: clamp(24px, 2.8vw, 34px); margin-bottom: 10px; }
+    .dg-cta-band p { max-width: 54ch; margin: 0 auto 22px; color: var(--body-ink); }
+    .dg-cta-actions { display: inline-flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
+    :root[data-theme="dark"] .dg-calc-card { box-shadow: 10px 12px 0 rgba(0,0,0,.25); }
+    :root[data-theme="dark"] .dg-rate-note { background: rgba(59,130,246,.14); border-top-color: rgba(96,165,250,.3); color: #BFDBFE; }
+    :root[data-theme="dark"] .dg-pill:hover, :root[data-theme="dark"] .dg-other-link:hover { background: rgba(59,130,246,.14); border-color: #3B82F6; }
+    :root[data-theme="dark"] .dg-pill:hover, :root[data-theme="dark"] .dg-other-link:hover strong { color: #8EC5FF; }
+    @media (max-width: 960px) { .dg-hero-grid, .dg-cost-grid, .dg-two-col { grid-template-columns: 1fr; gap: 24px; } .dg-bulk-card { padding: 26px 22px; } }
   </style>
 </head>
 <body>
+  <a href="#top" class="skip-link">Skip to main content</a>
   <div class="site-texture" aria-hidden="true"></div>
 
   <!-- ================= VIEW 1: HOMEPAGE ================= -->
   <div id="view-home">
     <header>
-      <nav>
+      <nav aria-label="Primary navigation">
         <div class="wrap">
           <a class="logo" onclick="showView('home')">
             <svg class="logo-mark" viewBox="0 0 26 32" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2L4 17h9l-2 13 11-15h-9l2-13z"/></svg>
@@ -611,6 +746,30 @@
           </a>
           <div class="links">
             <a class="active" data-nav="home" onclick="showView('home')">Pay Stamp Duty</a>
+            <div class="nav-dd" id="nav-docs-dd">
+              <button type="button" class="nav-dd-btn" id="nav-docs-btn" aria-haspopup="true" aria-expanded="false">
+                <span>Documents</span>
+                <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+              </button>
+              <div class="nav-dd-menu" id="nav-docs-menu" role="menu" aria-label="Stamp by document">
+                <div class="nav-dd-inner">
+                  <div class="nav-dd-head">
+                    <span>Stamp by document</span>
+                    <small>Official LHDN e-Duty Stamp &middot; Stamp Act 1949</small>
+                  </div>
+                  <div class="nav-dd-grid">
+                    <a class="nav-dd-item" role="menuitem" onclick="document.getElementById('nav-docs-dd').classList.remove('open'); openDocumentPage('tenancy-agreement')"><span class="nav-dd-top"><strong>Tenancy Agreement</strong><span class="nav-dd-arr" aria-hidden="true">&rarr;</span></span><small>Based on rent and term</small></a>
+                    <a class="nav-dd-item" role="menuitem" onclick="document.getElementById('nav-docs-dd').classList.remove('open'); openDocumentPage('security-bond')"><span class="nav-dd-top"><strong>Security Bond</strong><span class="nav-dd-arr" aria-hidden="true">&rarr;</span></span><small>For Immigration and others</small></a>
+                    <a class="nav-dd-item" role="menuitem" onclick="document.getElementById('nav-docs-dd').classList.remove('open'); openDocumentPage('employment-contract')"><span class="nav-dd-top"><strong>Employment Contract</strong><span class="nav-dd-arr" aria-hidden="true">&rarr;</span></span><small>RM10 duty</small></a>
+                    <a class="nav-dd-item" role="menuitem" onclick="document.getElementById('nav-docs-dd').classList.remove('open'); openDocumentPage('statutory-declaration')"><span class="nav-dd-top"><strong>Statutory Declaration</strong><span class="nav-dd-arr" aria-hidden="true">&rarr;</span></span><small>RM10 duty</small></a>
+                    <a class="nav-dd-item" role="menuitem" onclick="document.getElementById('nav-docs-dd').classList.remove('open'); openDocumentPage('service-agreement')"><span class="nav-dd-top"><strong>Service Agreement</strong><span class="nav-dd-arr" aria-hidden="true">&rarr;</span></span><small>Based on the contract value</small></a>
+                    <a class="nav-dd-item" role="menuitem" onclick="document.getElementById('nav-docs-dd').classList.remove('open'); openDocumentPage('loan-agreement')"><span class="nav-dd-top"><strong>Loan Agreement</strong><span class="nav-dd-arr" aria-hidden="true">&rarr;</span></span><small>Based on the loan amount</small></a>
+                    <a class="nav-dd-item" role="menuitem" onclick="document.getElementById('nav-docs-dd').classList.remove('open'); openDocumentPage('letter-of-undertaking')"><span class="nav-dd-top"><strong>Letter of Undertaking</strong><span class="nav-dd-arr" aria-hidden="true">&rarr;</span></span><small>RM10 duty</small></a>
+                    <a class="nav-dd-item" role="menuitem" onclick="document.getElementById('nav-docs-dd').classList.remove('open'); openDocumentPage('nda')"><span class="nav-dd-top"><strong>NDA</strong><span class="nav-dd-arr" aria-hidden="true">&rarr;</span></span><small>RM10 duty</small></a>
+                  </div>
+                </div>
+              </div>
+            </div>
             <a data-nav="calculator" onclick="showView('calculator')">Stamp Duty Calculator</a>
             <a data-nav="about" onclick="showView('about')">About eStamp</a>
             <a data-nav="help" onclick="showView('help')">Help Center</a>
@@ -638,12 +797,34 @@
               <svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
             </button>
             <button type="button" class="btn primary sm" onclick="showView('login')">Log In</button>
+            <button type="button" class="burger" id="demo-burger" aria-label="Open menu" aria-expanded="false" onclick="var m=document.getElementById('demo-mnav'); var o=m.classList.toggle('open'); this.setAttribute('aria-expanded', String(o));">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+            </button>
           </div>
         </div>
       </nav>
+      <div class="mnav" id="demo-mnav">
+        <a onclick="document.getElementById('demo-mnav').classList.remove('open'); showView('home')">Pay Stamp Duty</a>
+        <details class="mnav-docs">
+          <summary>Documents</summary>
+          <div class="mnav-docs-list">
+            <a onclick="document.getElementById('demo-mnav').classList.remove('open'); openDocumentPage('tenancy-agreement')"><strong>Tenancy Agreement</strong><small>Based on rent and term</small></a>
+            <a onclick="document.getElementById('demo-mnav').classList.remove('open'); openDocumentPage('security-bond')"><strong>Security Bond</strong><small>For Immigration and others</small></a>
+            <a onclick="document.getElementById('demo-mnav').classList.remove('open'); openDocumentPage('employment-contract')"><strong>Employment Contract</strong><small>RM10 duty</small></a>
+            <a onclick="document.getElementById('demo-mnav').classList.remove('open'); openDocumentPage('statutory-declaration')"><strong>Statutory Declaration</strong><small>RM10 duty</small></a>
+            <a onclick="document.getElementById('demo-mnav').classList.remove('open'); openDocumentPage('service-agreement')"><strong>Service Agreement</strong><small>Based on the contract value</small></a>
+            <a onclick="document.getElementById('demo-mnav').classList.remove('open'); openDocumentPage('loan-agreement')"><strong>Loan Agreement</strong><small>Based on the loan amount</small></a>
+            <a onclick="document.getElementById('demo-mnav').classList.remove('open'); openDocumentPage('letter-of-undertaking')"><strong>Letter of Undertaking</strong><small>RM10 duty</small></a>
+            <a onclick="document.getElementById('demo-mnav').classList.remove('open'); openDocumentPage('nda')"><strong>NDA</strong><small>RM10 duty</small></a>
+          </div>
+        </details>
+        <a onclick="document.getElementById('demo-mnav').classList.remove('open'); showView('calculator')">Stamp Duty Calculator</a>
+        <a onclick="document.getElementById('demo-mnav').classList.remove('open'); showView('about')">About eStamp</a>
+        <a onclick="document.getElementById('demo-mnav').classList.remove('open'); showView('help')">Help Center</a>
+      </div>
     </header>
 
-    <main id="top">
+    <main id="top" tabindex="-1">
       <!-- Hero -->
       <div class="hero">
         <div class="wrap">
@@ -1976,6 +2157,9 @@
       </section>
     </main>
 
+    <!-- SUBPAGE: DOCUMENT GUIDE PAGES (esetem.my layout + NI Studio V3 theme) -->
+    <div class="sub-page" id="page-document"></div>
+
     <!-- SUBPAGE: STAMP DUTY CALCULATOR -->
     <div class="sub-page" id="page-calculator">
       <div class="page-head">
@@ -2288,10 +2472,10 @@
     <div class="sub-page" id="page-login">
       <div class="login-wrap">
         <div class="login-card">
-          <div class="logo" style="margin-bottom:18px;">
+          <a class="logo" onclick="showView('home')" style="margin-bottom:18px;cursor:pointer;">
             <svg class="logo-mark" viewBox="0 0 26 32" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M15 2L4 17h9l-2 13 11-15h-9l2-13z"/></svg>
             <span class="logo-text"><span class="brand-title"><span class="le">e</span>Stamp</span><span class="brand-sub">DIGITAL STAMPING</span></span>
-          </div>
+          </a>
           <h1 style="font-size:24px;margin-bottom:6px;">Log In to User Panel</h1>
           <p class="sub" style="margin-bottom:20px;">Sign in to track your stamping orders and download stamp slips.</p>
           <div class="field"><label class="field-lbl">Email address</label><div class="input-group plain"><input type="email" placeholder="name@example.com"></div></div>
@@ -2349,6 +2533,10 @@
         </div>
       </div>
     </footer>
+    <a class="wa-float" href="https://wa.me/60194589417?text=Hi%20eStamp%2C%20I%20need%20help%20with%20document%20stamping." target="_blank" rel="noopener noreferrer" aria-label="Chat with eStamp on WhatsApp">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/></svg>
+      <span>Need Help?</span>
+    </a>
   </div>
 
   <!-- ================= VIEW 2: NEW USER STAMP WIZARD ================= -->
@@ -2977,6 +3165,7 @@
 
     function showView(name) {
       var isStamp = name === "stamp";
+      document.body.classList.toggle("hide-chrome", name === "login");
       document.getElementById("view-home").style.display = isStamp ? "none" : "block";
       document.getElementById("view-stamp").style.display = isStamp ? "block" : "none";
       if (!isStamp) {
@@ -2998,6 +3187,107 @@
       if (!no || !em) { alert("Please enter both Tracking / Order Number and Email."); return; }
       document.getElementById("demo-trk-title").textContent = "Tracking #" + no.replace(/^#/, "") + " · Tenancy Agreement";
       document.getElementById("demo-trk-result").style.display = "block";
+    }
+
+var DOC_PAGES = {"tenancy-agreement":{"slug":"tenancy-agreement","type":"sewa","name":"Tenancy Agreement","nav_sub":"Based on rent and term","seo_title":"Online Stamping for Tenancy Agreement (LHDN) | eStamp.my","seo_description":"Stamp your Malaysian tenancy agreement online with LHDN. Calculate stamp duty instantly by monthly rent and rental period, upload PDF, pay securely, and receive your official e-Duty Stamp slip.","eyebrow":"AD VALOREM · STAMP ACT 1949","h1":"Online Stamping for Your Tenancy Agreement, No Counter Visit","lead":"Upload your signed residential or commercial tenancy agreement, see the exact LHDN stamp duty calculated by rent and tenure, and receive your official stamp certificate by email.","calc_mode":"tenancy","default_amount":1500,"amount_label":"Monthly Rental (RM)","unit_label":"Tenancy Agreement","cost_heading":"How Much Does It Cost to Stamp a Tenancy Agreement","cost_intro":"Stamp duty is calculated per RM250 (or part thereof) of annual rent, based on the lease period. Our flat processing fee is RM50.00 per agreement.","cost_headers":["Monthly rent (1 yr)","LHDN stamp duty","Processing fee","Total payable"],"cost_rows":[["RM 1,000 / month","RM 48.00","RM 50.00","RM 98.00"],["RM 1,500 / month","RM 72.00","RM 50.00","RM 122.00"],["RM 2,500 / month","RM 120.00","RM 50.00","RM 170.00"],["RM 4,000 / month","RM 192.00","RM 50.00","RM 242.00"]],"rate_card_title":"Duty Rate by Rental Period","rate_card_rows":[["Lease period ≤ 1 year","RM1 per RM250 annual rent"],["Lease period > 1 to ≤ 3 years","RM3 per RM250 annual rent"],["Lease period > 3 years","RM5 per RM250 annual rent"],["Processing fee","RM 50.00 / agreement"],["Additional certified copy","RM 10.00 / copy"]],"rate_card_note":"Must be stamped within 30 days of execution in Malaysia to avoid LHDN late stamping penalties (RM50/10% within 3 months, or RM100/20% after 3 months).","prepare_items":["Signed and dated tenancy agreement (both landlord and tenant signatures visible).","Full names and NRIC / Passport / SSM numbers of landlord and tenant.","Exact monthly rental amount, deposit, and tenancy start & end dates.","Complete property address as stated in the agreement."],"steps":[["01","Upload Your Agreement","Select Tenancy Agreement, enter monthly rent and signing date, and upload your signed file."],["02","Review Exact Duty","See LHDN stamp duty, RM50 processing fee, and any late penalty upfront before paying."],["03","Pay Online or Express","Pay via FPX/card (Standard 1–3 working days) or bank transfer receipt (Express 2 hours)."],["04","Receive Stamp Slip","Official LHDN e-Duty Stamp certificate and receipt are emailed and stored for 7 years."]],"faqs":[{"q":"How is Tenancy Agreement stamp duty calculated in Malaysia?","a":"Under the Stamp Act 1949, duty is charged per RM250 (or part thereof) of annual rental: RM1 for leases up to 1 year, RM3 for 1 to 3 years, and RM5 for more than 3 years."},{"q":"Do both landlord and tenant need to sign before stamping?","a":"Yes. The agreement must be fully signed and dated by both parties and clearly legible before submission to LHDN."},{"q":"What is the deadline to stamp a tenancy agreement?","a":"It must be stamped within 30 days from the date signed in Malaysia (or 30 days after receipt in Malaysia if signed overseas)."},{"q":"What if my tenancy agreement is past 30 days?","a":"Late stamping incurs an LHDN penalty: (a) RM50.00 or 10% of the stamp duty, whichever is higher, within 3 months after the deadline; or (b) RM100.00 or 20% of the stamp duty after 3 months."},{"q":"How much do extra stamped copies cost?","a":"Each additional certified duplicate copy is RM10.00, which you can select during the review step before payment."},{"q":"How long does it take to receive my stamp certificate?","a":"Standard processing takes 1–3 working days. Optional Express Stamping delivers within 2 hours after payment verification during operating hours."}]},"security-bond":{"slug":"security-bond","type":"bon","name":"Security Bond","nav_sub":"For Immigration and others","seo_title":"Stamp a Security Bond or Personal Bond Online (LHDN) | eStamp.my","seo_description":"Stamp your Malaysian Immigration security bond, student personal bond, or general bond online for RM30.00 total (RM10 LHDN stamp duty + RM20 processing fee).","eyebrow":"FIXED DUTY · RM10 LHDN","h1":"Stamp a Security Bond or Personal Bond Online","lead":"Fast online LHDN stamping for Immigration security bonds, student personal bonds, and employment bonds — flat RM30.00 all-in per bond (RM10 stamp duty + RM20 processing fee).","calc_mode":"fixed","default_amount":0,"amount_label":"Number of bonds","unit_label":"Security Bond","cost_heading":"How Much Duty for Your Bond","cost_intro":"Most Immigration, study, and personal bonds carry a fixed RM10.00 LHDN stamp duty. Performance or loan-linked bonds may be assessed ad valorem by LHDN.","cost_headers":["Bond type","Common usage","LHDN stamp duty","Total (with fee)"],"cost_rows":[["Immigration Security Bond","Foreign worker / dependent pass","RM 10.00","RM 30.00"],["Personal Bond","Student / expatriate pass","RM 10.00","RM 30.00"],["Training / Employment Bond","Staff scholarship or training","RM 10.00","RM 30.00"],["Performance / Loan Bond","Construction or financing","Assessed by amount","Contact support"]],"rate_card_title":"Cost for One RM10 Bond","rate_card_rows":[["LHDN stamp duty","RM 10.00"],["Processing fee","RM 20.00"],["Total payable","RM 30.00"],["Additional certified copy","RM 10.00 / copy"]],"rate_card_note":"Must be stamped within 30 days of execution. Late stamping incurs RM50/10% (within 3 months) or RM100/20% (after 3 months).","prepare_items":["Complete signed and dated bond document (clear scan or PDF).","Full name and NRIC / Passport number of the guarantor / sponsor and applicant.","Reference or employer/institution details as printed in the bond form.","Any supporting pages or witnesses’ signatures attached to the bond."],"steps":[["01","Upload Your Bond","Select Security Bond, enter the signing date, and upload your signed bond file."],["02","Confirm Flat Total","Verify RM10.00 stamp duty + RM20.00 processing fee (plus any late penalty if overdue)."],["03","Complete Payment","Pay online via FPX/card or upload a bank transfer receipt for Express priority."],["04","Download Stamp Slip","Receive your official LHDN e-Duty Stamp certificate via email and your User Panel."]],"faqs":[{"q":"How much does it cost to stamp an Immigration Security Bond?","a":"For standard fixed-duty bonds, the total is RM30.00 per document: RM10.00 LHDN stamp duty plus RM20.00 eStamp processing fee."},{"q":"Can I stamp multiple employee security bonds in one order?","a":"Yes. Enable Extra Order in Step 1 to add unlimited bond documents and pay once in a single combined checkout."},{"q":"Is the stamp certificate accepted by Malaysian Immigration (JIM)?","a":"Yes. You receive the official LHDN e-Duty Stamp certificate verifiable directly on the LHDN STAMPS portal."},{"q":"What if my bond is already signed more than 30 days ago?","a":"LHDN late stamping penalties apply automatically based on how overdue the document is (RM50/10% within 3 months or RM100/20% after 3 months)."},{"q":"What if I have a performance bond with a contract value?","a":"Performance or loan bonds with monetary security may be assessed ad valorem. Please contact our support team on WhatsApp before submitting."}]},"employment-contract":{"slug":"employment-contract","type":"pekerjaan","name":"Employment Contract","nav_sub":"RM10 duty","seo_title":"Stamp an Employment Contract Online (LHDN) | eStamp.my","seo_description":"Stamp Malaysian employment contracts and offer letters online with LHDN for RM30.00 total (RM10 stamp duty + RM20 processing fee). Bulk Extra Order supported.","eyebrow":"FIXED DUTY · RM10 LHDN","h1":"Stamp an Employment Contract Online","lead":"Keep your HR records compliant by stamping offer letters and employment agreements online — RM30.00 all-in per contract (RM10 stamp duty + RM20 processing fee).","calc_mode":"fixed","default_amount":0,"amount_label":"Number of contracts","unit_label":"Employment Contract","cost_heading":"Which Employment Contracts Need Stamping","cost_intro":"Fixed-duty employment contracts carry RM10.00 LHDN stamp duty. Use the table below as a general reference for stamping scope and flat pricing.","cost_headers":["Contract type","Typical scope","LHDN stamp duty","Total (with fee)"],"cost_rows":[["Permanent Employment","Full-time staff agreement","RM 10.00","RM 30.00"],["Fixed-Term Contract","Project or annual renewal","RM 10.00","RM 30.00"],["Part-Time / Probation","Signed letter of appointment","RM 10.00","RM 30.00"],["Duplicate Copy","Extra stamped copy for HR/staff","RM 10.00 / copy","+ RM 10.00"]],"rate_card_title":"Cost for One Contract","rate_card_rows":[["LHDN stamp duty","RM 10.00"],["Processing fee","RM 20.00"],["Total payable","RM 30.00"],["Additional certified copy","RM 10.00 / copy"]],"rate_card_note":"Submit within 30 days of execution to avoid late stamping penalties. HR teams stamping 10+ contracts/month can request bulk corporate rates.","prepare_items":["Fully signed and dated employment contract or offer letter.","Company legal name and SSM registration number.","Employee full name and NRIC / Passport number.","Clear PDF, DOC, DOCX, JPG, or PNG file (max 10 MB)."],"steps":[["01","Upload Contract","Choose Employment Contract, pick the signing date, and upload the signed document."],["02","Batch Extra Orders","Need to stamp multiple staff contracts? Add them together in one combined payment."],["03","Pay Online","Complete checkout via FPX/card or upload a transfer receipt for Express priority."],["04","Receive Certificates","Download official LHDN stamp slips for both company and employee records anytime."]],"faqs":[{"q":"How much does it cost to stamp one employment contract?","a":"RM30.00 total per contract (RM10.00 LHDN stamp duty + RM20.00 processing fee). Each extra certified copy is RM10.00."},{"q":"Can HR stamp multiple employees’ contracts in one checkout?","a":"Yes. Tick Extra Order on Step 1 to add multiple employment contracts and pay once with a single consolidated invoice."},{"q":"Does an e-signed employment contract qualify for stamping?","a":"Yes, provided both employer and employee signatures and the execution date are clearly shown in the uploaded document."},{"q":"What happens if the contract was signed more than 30 days ago?","a":"LHDN late stamping penalties apply (RM50/10% within 3 months after deadline, or RM100/20% after 3 months)."},{"q":"Can my company get an LHDN e-Invoice for HR claims?","a":"Yes. Log in to your User Panel after payment to request a MyInvois e-Invoice before the end of the order month."}]},"statutory-declaration":{"slug":"statutory-declaration","type":"akuan","name":"Statutory Declaration","nav_sub":"RM10 duty","seo_title":"Stamp a Statutory Declaration Online (LHDN) | eStamp.my","seo_description":"Stamp Malaysian statutory declarations (Surat Akuan Sumpah) online with LHDN for RM30.00 all-in (RM10 stamp duty + RM20 processing fee).","eyebrow":"FIXED DUTY · RM10 LHDN","h1":"Stamp a Statutory Declaration Online","lead":"Get your signed and commissioned Statutory Declaration (Surat Akuan Sumpah) stamped online with LHDN — RM30.00 flat per document.","calc_mode":"fixed","default_amount":0,"amount_label":"Number of declarations","unit_label":"Statutory Declaration","cost_heading":"Cost to Stamp a Statutory Declaration","cost_intro":"Statutory Declarations are subject to a fixed RM10.00 LHDN stamp duty under the Stamp Act 1949.","cost_headers":["Document type","Required execution","LHDN stamp duty","Total (with fee)"],"cost_rows":[["Individual Declaration","Signed before Commissioner for Oaths","RM 10.00","RM 30.00"],["Company / Director SD","Signed with company details","RM 10.00","RM 30.00"],["Supporting Annexure","Attached to main declaration","RM 10.00 / doc","RM 30.00"],["Extra Certified Copy","Additional stamped duplicate","RM 10.00 / copy","+ RM 10.00"]],"rate_card_title":"Cost for One Declaration","rate_card_rows":[["LHDN stamp duty","RM 10.00"],["Processing fee","RM 20.00"],["Total payable","RM 30.00"],["Additional certified copy","RM 10.00 / copy"]],"rate_card_note":"Ensure the Commissioner for Oaths chop, signature, and date are clearly legible before uploading.","prepare_items":["Signed Statutory Declaration endorsed by a Commissioner for Oaths.","Clear date of execution matching the Commissioner’s stamp.","Full name and NRIC / Passport number of the declarant.","Complete PDF/JPG/PNG scan including all annexures (max 10 MB)."],"steps":[["01","Upload Declaration","Select Statutory Declaration, enter the date signed, and upload your clear scan."],["02","Review RM30 Total","Confirm RM10 stamp duty + RM20 processing fee and any optional extra copies."],["03","Make Payment","Pay online via FPX/card (Standard) or bank transfer receipt (Express 2 hours)."],["04","Get Stamp Slip","Official LHDN e-Duty Stamp certificate delivered to your email and User Panel."]],"faqs":[{"q":"Do I need to visit a Commissioner for Oaths before stamping?","a":"Yes. Your Statutory Declaration should be properly signed and affirmed before uploading for LHDN stamping."},{"q":"How much is the total fee for stamping a Statutory Declaration?","a":"RM30.00 total per document (RM10.00 LHDN stamp duty + RM20.00 processing fee)."},{"q":"How fast is processing?","a":"Standard turnaround is 1–3 working days. Optional Express Stamping completes within 2 hours after payment verification."},{"q":"What if the scan is blurry or missing a page?","a":"Our team flags it inside your User Panel so you can re-upload the complete legible file directly without losing your order."},{"q":"Are my private declarations kept confidential?","a":"Yes. Uploaded documents are encrypted in transit and stored securely in a restricted 7-year digital vault."}]},"service-agreement":{"slug":"service-agreement","type":"perkhidmatan","name":"Service Agreement","nav_sub":"Based on the contract value","seo_title":"Online Stamping for Service Agreement (LHDN) | eStamp.my","seo_description":"Stamp your Malaysian service, consultancy, or vendor agreement online with LHDN. Duty calculated automatically at 0.1% of contract value + RM50 processing fee.","eyebrow":"AD VALOREM · 0.1% RATE","h1":"Stamp a Service Agreement Online","lead":"Upload your service, consultancy, maintenance, or vendor contract. Stamp duty is calculated automatically at RM1 per RM1,000 (0.1%) of the contract value with upfront pricing.","calc_mode":"service","default_amount":50000,"amount_label":"Contract Value (RM)","unit_label":"Service Agreement","cost_heading":"How Much Does It Cost to Stamp a Service Agreement","cost_intro":"Service agreements are calculated at 0.1% of the total contract value (RM1 per RM1,000), plus our RM50.00 processing fee.","cost_headers":["Contract value","LHDN stamp duty (0.1%)","Processing fee","Total payable"],"cost_rows":[["RM 10,000","RM 10.00","RM 50.00","RM 60.00"],["RM 50,000","RM 50.00","RM 50.00","RM 100.00"],["RM 100,000","RM 100.00","RM 50.00","RM 150.00"],["RM 250,000","RM 250.00","RM 50.00","RM 300.00"]],"rate_card_title":"Service Agreement Rate Summary","rate_card_rows":[["LHDN stamp duty rate","0.1% (RM1 per RM1,000)"],["Processing fee","RM 50.00 / agreement"],["Additional certified copy","RM 10.00 / copy"],["Standard turnaround","1–3 working days"]],"rate_card_note":"Must be stamped within 30 days of execution. Final stamp duty is subject to LHDN assessment based on your agreement clauses.","prepare_items":["Fully signed and dated service or vendor agreement.","Total contract value clearly stated in the agreement or schedule.","Company SSM / NRIC details of both service provider and client.","Complete PDF/DOC/DOCX/JPG/PNG file including fee schedules (max 10 MB)."],"steps":[["01","Upload Agreement","Select Service Agreement, enter the contract value and signing date, and upload the file."],["02","Review Calculation","Check the 0.1% LHDN duty, RM50 processing fee, and any late penalty before paying."],["03","Pay Online or Express","Complete checkout via FPX/card or submit a transfer receipt for 2-hour Express queue."],["04","Download Stamp Slip","Official LHDN stamp certificate and invoice/e-Invoice ready in your User Panel."]],"faqs":[{"q":"What is the LHDN stamp duty rate for a Service Agreement?","a":"Service agreements are calculated at 0.1% (RM1 per RM1,000) of the total contract value, plus a RM50.00 processing fee on eStamp.my."},{"q":"What if LHDN assesses a slightly different final duty?","a":"If LHDN requires a top-up adjustment, we notify you in your User Panel with the official assessment note so you can settle the exact balance seamlessly."},{"q":"Can my company claim the fee with an LHDN e-Invoice?","a":"Yes. After payment, request a MyInvois e-Invoice directly inside your User Panel before the end of the order month."},{"q":"Do you support corporate bulk submissions?","a":"Yes. Agencies, vendors, and procurement teams can add multiple agreements in one checkout or contact us for special corporate rates."},{"q":"What is the deadline to stamp a service contract?","a":"Within 30 days of signing in Malaysia (or 30 days of receipt in Malaysia if signed abroad)."}]},"loan-agreement":{"slug":"loan-agreement","type":"pinjaman","name":"Loan Agreement","nav_sub":"Based on the loan amount","seo_title":"Online Stamping for Loan Agreement (LHDN) | eStamp.my","seo_description":"Stamp your Malaysian personal, director, or business loan agreement online with LHDN. Stamp duty calculated at 0.5% (RM5 per RM1,000) + RM50 processing fee.","eyebrow":"AD VALOREM · 0.5% RATE","h1":"Stamp a Loan Agreement Online","lead":"Fast, accurate online LHDN stamping for personal, corporate, and shareholder loan agreements — duty calculated at 0.5% (RM5 per RM1,000) of the loan amount.","calc_mode":"loan","default_amount":100000,"amount_label":"Loan Amount (RM)","unit_label":"Loan Agreement","cost_heading":"How Much Does It Cost to Stamp a Loan Agreement","cost_intro":"Under the Stamp Act 1949, standard loan agreements are charged at 0.5% of the loan principal, plus our RM50.00 processing fee.","cost_headers":["Loan amount","LHDN stamp duty (0.5%)","Processing fee","Total payable"],"cost_rows":[["RM 20,000","RM 100.00","RM 50.00","RM 150.00"],["RM 50,000","RM 250.00","RM 50.00","RM 300.00"],["RM 100,000","RM 500.00","RM 50.00","RM 550.00"],["RM 250,000","RM 1,250.00","RM 50.00","RM 1,300.00"]],"rate_card_title":"Loan Agreement Rate Summary","rate_card_rows":[["LHDN stamp duty rate","0.5% (RM5 per RM1,000)"],["Processing fee","RM 50.00 / agreement"],["Additional certified copy","RM 10.00 / copy"],["Standard turnaround","1–3 working days"]],"rate_card_note":"Late stamping beyond 30 days incurs RM50/10% (within 3 months after deadline) or RM100/20% (after 3 months).","prepare_items":["Fully signed and dated loan agreement between lender and borrower.","Exact principal loan amount stated in the agreement.","Full names and NRIC / Passport / SSM details of both parties.","Complete legible document scan including repayment schedules (max 10 MB)."],"steps":[["01","Upload Loan Agreement","Select Loan Agreement, enter the loan amount and signing date, and upload your file."],["02","Verify 0.5% Duty","Review the automatic stamp duty calculation, processing fee, and any late penalty."],["03","Pay Online or Express","Pay via FPX/card (Standard) or bank transfer receipt (Express 2 hours)."],["04","Receive Stamp Slip","Official LHDN e-Duty Stamp certificate delivered to your email and User Panel."]],"faqs":[{"q":"What is the stamp duty rate for a Loan Agreement in Malaysia?","a":"Standard loan agreements are charged at 0.5% (RM5 per RM1,000) of the principal loan amount, plus a RM50.00 processing fee."},{"q":"Can I stamp a friendly loan or director/shareholder loan agreement?","a":"Yes. Signed personal, friendly, director, and corporate loan agreements can all be submitted online."},{"q":"How is the late penalty calculated on a loan agreement?","a":"Because duty is higher on larger loans, penalties are RM50 or 10% (whichever is higher) within 3 months after the 30-day deadline, or RM100 or 20% after 3 months."},{"q":"Are loan documents kept confidential?","a":"Yes. All uploaded loan agreements are encrypted and shared strictly with LHDN for stamping."},{"q":"How quickly can I get my stamped certificate?","a":"Standard processing takes 1–3 working days. Optional Express Stamping delivers within 2 hours after payment verification."}]},"letter-of-undertaking":{"slug":"letter-of-undertaking","type":"akujanji","name":"Letter of Undertaking","nav_sub":"RM10 duty","seo_title":"Stamp a Letter of Undertaking & Indemnity Online (LHDN) | eStamp.my","seo_description":"Stamp your Malaysian Letter of Undertaking and Indemnity (Surat Aku Janji) online with LHDN for RM30.00 total (RM10 stamp duty + RM20 processing fee).","eyebrow":"FIXED DUTY · RM10 LHDN","h1":"Stamp a Letter of Undertaking Online","lead":"Get your Letter of Undertaking or Indemnity (Surat Aku Janji) stamped online with LHDN — RM30.00 flat all-in (RM10 stamp duty + RM20 processing fee).","calc_mode":"fixed","default_amount":0,"amount_label":"Number of letters","unit_label":"Letter of Undertaking","cost_heading":"Cost to Stamp a Letter of Undertaking","cost_intro":"Standard Letters of Undertaking and Indemnity attract a fixed RM10.00 LHDN stamp duty.","cost_headers":["Document type","Typical purpose","LHDN stamp duty","Total (with fee)"],"cost_rows":[["Letter of Undertaking","Bank, developer, or agency","RM 10.00","RM 30.00"],["Letter of Indemnity","Lost document / shipment / release","RM 10.00","RM 30.00"],["Combined LOU & Indemnity","Standard single instrument","RM 10.00","RM 30.00"],["Extra Certified Copy","Additional stamped copy","RM 10.00 / copy","+ RM 10.00"]],"rate_card_title":"Cost for One Letter","rate_card_rows":[["LHDN stamp duty","RM 10.00"],["Processing fee","RM 20.00"],["Total payable","RM 30.00"],["Additional certified copy","RM 10.00 / copy"]],"rate_card_note":"Must be stamped within 30 days of execution to avoid LHDN late penalties.","prepare_items":["Signed and dated Letter of Undertaking / Indemnity.","Full name and NRIC / Passport / SSM details of the issuing party.","Recipient details (bank, landlord, developer, or company) clearly visible.","Clear PDF, DOC, DOCX, JPG, or PNG scan (max 10 MB)."],"steps":[["01","Upload Letter","Select Letter of Undertaking and Indemnity, pick the signing date, and upload your file."],["02","Confirm Flat Fee","Review RM10 stamp duty + RM20 processing fee and select extra copies if needed."],["03","Pay Online or Express","Pay via FPX/card or upload a bank transfer receipt for 2-hour Express turnaround."],["04","Download Stamp Slip","Official LHDN stamp certificate emailed immediately once endorsed."]],"faqs":[{"q":"How much does it cost to stamp a Letter of Undertaking?","a":"RM30.00 all-in per letter (RM10.00 LHDN stamp duty + RM20.00 processing fee)."},{"q":"Is Letter of Indemnity covered under the same rate?","a":"Yes. Standard Letters of Undertaking and Indemnity are stamped under the fixed RM10.00 duty category."},{"q":"Can I submit multiple letters together?","a":"Yes. Use the Extra Order toggle on Step 1 to combine multiple letters into a single payment."},{"q":"What if the letter is more than 30 days old?","a":"LHDN late stamping penalties apply automatically (RM50/10% within 3 months or RM100/20% after 3 months)."},{"q":"Can I verify my stamped certificate?","a":"Yes. Every official LHDN e-Duty Stamp certificate can be verified on the official LHDN STAMPS portal."}]},"nda":{"slug":"nda","type":"nda","name":"NDA","nav_sub":"RM10 duty","seo_title":"Stamp a Non-Disclosure Agreement (NDA) Online (LHDN) | eStamp.my","seo_description":"Stamp your Malaysian Non-Disclosure Agreement (NDA) or confidentiality agreement online with LHDN for RM30.00 total (RM10 duty + RM20 processing fee).","eyebrow":"FIXED DUTY · RM10 LHDN","h1":"Stamp a Non-Disclosure Agreement (NDA) Online","lead":"Protect your business discussions legally with an officially stamped NDA — RM30.00 flat all-in per agreement (RM10 LHDN stamp duty + RM20 processing fee).","calc_mode":"fixed","default_amount":0,"amount_label":"Number of NDAs","unit_label":"Non-Disclosure Agreement (NDA)","cost_heading":"Cost to Stamp an NDA","cost_intro":"Non-Disclosure Agreements without a specified monetary consideration carry a fixed RM10.00 LHDN stamp duty.","cost_headers":["NDA type","Typical parties","LHDN stamp duty","Total (with fee)"],"cost_rows":[["One-Way NDA","Vendor, freelancer, or contractor","RM 10.00","RM 30.00"],["Mutual (Two-Way) NDA","Partners, investors, or JV talks","RM 10.00","RM 30.00"],["Employee Confidentiality","Standalone staff NDA","RM 10.00","RM 30.00"],["Extra Certified Copy","Duplicate stamped copy per party","RM 10.00 / copy","+ RM 10.00"]],"rate_card_title":"Cost for One NDA","rate_card_rows":[["LHDN stamp duty","RM 10.00"],["Processing fee","RM 20.00"],["Total payable","RM 30.00"],["Additional certified copy","RM 10.00 / copy"]],"rate_card_note":"Uploaded NDAs are encrypted in transit and stored in a restricted 7-year digital vault.","prepare_items":["Fully signed and dated NDA (all parties’ signatures visible).","Company SSM / NRIC details of disclosing and receiving parties.","Clear PDF, DOC, DOCX, JPG, or PNG file (max 10 MB).","Optional: choose extra copies if each party wants a duplicate stamp slip."],"steps":[["01","Upload Your NDA","Select Non-Disclosure Agreement (NDA), pick the signing date, and upload the signed file."],["02","Confirm Flat Total","Review RM10 stamp duty + RM20 processing fee and any optional extra copies."],["03","Pay Securely","Pay via FPX/card (Standard 1–3 working days) or bank transfer receipt (Express 2 hours)."],["04","Receive Stamp Slip","Official LHDN e-Duty Stamp certificate delivered to your email and User Panel."]],"faqs":[{"q":"How much does it cost to stamp an NDA in Malaysia?","a":"RM30.00 all-in per NDA (RM10.00 LHDN stamp duty + RM20.00 processing fee). Extra copies are RM10.00 each."},{"q":"Is the confidentiality of my NDA protected?","a":"Yes. Documents are encrypted in transit, stored in a restricted vault, and submitted strictly to LHDN for stamping."},{"q":"Should a mutual NDA be stamped too?","a":"Yes. Both one-way and mutual NDAs can be stamped under the fixed RM10.00 duty schedule so they are admissible as evidence in Malaysian courts."},{"q":"What if my NDA was signed more than 30 days ago?","a":"Late stamping penalties apply (RM50/10% within 3 months after the 30-day deadline, or RM100/20% after 3 months)."},{"q":"How long does stamping take?","a":"Standard processing takes 1–3 working days. Optional Express Stamping completes within 2 hours after payment verification."}]}};
+
+    function openDocumentPage(slug) {
+      var p = DOC_PAGES[slug];
+      if (!p) { openStampWizard(); return; }
+      var mode = p.calc_mode || "fixed";
+      var procFee = (mode === "tenancy" || mode === "loan" || mode === "service") ? 50 : 20;
+      var fixedDuty = 10;
+      var defAmt = Number(p.default_amount || 1500);
+      var initDuty = mode === "tenancy" ? Math.ceil((defAmt * 12) / 250) : (mode === "loan" ? Math.round(defAmt * 0.005 * 100) / 100 : (mode === "service" ? Math.round(defAmt * 0.001 * 100) / 100 : fixedDuty));
+      var waUrl = "https://wa.me/60194589417?text=" + encodeURIComponent("Hi eStamp, I have a question about stamping a " + p.name + ".");
+      var calcInputHtml = mode === "fixed"
+        ? '<div><span class="dg-lbl">' + esc(p.amount_label) + '</span><div class="dg-stepper"><button type="button" id="dg-dec">&minus;</button><input type="number" id="dg-qty" min="1" max="50" value="1"><button type="button" id="dg-inc">+</button></div></div>'
+        : '<div><label class="dg-lbl" for="dg-amt">' + esc(p.amount_label) + '</label><div class="input-group"><span class="input-pre">RM</span><input type="number" id="dg-amt" min="0" step="100" value="' + defAmt + '"></div></div>'
+          + (mode === "tenancy" ? '<div><span class="dg-lbl">Rental Period</span><div class="dg-pills" id="dg-ten-pills"><button type="button" class="dg-pill active" data-rate="1">&le; 1 year</button><button type="button" class="dg-pill" data-rate="3">1&ndash;3 years</button><button type="button" class="dg-pill" data-rate="5">&gt; 3 years</button></div></div>' : '');
+      var others = Object.keys(DOC_PAGES).filter(function (k) { return k !== slug; }).map(function (k) {
+        var o = DOC_PAGES[k];
+        return '<a class="dg-other-link" onclick="openDocumentPage(\'' + o.slug + '\')"><strong>' + esc(o.name) + '</strong><small>' + esc(o.nav_sub) + '</small></a>';
+      }).join("");
+      var checkSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>';
+      var costTh = p.cost_headers.map(function (h) { return '<th>' + esc(h) + '</th>'; }).join("");
+      var costTr = p.cost_rows.map(function (r) {
+        return '<tr>' + r.map(function (c, i) { return '<td>' + (i === 0 || i === r.length - 1 ? '<strong>' + esc(c) + '</strong>' : esc(c)) + '</td>'; }).join("") + '</tr>';
+      }).join("");
+      var rateRows = p.rate_card_rows.map(function (r) { return '<div class="dg-rate-row"><span>' + esc(r[0]) + '</span><strong>' + esc(r[1]) + '</strong></div>'; }).join("");
+      var prepItems = p.prepare_items.map(function (it) { return '<li>' + checkSvg + '<span>' + esc(it) + '</span></li>'; }).join("");
+      var stepItems = p.steps.map(function (s) { return '<li><span class="dg-step-n">' + esc(s[0]) + '</span><div><strong>' + esc(s[1]) + '</strong><span>' + esc(s[2]) + '</span></div></li>'; }).join("");
+      var faqItems = p.faqs.map(function (f, i) { return '<details' + (i === 0 ? ' open' : '') + '><summary>' + esc(f.q) + '</summary><p>' + esc(f.a) + '</p></details>'; }).join("");
+
+      document.getElementById("page-document").innerHTML =
+        '<section class="dg-hero"><div class="wrap"><div class="dg-hero-grid">'
+        + '<div><div class="dg-crumb"><a onclick="showView(\'home\')">Home</a><span>/</span><span>Documents</span><span>/</span><span>' + esc(p.name) + '</span></div>'
+        + '<span class="eyebrow">' + esc(p.eyebrow) + '</span><h1>' + esc(p.h1) + '</h1><p class="lead">' + esc(p.lead) + '</p>'
+        + '<div class="dg-actions"><button type="button" class="btn primary" onclick="openStampWizard(\'' + p.type + '\')">Start Stamping Now</button><a class="btn" href="' + waUrl + '" target="_blank" rel="noopener noreferrer">Ask on WhatsApp</a></div></div>'
+        + '<div class="dg-calc-card" id="dg-calc"><div class="dg-calc-hd"><strong>Check Your Total</strong><span>Stamp Act 1949</span></div><div class="dg-calc-body">'
+        + calcInputHtml
+        + '<div class="dg-breakdown"><div class="dg-b-row"><span>LHDN stamp duty</span><strong id="dg-out-duty">' + rm(initDuty) + '</strong></div>'
+        + '<div class="dg-b-row"><span>eStamp processing fee</span><strong id="dg-out-proc">' + rm(procFee) + '</strong></div>'
+        + '<div class="dg-b-total"><span>You pay</span><strong id="dg-out-total">' + rm(initDuty + procFee) + '</strong></div></div>'
+        + '<button type="button" class="btn primary" style="width:100%;height:46px;" onclick="openStampWizard(\'' + p.type + '\')">Proceed to Stamp ' + esc(p.name) + ' &rarr;</button>'
+        + '</div></div></div></div></section>'
+        + '<section class="dg-sec"><div class="wrap"><div class="sec-bar"><h2>' + esc(p.cost_heading) + '</h2><span class="bar-rule"></span><span class="bar-tag">PRICING &amp; RATES</span></div>'
+        + '<p class="sec-intro">' + esc(p.cost_intro) + '</p><div class="dg-cost-grid">'
+        + '<div class="dg-table-wrap"><table class="dg-table"><thead><tr>' + costTh + '</tr></thead><tbody>' + costTr + '</tbody></table></div>'
+        + '<div class="dg-rate-card"><div class="dg-rate-hd">' + esc(p.rate_card_title) + '</div>' + rateRows + '<div class="dg-rate-note">' + esc(p.rate_card_note) + '</div></div>'
+        + '</div></div></section>'
+        + '<section class="dg-sec"><div class="wrap"><div class="dg-two-col">'
+        + '<div class="dg-box"><span class="eyebrow">CHECKLIST</span><h2>What to Prepare</h2><ul class="dg-checklist">' + prepItems + '</ul><p style="margin:18px 0 0;font-size:12.5px;color:var(--body-ink);">Accepted formats: <strong>PDF, DOC, DOCX, JPG, PNG</strong> (max 10 MB per file).</p></div>'
+        + '<div class="dg-box"><span class="eyebrow">4 SIMPLE STEPS</span><h2>How to Stamp Online</h2><ol class="dg-steps">' + stepItems + '</ol></div>'
+        + '</div></div></section>'
+        + '<section class="dg-sec"><div class="wrap"><div class="sec-bar"><h2>Do It Yourself vs Use eStamp.my</h2><span class="bar-rule"></span><span class="bar-tag">COMPARISON</span></div>'
+        + '<div class="dg-table-wrap" style="margin-top:18px;"><table class="dg-table"><thead><tr><th>Step / Factor</th><th>DIY on LHDN STAMPS</th><th>Use eStamp.my</th></tr></thead><tbody>'
+        + '<tr><td><strong>Account Setup</strong></td><td>Register &amp; verify personal/company profile first</td><td><strong>No setup — upload &amp; pay in minutes</strong></td></tr>'
+        + '<tr><td><strong>Duty &amp; Penalty Calculation</strong></td><td>Manual calculation &amp; risk of under-assessment</td><td><strong>Auto-calculated upfront before payment</strong></td></tr>'
+        + '<tr><td><strong>Turnaround Time</strong></td><td>Manual follow-up &amp; counter/portal queues</td><td><strong>Standard 1–3 working days · Express 2 hours</strong></td></tr>'
+        + '<tr><td><strong>Support &amp; Document Review</strong></td><td>No pre-submission completeness check</td><td><strong>Team checks legibility, signatures &amp; notifies live</strong></td></tr>'
+        + '<tr><td><strong>Storage &amp; e-Invoice</strong></td><td>Manual archiving of slips &amp; receipts</td><td><strong>Encrypted 7-year vault + MyInvois e-Invoice</strong></td></tr>'
+        + '</tbody></table></div></div></section>'
+        + '<section class="dg-sec"><div class="wrap"><div class="dg-bulk-card"><div><span class="eyebrow dark" style="margin-bottom:8px;">CORPORATE &amp; VOLUME</span><h2>Stamping 10 Documents or More a Month?</h2><p>Use Extra Order combined checkout for multiple documents in one payment, or talk to our team about corporate special rates and Pay Upon Endorsement accounts.</p></div><div class="dg-bulk-actions"><a class="btn dg-bulk-btn" href="' + waUrl + '" target="_blank" rel="noopener noreferrer">Talk to Our Team</a><button type="button" class="btn dg-bulk-ghost" onclick="showView(\'login\')">Corporate Log In</button></div></div></div></section>'
+        + '<section class="dg-sec"><div class="wrap"><div class="faq-grid"><div class="faq-left"><span class="eyebrow">FREQUENTLY ASKED</span><h2>Questions About Stamping a ' + esc(p.name) + '</h2><p class="sub">Straight answers on Stamp Act 1949 duty rates, deadlines, penalties, and certificate verification.</p></div><div class="faq-box">' + faqItems + '</div></div></div></section>'
+        + '<section class="dg-sec"><div class="wrap"><div class="sec-bar"><h2>Stamping Another Document?</h2><span class="bar-rule"></span><span class="bar-tag">ALL DOCUMENTS</span></div><div class="dg-other-grid">' + others + '</div></div></section>'
+        + '<section class="dg-cta-band"><div class="wrap"><span class="eyebrow">READY TO STAMP</span><h2>Ready to Stamp Your ' + esc(p.name) + '?</h2><p>Upload your signed agreement, see the exact total before paying, and get your official LHDN e-Duty Stamp certificate by email.</p><div class="dg-cta-actions"><button type="button" class="btn primary" onclick="openStampWizard(\'' + p.type + '\')">Start Stamping Now</button><a class="btn" href="' + waUrl + '" target="_blank" rel="noopener noreferrer">Ask eStamp on WhatsApp</a></div></div></section>';
+
+      var tenRate = 1;
+      function recalc() {
+        var duty = 0, proc = procFee;
+        if (mode === "fixed") {
+          var qEl = document.getElementById("dg-qty");
+          var q = Math.max(1, Math.min(50, parseInt(qEl ? qEl.value : "1", 10) || 1));
+          if (qEl) qEl.value = q;
+          duty = q * fixedDuty; proc = q * procFee;
+        } else {
+          var a = Math.max(0, Number((document.getElementById("dg-amt") || {}).value || 0));
+          if (mode === "tenancy") duty = a > 0 ? Math.ceil((a * 12) / 250) * tenRate : 0;
+          else if (mode === "loan") duty = Math.round(a * 0.005 * 100) / 100;
+          else if (mode === "service") duty = Math.round(a * 0.001 * 100) / 100;
+        }
+        document.getElementById("dg-out-duty").textContent = rm(duty);
+        document.getElementById("dg-out-proc").textContent = rm(proc);
+        document.getElementById("dg-out-total").textContent = rm(duty + proc);
+      }
+      var amtEl = document.getElementById("dg-amt");
+      if (amtEl) amtEl.addEventListener("input", recalc);
+      var qtyEl = document.getElementById("dg-qty");
+      if (qtyEl) qtyEl.addEventListener("input", recalc);
+      var decEl = document.getElementById("dg-dec");
+      if (decEl && qtyEl) decEl.addEventListener("click", function () { qtyEl.value = Math.max(1, (parseInt(qtyEl.value, 10) || 1) - 1); recalc(); });
+      var incEl = document.getElementById("dg-inc");
+      if (incEl && qtyEl) incEl.addEventListener("click", function () { qtyEl.value = Math.min(50, (parseInt(qtyEl.value, 10) || 1) + 1); recalc(); });
+      document.querySelectorAll("#dg-calc .dg-pill").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          document.querySelectorAll("#dg-calc .dg-pill").forEach(function (x) { x.classList.remove("active"); });
+          btn.classList.add("active");
+          tenRate = Number(btn.getAttribute("data-rate") || 1);
+          recalc();
+        });
+      });
+
+      showView("document");
     }
 
     function openStampWizard(docCode) {
@@ -3699,6 +3989,30 @@
         });
       });
 
+      var navDocsDd = document.getElementById("nav-docs-dd");
+      var navDocsBtn = document.getElementById("nav-docs-btn");
+      if (navDocsBtn && navDocsDd) {
+        var navDocsTimer = null;
+        navDocsDd.addEventListener("mouseenter", function () {
+          clearTimeout(navDocsTimer);
+          if (langDd) langDd.classList.remove("open");
+          navDocsDd.classList.add("open");
+          navDocsBtn.setAttribute("aria-expanded", "true");
+        });
+        navDocsDd.addEventListener("mouseleave", function () {
+          navDocsTimer = setTimeout(function () {
+            navDocsDd.classList.remove("open");
+            navDocsBtn.setAttribute("aria-expanded", "false");
+          }, 140);
+        });
+        navDocsBtn.addEventListener("click", function (e) {
+          e.stopPropagation();
+          if (langDd) langDd.classList.remove("open");
+          var open = navDocsDd.classList.toggle("open");
+          navDocsBtn.setAttribute("aria-expanded", String(open));
+        });
+      }
+
       var langDd = document.getElementById("lang-dd");
       var langBtn = document.getElementById("lang-btn");
       if (langBtn && langDd) {
@@ -3851,7 +4165,7 @@
       })();
 
       document.addEventListener("click", function () {
-        document.querySelectorAll(".cselect.open, .cdate.open, .lang-dd.open").forEach(function (x) { x.classList.remove("open"); });
+        document.querySelectorAll(".cselect.open, .cdate.open, .lang-dd.open, .nav-dd.open").forEach(function (x) { x.classList.remove("open"); });
       });
     })();
   </script>
