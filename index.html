@@ -317,9 +317,18 @@
     #view-stamp { display: none; min-height: 100vh; background-color: #F4F6FA; background-image: radial-gradient(rgba(127, 135, 144, .16) 0.6px, transparent 0.6px); background-size: 7px 7px; color: #1F2937; }
     .stamp-shell { display: grid; grid-template-columns: 350px 1fr; min-height: 100vh; }
     .stamp-rail {
-      background: radial-gradient(circle at 82% 18%, rgba(59, 130, 246, .26) 0%, transparent 48%), linear-gradient(135deg, #02113D 0%, #032278 52%, #0044C9 100%);
+      background:
+        repeating-linear-gradient(
+          -45deg,
+          rgba(255, 255, 255, 0.035) 0px,
+          rgba(255, 255, 255, 0.035) 2px,
+          transparent 2px,
+          transparent 14px
+        ),
+        radial-gradient(circle at 82% 18%, rgba(59, 130, 246, .26) 0%, transparent 48%),
+        linear-gradient(135deg, #02113D 0%, #032278 52%, #0044C9 100%);
       color: #FFFFFF;
-      border-right: 1px solid rgba(147, 197, 253, .18);
+      border-right: 1px solid rgba(147, 197, 253, .22);
       padding: 36px 30px 30px;
       display: flex;
       flex-direction: column;
@@ -341,12 +350,33 @@
     .rail-step-title { font-size: 14px; font-weight: 600; color: #CBD5E1; line-height: 1.25; }
     .rail-step-desc { font-size: 12px; color: #94A3B8; margin-top: 2px; }
     .rail-step.active { background: rgba(0, 89, 255, .22); border-color: rgba(96, 165, 250, .45); }
-    .rail-step.active .rail-dot { background: linear-gradient(135deg, #032B8F 0%, #0059FF 100%); border-color: #60A5FA; color: #FFFFFF; }
+    .rail-step.active .rail-dot { background: #FBBF24; border-color: #F59E0B; color: #1E2547; font-weight: 800; }
     .rail-step.active .rail-step-title { color: #FFFFFF; font-weight: 700; }
     .rail-step.active .rail-step-desc { color: #DBEAFE; }
     .rail-step.done .rail-dot { background: #16A34A; border-color: #16A34A; color: #FFFFFF; }
     .rail-step.done .rail-step-title { color: #FFFFFF; }
     .rail-step.done .rail-step-desc { color: #BFDBFE; }
+    .rail-confirmed-art { flex: 1; display: none; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 8px 0 4px; }
+    .rail-art-stage { width: 100%; max-width: 220px; display: flex; align-items: center; justify-content: center; }
+    .rail-art-svg { width: 100%; height: auto; display: block; overflow: visible; }
+    .rail-art-orbit { transform-origin: 110px 100px; animation: railOrbitSpin 24s linear infinite; }
+    .rail-art-doc { animation: railDocFloat 4.2s ease-in-out infinite; }
+    .rail-art-pulse { transform-origin: 148px 136px; animation: railSealPulse 2.6s ease-out infinite; }
+    .rail-art-check { stroke-dasharray: 34; stroke-dashoffset: 34; animation: railCheckDraw 0.75s cubic-bezier(.22,.9,.3,1) 0.15s forwards; }
+    .rail-art-stamp { transform-box: fill-box; transform-origin: center; transform: rotate(-12deg) scale(1); animation: railStampPress 0.7s cubic-bezier(.16,1,.3,1) 0.25s both, railStampGlow 3.2s ease-in-out 1s infinite; }
+    @keyframes railStampPress { 0% { opacity: 0; transform: rotate(-18deg) scale(1.9); } 65% { opacity: 1; transform: rotate(-11deg) scale(0.94); } 100% { opacity: 1; transform: rotate(-12deg) scale(1); } }
+    @keyframes railStampGlow { 0%, 100% { transform: rotate(-12deg) scale(1); opacity: 1; } 50% { transform: rotate(-12deg) scale(1.04); opacity: 0.94; } }
+    .rail-art-sparks { animation: railSparksTwinkle 3.4s ease-in-out infinite; }
+    .rail-art-pill { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 999px; background: rgba(255, 255, 255, .10); border: 1px solid rgba(147, 197, 253, .32); color: #E2E8F0; font-size: 12px; font-weight: 600; letter-spacing: .02em; }
+    .rail-art-dot { width: 8px; height: 8px; border-radius: 50%; background: #34D399; box-shadow: 0 0 0 4px rgba(52, 211, 153, .22); animation: railDotGlow 2.2s ease-in-out infinite; }
+    @keyframes railDocFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+    @keyframes railOrbitSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    @keyframes railSealPulse { 0% { transform: scale(1); opacity: .75; } 80%, 100% { transform: scale(1.52); opacity: 0; } }
+    @keyframes railCheckDraw { to { stroke-dashoffset: 0; } }
+    @keyframes railSparksTwinkle { 0%, 100% { opacity: .95; } 50% { opacity: .45; } }
+    @keyframes railDotGlow { 0%, 100% { box-shadow: 0 0 0 3px rgba(52, 211, 153, .24); } 50% { box-shadow: 0 0 0 6px rgba(52, 211, 153, .08); } }
+    @media (prefers-reduced-motion: reduce) { .rail-art-orbit, .rail-art-doc, .rail-art-pulse, .rail-art-sparks, .rail-art-dot { animation: none; } .rail-art-check { animation: none; stroke-dashoffset: 0; } }
+    @media (max-width: 900px) { .rail-confirmed-art { display: none !important; } }
     .rail-foot { margin-top: auto; padding-top: 20px; border-top: 1px solid rgba(255, 255, 255, .14); display: grid; gap: 14px; }
     .rail-assurance { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
     .rail-assurance li { display: flex; align-items: center; gap: 9px; font-size: 13px; color: #E2E8F0; }
@@ -356,6 +386,28 @@
 
     .stamp-workspace { padding: 36px 28px 64px; display: flex; justify-content: center; }
     .stamp-workspace-in { width: 100%; max-width: 640px; }
+    .stamp-workspace-in:has(.stamp-step[data-step="1"].active) { max-width: 1040px; }
+    .st-wizard-grid { display: grid; grid-template-columns: 1fr; gap: 24px; align-items: start; }
+    .st-wizard-grid:has(.stamp-step[data-step="1"].active) { grid-template-columns: minmax(0, 1fr) 280px; }
+    .st-wizard-main { min-width: 0; }
+    .st-estimate-aside { position: sticky; top: 24px; display: grid; gap: 14px; }
+    .st-estimate-card { position: relative; background: #FFFFFF; color: #0F172A; border: 1px solid #CBD5E1; border-radius: 12px; padding: 0; overflow: hidden; box-shadow: 6px 6px 0 #E6ECF5; }
+    .st-est-top { padding: 18px 20px 17px; background: repeating-linear-gradient(-45deg, rgba(255,255,255,0.03) 0px, rgba(255,255,255,0.03) 2px, transparent 2px, transparent 12px), linear-gradient(135deg, #02164F 0%, #032B8F 62%, #0047D1 100%); border-bottom: 1px solid #02164F; }
+    .st-est-kicker { font-size: 10.5px; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; color: #93C5FD; margin-bottom: 5px; }
+    .st-est-doc { font-family: var(--display); font-size: 16px; font-weight: 700; color: #FFFFFF; letter-spacing: -.015em; line-height: 1.35; }
+    .st-est-rows { display: grid; gap: 12px; padding: 17px 20px; font-size: 13.5px; background: #FFFFFF; border-bottom: 0; }
+    .st-est-row { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; color: #475569; }
+    .st-est-row strong { font-weight: 600; color: #0F172A; white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .st-est-total-bar { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 15px 20px; background: #F4F7FC; border-top: 1px solid #DCE5F2; }
+    .st-est-eyebrow { font-size: 13px; font-weight: 700; color: #334155; }
+    .st-est-total { font-family: var(--display); font-size: 22px; font-weight: 800; letter-spacing: -.025em; color: #032278; font-variant-numeric: tabular-nums; line-height: 1.15; }
+    .st-est-mobile-foot { display: none; }
+    @media (max-width: 900px) {
+      .stamp-workspace-in:has(.stamp-step[data-step="1"].active) { max-width: 620px; }
+      .st-wizard-grid, .st-wizard-grid:has(.stamp-step[data-step="1"].active) { grid-template-columns: 1fr; gap: 16px; }
+      .st-estimate-aside { position: static; order: 2; }
+      .st-estimate-card { background: #FFFFFF; border: 1px solid #CBD5E1; border-radius: 12px; padding: 0; box-shadow: 4px 4px 0 #E6ECF5; margin-top: 4px; }
+    }
     .stamp-ws-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
     .ws-back-link { font-size: 13.5px; font-weight: 600; color: #334155; cursor: pointer; }
     .ws-back-link:hover { color: #0339B8; }
@@ -661,7 +713,7 @@
               <span class="eyebrow">SIMPLIFIED COMPLIANCE</span>
               <h2>Simpler Stamping.</h2>
               <p>Everything you need to stamp documents accurately, securely and without hassle.</p>
-              <a class="arrow-link" onclick="openStampWizard()"><span>Start stamping your document</span></a>
+              <a class="btn primary" style="margin-top:8px;" onclick="openStampWizard()">Start stamping your document</a>
             </div>
             <div class="inset-right">
               <span class="float-tag">LEGAL &amp; AUDIT READY</span>
@@ -678,7 +730,7 @@
         </div>
       </section>
 
-      <!-- Express Stamping -->
+      <!-- Express Stamping (placed right below Simpler Stamping.) -->
       <section class="express-band" id="express-stamping">
         <div class="wrap">
           <div class="sec-bar dark">
@@ -694,21 +746,195 @@
                 <a class="exp-btn" id="express-cta-btn" aria-disabled="true" onclick="if(!this.classList.contains('is-open')) return false; openStampWizard();">Express is currently closed</a>
                 <div class="exp-status">
                   <span class="exp-state" id="express-status-pill"><span class="dot"></span><span id="express-status-txt">Closed now</span></span>
-                  <span class="exp-hrs">Mon&ndash;Thu &middot; 10am&ndash;12pm, 2pm&ndash;4pm (MYT)</span>
+                  <span class="exp-hrs">Mon, Tue, Wed, Thu, Fri &middot; 09:00&ndash;17:00 (MYT)</span>
                 </div>
               </div>
             </div>
             <div class="exp-matrix">
-              <div class="exp-matrix-hd"><span>TURNAROUND COMPARISON</span><span>SLA</span></div>
-              <div class="exp-row">
-                <div class="exp-row-head"><strong>Express</strong><span class="exp-sla">2 hours*</span></div>
-                <div class="exp-bar-track"><span class="exp-bar-fill is-fast"></span></div>
+              <style>
+                .exp-ta-wrap {
+                  display: grid;
+                  gap: 20px;
+                  margin: 6px 0 18px;
+                }
+                .exp-ta-block {
+                  display: grid;
+                  gap: 7px;
+                }
+                .exp-ta-head {
+                  display: flex;
+                  align-items: center;
+                  justify-content: space-between;
+                  gap: 8px;
+                }
+                .exp-ta-head strong {
+                  font-size: 13.5px;
+                  font-weight: 700;
+                  color: #FFFFFF;
+                }
+                .exp-ta-sla {
+                  font-size: 11.5px;
+                  font-weight: 700;
+                  padding: 3px 9px;
+                  border-radius: 999px;
+                  background: rgba(56, 189, 248, 0.18);
+                  color: #BAE6FD;
+                }
+                .exp-ta-sla.std {
+                  background: rgba(255, 255, 255, 0.12);
+                  color: rgba(255, 255, 255, 0.85);
+                }
+                .exp-ta-ruler-top,
+                .exp-ta-ruler-bot {
+                  display: grid;
+                  position: relative;
+                  font-size: 11px;
+                  font-weight: 600;
+                  color: rgba(255, 255, 255, 0.78);
+                }
+                .exp-ta-ruler-top { grid-template-columns: repeat(2, 1fr); }
+                .exp-ta-ruler-bot { grid-template-columns: repeat(3, 1fr); }
+                .exp-ta-tick-label {
+                  display: flex;
+                  align-items: center;
+                  justify-content: flex-end;
+                  gap: 5px;
+                }
+                .exp-ta-tick-label.left-start {
+                  position: absolute;
+                  left: 0;
+                  top: 0;
+                }
+                .exp-ta-chk {
+                  width: 16px;
+                  height: 16px;
+                  border-radius: 999px;
+                  border: 1.6px solid rgba(255, 255, 255, 0.35);
+                  background: rgba(255, 255, 255, 0.08);
+                  color: transparent;
+                  display: inline-flex;
+                  align-items: center;
+                  justify-content: center;
+                  font-size: 10px;
+                  font-weight: 900;
+                  line-height: 1;
+                  transition: all 0.25s ease;
+                }
+                .exp-ta-track {
+                  position: relative;
+                  height: 16px;
+                  border-radius: 999px;
+                  background: rgba(255, 255, 255, 0.12);
+                  border: 1px solid rgba(255, 255, 255, 0.16);
+                  overflow: hidden;
+                }
+                .exp-ta-ticks {
+                  position: absolute;
+                  inset: 0;
+                  pointer-events: none;
+                  display: grid;
+                  z-index: 2;
+                }
+                .exp-ta-ticks.exp { grid-template-columns: repeat(2, 1fr); }
+                .exp-ta-ticks.std { grid-template-columns: repeat(3, 1fr); }
+                .exp-ta-ticks span {
+                  border-right: 1.5px solid rgba(255, 255, 255, 0.28);
+                }
+                .exp-ta-ticks span:last-child { border-right: 0; }
+                .exp-ta-fill {
+                  position: absolute;
+                  left: 0;
+                  top: 0;
+                  bottom: 0;
+                  width: 0%;
+                  border-radius: 999px;
+                  z-index: 1;
+                }
+                .exp-ta-fill.exp {
+                  background: linear-gradient(90deg, #0059FF 0%, #38BDF8 100%);
+                  animation: expTaExpressRun 5s ease-in-out infinite;
+                }
+                .exp-ta-fill.std {
+                  background: linear-gradient(90deg, rgba(255,255,255,0.45) 0%, rgba(186,230,253,0.85) 100%);
+                  animation: expTaStdRun 5s linear infinite;
+                }
+                .exp-ta-chk.exp-2h { animation: expTaChkExp2 5s ease-in-out infinite; }
+                .exp-ta-chk.std-d1 { animation: expTaChkStd1 5s linear infinite; }
+                .exp-ta-chk.std-d2 { animation: expTaChkStd2 5s linear infinite; }
+                .exp-ta-chk.std-d3 { animation: expTaChkStd3 5s linear infinite; }
+                @keyframes expTaExpressRun {
+                  0% { width: 0%; }
+                  28%, 88% { width: 100%; }
+                  96%, 100% { width: 0%; }
+                }
+                @keyframes expTaChkExp2 {
+                  0%, 24% { background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.35); color: transparent; transform: scale(1); }
+                  28%, 88% { background: #22C55E; border-color: #22C55E; color: #FFFFFF; transform: scale(1.1); }
+                  96%, 100% { background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.35); color: transparent; transform: scale(1); }
+                }
+                @keyframes expTaStdRun {
+                  0% { width: 0%; }
+                  25% { width: 33.33%; }
+                  50% { width: 66.66%; }
+                  75%, 88% { width: 100%; }
+                  96%, 100% { width: 0%; }
+                }
+                @keyframes expTaChkStd1 {
+                  0%, 22% { background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.35); color: transparent; transform: scale(1); }
+                  25%, 88% { background: #22C55E; border-color: #22C55E; color: #FFFFFF; transform: scale(1.08); }
+                  96%, 100% { background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.35); color: transparent; transform: scale(1); }
+                }
+                @keyframes expTaChkStd2 {
+                  0%, 47% { background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.35); color: transparent; transform: scale(1); }
+                  50%, 88% { background: #22C55E; border-color: #22C55E; color: #FFFFFF; transform: scale(1.08); }
+                  96%, 100% { background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.35); color: transparent; transform: scale(1); }
+                }
+                @keyframes expTaChkStd3 {
+                  0%, 72% { background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.35); color: transparent; transform: scale(1); }
+                  75%, 88% { background: #22C55E; border-color: #22C55E; color: #FFFFFF; transform: scale(1.1); }
+                  96%, 100% { background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.35); color: transparent; transform: scale(1); }
+                }
+              </style>
+
+              <div class="exp-matrix-hd">
+                <span>TURNAROUND COMPARISON</span>
+                <span>SLA</span>
               </div>
-              <div class="exp-row">
-                <div class="exp-row-head"><strong>Standard</strong><span>1&ndash;3 working days</span></div>
-                <div class="exp-bar-track"><span class="exp-bar-fill is-std"></span></div>
+
+              <div class="exp-ta-wrap">
+                <div class="exp-ta-block">
+                  <div class="exp-ta-head">
+                    <strong>Express</strong>
+                    <span class="exp-ta-sla">2 hours*</span>
+                  </div>
+                  <div class="exp-ta-ruler-top">
+                    <span class="exp-ta-tick-label" style="padding-right:4px;">1 hour</span>
+                    <span class="exp-ta-tick-label"><span>2 hours</span><span class="exp-ta-chk exp-2h" aria-hidden="true">&#10003;</span></span>
+                  </div>
+                  <div class="exp-ta-track">
+                    <div class="exp-ta-fill exp"></div>
+                    <div class="exp-ta-ticks exp"><span></span><span></span></div>
+                  </div>
+                </div>
+
+                <div class="exp-ta-block">
+                  <div class="exp-ta-head">
+                    <strong>Standard</strong>
+                    <span class="exp-ta-sla std">1&ndash;3 working days</span>
+                  </div>
+                  <div class="exp-ta-track">
+                    <div class="exp-ta-fill std"></div>
+                    <div class="exp-ta-ticks std"><span></span><span></span><span></span></div>
+                  </div>
+                  <div class="exp-ta-ruler-bot">
+                    <span class="exp-ta-tick-label left-start">Today</span>
+                    <span class="exp-ta-tick-label"><span>Day 1</span><span class="exp-ta-chk std-d1" aria-hidden="true">&#10003;</span></span>
+                    <span class="exp-ta-tick-label"><span>Day 2</span><span class="exp-ta-chk std-d2" aria-hidden="true">&#10003;</span></span>
+                    <span class="exp-ta-tick-label"><span>Day 3</span><span class="exp-ta-chk std-d3" aria-hidden="true">&#10003;</span></span>
+                  </div>
+                </div>
               </div>
-              <div class="exp-ruler"><span>Today</span><span>Day 1</span><span>Day 2</span><span>Day 3</span></div>
+
               <ul class="exp-checks">
                 <li>The same official LHDN e-Duty Stamp slip</li>
                 <li>Duty calculated automatically and reviewed by our team</li>
@@ -718,7 +944,7 @@
           </div>
           <div class="exp-steps">
             <div class="exp-step"><span class="exp-step-no">01</span><div><h4>Select Express when placing your order</h4><p>Fill in the form and upload your document as usual.</p></div></div>
-            <div class="exp-step"><span class="exp-step-no">02</span><div><h4>Pay via bank transfer</h4><p>Upload your transfer receipt. We verify payment manually.</p></div></div>
+            <div class="exp-step"><span class="exp-step-no">02</span><div><h4>Pay via bank transfer</h4><p>Upload your transfer receipt. FPX is disabled for Express orders.</p></div></div>
             <div class="exp-step"><span class="exp-step-no">03</span><div><h4>Receive your stamp slip within 2 hours</h4><p>Counted from payment verification, for complete documents.*</p></div></div>
           </div>
           <p class="exp-foot">* The 2-hour turnaround applies to complete documents: signed, dated, and clearly legible. Incomplete documents or those requiring additional review may take longer.</p>
@@ -766,6 +992,868 @@
               <h3><span>Instant Stamp Slip Access</span><span class="arr">&nearr;</span></h3>
               <p>Once your document is stamped, the slip is sent to your email and saved in your account dashboard. Easy to access anytime.</p>
             </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Order Journey (See Every Step Until Your Stamp Is Ready.) -->
+      <section class="sec-bordered esj-band" id="order-journey" aria-labelledby="esj-heading">
+        <style>
+          #order-journey.esj-band {
+            background: var(--white, #FFFFFF);
+            background-image: none !important;
+            color: var(--charcoal, #0F172A);
+            padding: 76px 0;
+          }
+          #order-journey .esj-frame {
+            margin-top: 28px;
+            display: grid;
+            grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+            border: 1px solid var(--line, #D4D8DF);
+            border-radius: 10px;
+            background: var(--white, #FFFFFF);
+            background-image: none !important;
+            overflow: hidden;
+          }
+
+          /* Left Column: Hairline Index Ledger */
+          #order-journey .esj-list {
+            display: flex;
+            flex-direction: column;
+            background: var(--white, #FFFFFF);
+            background-image: none !important;
+          }
+          #order-journey .esj-tab {
+            width: 100%;
+            flex: 1 1 auto;
+            display: grid;
+            grid-template-columns: 36px minmax(0, 1fr);
+            gap: 14px;
+            align-items: start;
+            text-align: left;
+            padding: 24px 26px;
+            border: 0;
+            border-bottom: 1px solid var(--line, #E2E8F0);
+            border-radius: 0;
+            background: transparent;
+            cursor: pointer;
+            font-family: inherit;
+            color: inherit;
+            transition: background 0.18s ease, box-shadow 0.18s ease;
+          }
+          #order-journey .esj-tab:last-child {
+            border-bottom: 0;
+          }
+          #order-journey .esj-tab:hover {
+            background: #F8FAFC;
+          }
+          #order-journey .esj-tab[aria-pressed="true"] {
+            background: #F8FAFC;
+            box-shadow: inset 3px 0 0 #0059FF;
+          }
+          #order-journey .esj-tab > i {
+            font-family: inherit;
+            font-style: normal;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            line-height: 1.5;
+            color: #64748B;
+            padding-top: 2px;
+            font-variant-numeric: tabular-nums lining-nums;
+            font-feature-settings: "zero" 0;
+            transition: color 0.18s ease;
+          }
+          #order-journey .esj-tab[aria-pressed="true"] > i {
+            color: #0059FF;
+          }
+          #order-journey .esj-tab > span {
+            display: grid;
+            gap: 5px;
+            min-width: 0;
+          }
+          #order-journey .esj-tab b {
+            font-size: 15.5px;
+            font-weight: 700;
+            line-height: 1.3;
+            color: var(--charcoal, #0F172A);
+            letter-spacing: -0.01em;
+          }
+          #order-journey .esj-tab[aria-pressed="true"] b {
+            color: #032278;
+          }
+          #order-journey .esj-tab small {
+            font-size: 13.5px;
+            line-height: 1.52;
+            color: #64748B;
+            font-weight: 400;
+          }
+
+          /* Right Column: Flat Structural Preview Desk */
+          #order-journey .esj-stage {
+            border-left: 1px solid var(--line, #E2E8F0);
+            background: #F8FAFC;
+            background-image: none !important;
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+          }
+          #order-journey .esj-stage-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 13px 28px;
+            border-bottom: 1px solid var(--line, #E2E8F0);
+            background: var(--white, #FFFFFF);
+            font-family: inherit;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: #64748B;
+            font-variant-numeric: tabular-nums lining-nums;
+            font-feature-settings: "zero" 0;
+          }
+          #order-journey .esj-stage-bar #esj-stage-step {
+            color: #032278;
+          }
+          #order-journey .esj-stage-body {
+            padding: 28px;
+            flex: 1 1 auto;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+          }
+          #order-journey .esj-say {
+            display: none;
+            margin: 0 0 14px;
+            font-size: 13px;
+            line-height: 1.5;
+            color: #475569;
+          }
+          #order-journey .esj-pics {
+            display: grid;
+          }
+          #order-journey .esj-panel {
+            display: none;
+            grid-area: 1 / 1;
+          }
+          #order-journey .esj-panel.on {
+            display: block;
+          }
+          @media (prefers-reduced-motion: no-preference) {
+            #order-journey .esj-panel.on {
+              animation: esjFlatIn 0.28s cubic-bezier(0.2, 0.7, 0.2, 1);
+            }
+            @keyframes esjFlatIn {
+              from { opacity: 0; transform: translateY(4px); }
+              to { opacity: 1; transform: translateY(0); }
+            }
+          }
+
+          /* Flat Card Base */
+          #order-journey .esj-card {
+            background: var(--white, #FFFFFF);
+            border: 1px solid var(--line, #D4D8DF);
+            border-radius: 8px;
+            overflow: hidden;
+          }
+          #order-journey .esj-card-pad {
+            padding: 22px 24px;
+          }
+          #order-journey .esj-card-top {
+            padding: 20px 24px 16px;
+            border-bottom: 1px solid var(--line, #E2E8F0);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+          }
+          #order-journey .esj-card-top.stack {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 3px;
+          }
+          #order-journey .esj-h {
+            display: block;
+            font-size: 16.5px;
+            font-weight: 700;
+            color: var(--charcoal, #0F172A);
+            letter-spacing: -0.015em;
+          }
+          #order-journey .esj-sub {
+            display: block;
+            font-size: 13px;
+            color: #64748B;
+          }
+          #order-journey .esj-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 14px 24px;
+            border-bottom: 1px solid var(--line, #EEF2F6);
+            font-size: 13.5px;
+            color: #475569;
+          }
+          #order-journey .esj-row strong {
+            color: var(--charcoal, #0F172A);
+            font-weight: 700;
+            font-variant-numeric: tabular-nums;
+          }
+          #order-journey .esj-total {
+            padding: 16px 24px;
+            background: #032278;
+            color: #FFFFFF;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+          }
+          #order-journey .esj-total span {
+            font-size: 13.5px;
+            font-weight: 600;
+            color: #DBEAFE;
+          }
+          #order-journey .esj-total strong {
+            font-size: 22px;
+            font-weight: 800;
+            color: #FFFFFF;
+            letter-spacing: -0.02em;
+            font-variant-numeric: tabular-nums;
+          }
+
+          /* Sharp Status Tags */
+          #order-journey .esj-tag {
+            display: inline-flex;
+            align-items: center;
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            white-space: nowrap;
+            transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+          }
+          #order-journey .esj-tag.proc {
+            background: #EFF6FF;
+            color: #032278;
+            border: 1px solid #BFDBFE;
+          }
+          #order-journey .esj-tag.done,
+          #order-journey .esj-panel.full .esj-tag.proc {
+            background: #032278;
+            color: #FFFFFF;
+            border: 1px solid #032278;
+          }
+
+          /* Audit Trail Card (Square Checkboxes) */
+          #order-journey .esj-timeline {
+            list-style: none;
+            margin: 0;
+            padding: 20px 24px;
+            display: grid;
+          }
+          #order-journey .esj-timeline li {
+            position: relative;
+            display: grid;
+            grid-template-columns: 24px minmax(0, 1fr);
+            gap: 12px;
+            padding-bottom: 18px;
+            align-items: start;
+          }
+          #order-journey .esj-timeline li:last-child {
+            padding-bottom: 0;
+          }
+          #order-journey .esj-timeline li:not(:last-child)::before {
+            content: '';
+            position: absolute;
+            left: 11px;
+            top: 24px;
+            bottom: 0;
+            width: 2px;
+            background: #E2E8F0;
+            transition: background 0.28s ease;
+          }
+          #order-journey .esj-timeline li.on:has(+ li.on)::before {
+            background: #0059FF;
+          }
+          #order-journey .esj-timeline li > i {
+            width: 24px;
+            height: 24px;
+            border-radius: 6px;
+            border: 1.5px solid #CBD5E1;
+            background: var(--white, #FFFFFF);
+            color: transparent;
+            display: grid;
+            place-items: center;
+            position: relative;
+            z-index: 1;
+            transition: background 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+          }
+          #order-journey .esj-timeline li.on > i {
+            background: #0059FF;
+            border-color: #0059FF;
+            color: #FFFFFF;
+          }
+          #order-journey .esj-timeline li b {
+            display: block;
+            font-size: 13.5px;
+            font-weight: 700;
+            color: #64748B;
+            line-height: 1.3;
+            transition: color 0.25s ease;
+          }
+          #order-journey .esj-timeline li.on b {
+            color: var(--charcoal, #0F172A);
+          }
+          #order-journey .esj-timeline li .esj-d,
+          #order-journey .esj-timeline li .esj-w {
+            display: block;
+            font-size: 12px;
+            color: #64748B;
+            margin-top: 2px;
+            font-variant-numeric: tabular-nums;
+          }
+          #order-journey .esj-timeline li .esj-d { display: none; }
+          #order-journey .esj-timeline li.on .esj-d { display: block; color: #475569; }
+          #order-journey .esj-timeline li.on .esj-w { display: none; }
+
+          /* Panel 3: Flat Solid Navy Countdown Card (No Gradient, No Glow) */
+          #order-journey .esj-card.esj-blue {
+            background: #032278;
+            border: 1px solid #02185A;
+            border-radius: 8px;
+            color: #FFFFFF;
+            padding: 26px 24px;
+          }
+          #order-journey .esj-eta-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            font-size: 12.5px;
+            font-weight: 600;
+            color: #BFDBFE;
+          }
+          #order-journey .esj-eta-top em {
+            font-style: normal;
+            font-family: inherit;
+            background: #FFFFFF;
+            color: #032278;
+            font-size: 10.5px;
+            font-weight: 800;
+            padding: 4px 9px;
+            border-radius: 4px;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            font-variant-numeric: tabular-nums lining-nums;
+            font-feature-settings: "zero" 0;
+          }
+          #order-journey .esj-eta-time {
+            display: block;
+            margin-top: 14px;
+            font-size: 27px;
+            font-weight: 800;
+            line-height: 1.15;
+            letter-spacing: -0.025em;
+            color: #FFFFFF;
+          }
+          #order-journey .esj-eta-sub {
+            margin: 6px 0 0;
+            font-size: 13px;
+            color: #DBEAFE;
+          }
+          #order-journey .esj-cd-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-top: 22px;
+          }
+          #order-journey .esj-cd-tile {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            border-radius: 6px;
+            padding: 14px 8px;
+            text-align: center;
+          }
+          #order-journey .esj-cd-tile strong {
+            display: block;
+            font-family: inherit;
+            font-size: 30px;
+            font-weight: 800;
+            line-height: 1.05;
+            font-variant-numeric: tabular-nums lining-nums;
+            font-feature-settings: "zero" 0;
+            letter-spacing: -0.02em;
+            color: #FFFFFF;
+          }
+          #order-journey .esj-cd-tile span {
+            display: block;
+            margin-top: 5px;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: #BFDBFE;
+          }
+
+          /* Panel 4: Files Download Card */
+          #order-journey .esj-file {
+            display: grid;
+            grid-template-columns: 38px minmax(0, 1fr) 36px;
+            gap: 12px;
+            align-items: center;
+            padding: 14px 24px;
+            border-bottom: 1px solid var(--line, #EEF2F6);
+          }
+          #order-journey .esj-file:last-of-type {
+            border-bottom: 0;
+          }
+          #order-journey .esj-file-ico {
+            width: 38px;
+            height: 38px;
+            border-radius: 6px;
+            background: #EFF6FF;
+            border: 1px solid #DBEAFE;
+            color: #032278;
+            display: grid;
+            place-items: center;
+          }
+          #order-journey .esj-file-meta b {
+            display: block;
+            font-size: 13.5px;
+            font-weight: 700;
+            color: var(--charcoal, #0F172A);
+          }
+          #order-journey .esj-file-meta small {
+            display: block;
+            font-size: 12px;
+            color: #64748B;
+            margin-top: 2px;
+          }
+          #order-journey .esj-dl {
+            width: 36px;
+            height: 36px;
+            border-radius: 6px;
+            border: 1px solid var(--line, #D4D8DF);
+            background: var(--white, #FFFFFF);
+            color: var(--charcoal, #0F172A);
+            display: grid;
+            place-items: center;
+          }
+          #order-journey .esj-dl.primary {
+            background: #0059FF;
+            border-color: #0059FF;
+            color: #FFFFFF;
+          }
+          #order-journey .esj-file-note {
+            padding: 12px 24px;
+            background: #F8FAFC;
+            border-top: 1px solid var(--line, #E2E8F0);
+            font-size: 12px;
+            color: #475569;
+          }
+
+          /* Bottom Action Strip */
+          #order-journey .esj-end {
+            margin-top: 22px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap;
+          }
+          #order-journey .esj-end > span {
+            font-size: 13.5px;
+            color: #64748B;
+          }
+          #order-journey .esj-cta,
+          #order-journey .esj-cta span {
+            color: #FFFFFF !important;
+          }
+          #order-journey .esj-cta {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            min-height: 46px;
+            padding: 0 24px;
+            border-radius: 6px;
+            background: #0059FF;
+            font-size: 14.5px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: background 0.15s ease;
+          }
+          #order-journey .esj-cta:hover {
+            background: #0339B8;
+          }
+
+          /* Mobile Layout */
+          @media (max-width: 959px) {
+            #order-journey.esj-band { padding: 52px 0; }
+            #order-journey .esj-frame { grid-template-columns: minmax(0, 1fr); }
+            #order-journey .esj-list {
+              display: grid;
+              grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+            #order-journey .esj-tab {
+              grid-template-columns: 28px minmax(0, 1fr);
+              gap: 8px;
+              padding: 14px 14px;
+              border-right: 1px solid var(--line, #E2E8F0);
+              border-bottom: 1px solid var(--line, #E2E8F0);
+              align-items: center;
+            }
+            #order-journey .esj-tab:nth-child(2n) { border-right: 0; }
+            #order-journey .esj-tab:last-child { border-bottom: 1px solid var(--line, #E2E8F0); }
+            #order-journey .esj-tab[aria-pressed="true"] { box-shadow: inset 0 -2px 0 #0059FF; }
+            #order-journey .esj-tab > i { padding-top: 0; font-size: 11px; }
+            #order-journey .esj-tab b { font-size: 13px; }
+            #order-journey .esj-tab small { display: none; }
+            #order-journey .esj-stage { border-left: 0; }
+            #order-journey .esj-stage-bar { padding: 11px 16px; }
+            #order-journey .esj-stage-body { padding: 18px 16px; }
+            #order-journey .esj-say { display: block; }
+            #order-journey .esj-card-top,
+            #order-journey .esj-row,
+            #order-journey .esj-total,
+            #order-journey .esj-timeline,
+            #order-journey .esj-file,
+            #order-journey .esj-file-note { padding-left: 16px; padding-right: 16px; }
+            #order-journey .esj-card.esj-blue { padding: 20px 16px; }
+            #order-journey .esj-eta-time { font-size: 23px; }
+            #order-journey .esj-cd-tile strong { font-size: 24px; }
+            #order-journey .esj-end { flex-direction: column; align-items: stretch; text-align: center; }
+            #order-journey .esj-cta { width: 100%; }
+          }
+
+          /* Dark Mode Support */
+          :root[data-theme="dark"] #order-journey.esj-band {
+            background: var(--white, #181B20);
+            background-image: none !important;
+            color: var(--charcoal, #F3F5F7);
+          }
+          :root[data-theme="dark"] #order-journey .esj-frame {
+            background: var(--white, #181B20);
+            border-color: var(--line, #124585);
+          }
+          :root[data-theme="dark"] #order-journey .esj-list {
+            background: var(--white, #181B20);
+          }
+          :root[data-theme="dark"] #order-journey .esj-tab {
+            border-color: var(--line, #124585);
+          }
+          :root[data-theme="dark"] #order-journey .esj-tab:hover {
+            background: rgba(255, 255, 255, 0.03);
+          }
+          :root[data-theme="dark"] #order-journey .esj-tab[aria-pressed="true"] {
+            background: rgba(59, 130, 246, 0.10);
+            box-shadow: inset 3px 0 0 #3B82F6;
+          }
+          :root[data-theme="dark"] #order-journey .esj-tab > i {
+            color: var(--body-ink, #A9B0BB);
+          }
+          :root[data-theme="dark"] #order-journey .esj-tab[aria-pressed="true"] > i {
+            color: #60A5FA;
+          }
+          :root[data-theme="dark"] #order-journey .esj-tab b,
+          :root[data-theme="dark"] #order-journey .esj-tab[aria-pressed="true"] b,
+          :root[data-theme="dark"] #order-journey .esj-h,
+          :root[data-theme="dark"] #order-journey .esj-row strong,
+          :root[data-theme="dark"] #order-journey .esj-timeline li.on b,
+          :root[data-theme="dark"] #order-journey .esj-file-meta b {
+            color: var(--charcoal, #F3F5F7);
+          }
+          :root[data-theme="dark"] #order-journey .esj-tab small,
+          :root[data-theme="dark"] #order-journey .esj-sub,
+          :root[data-theme="dark"] #order-journey .esj-row,
+          :root[data-theme="dark"] #order-journey .esj-timeline li .esj-w,
+          :root[data-theme="dark"] #order-journey .esj-timeline li.on .esj-d,
+          :root[data-theme="dark"] #order-journey .esj-file-meta small,
+          :root[data-theme="dark"] #order-journey .esj-file-note,
+          :root[data-theme="dark"] #order-journey .esj-stage-bar,
+          :root[data-theme="dark"] #order-journey .esj-end > span {
+            color: var(--body-ink, #A9B0BB);
+          }
+          :root[data-theme="dark"] #order-journey .esj-stage {
+            background: #12161E;
+            border-left-color: var(--line, #124585);
+          }
+          :root[data-theme="dark"] #order-journey .esj-stage-bar {
+            background: var(--white, #181B20);
+            border-bottom-color: var(--line, #124585);
+          }
+          :root[data-theme="dark"] #order-journey .esj-stage-bar #esj-stage-step {
+            color: #93C5FD;
+          }
+          :root[data-theme="dark"] #order-journey .esj-say {
+            color: #CBD5E1;
+          }
+          :root[data-theme="dark"] #order-journey .esj-card {
+            background: var(--white, #181B20);
+            border-color: var(--line, #124585);
+          }
+          :root[data-theme="dark"] #order-journey .esj-card-top,
+          :root[data-theme="dark"] #order-journey .esj-row,
+          :root[data-theme="dark"] #order-journey .esj-file {
+            border-bottom-color: rgba(255, 255, 255, 0.08);
+          }
+          :root[data-theme="dark"] #order-journey .esj-card.esj-blue {
+            background: #032278;
+            border-color: #1D5BA8;
+          }
+          :root[data-theme="dark"] #order-journey .esj-tag.proc {
+            background: rgba(59, 130, 246, 0.14);
+            border-color: rgba(96, 165, 250, 0.35);
+            color: #93C5FD;
+          }
+          :root[data-theme="dark"] #order-journey .esj-tag.done,
+          :root[data-theme="dark"] #order-journey .esj-panel.full .esj-tag.proc {
+            background: #0059FF;
+            border-color: #0059FF;
+            color: #FFFFFF;
+          }
+          :root[data-theme="dark"] #order-journey .esj-timeline li:not(:last-child)::before {
+            background: var(--line, #124585);
+          }
+          :root[data-theme="dark"] #order-journey .esj-timeline li > i {
+            background: #12161E;
+            border-color: var(--line-strong, #1D5BA8);
+          }
+          :root[data-theme="dark"] #order-journey .esj-file-ico {
+            background: rgba(59, 130, 246, 0.14);
+            border-color: rgba(96, 165, 250, 0.25);
+            color: #93C5FD;
+          }
+          :root[data-theme="dark"] #order-journey .esj-dl {
+            background: #12161E;
+            border-color: var(--line-strong, #1D5BA8);
+            color: var(--charcoal, #F3F5F7);
+          }
+          :root[data-theme="dark"] #order-journey .esj-dl.primary {
+            background: #0059FF;
+            border-color: #0059FF;
+            color: #FFFFFF;
+          }
+          :root[data-theme="dark"] #order-journey .esj-file-note {
+            background: rgba(255, 255, 255, 0.03);
+            border-top-color: var(--line, #124585);
+          }
+          @media (max-width: 959px) {
+            :root[data-theme="dark"] #order-journey .esj-tab[aria-pressed="true"] {
+              box-shadow: inset 0 -2px 0 #3B82F6;
+            }
+          }
+        </style>
+
+        <div class="wrap">
+          <div class="sec-bar">
+            <h2 id="esj-heading">See Every Step Until Your Stamp Is Ready.</h2>
+            <span class="bar-rule" aria-hidden="true"></span>
+            <span class="bar-tag">ORDER PREVIEW</span>
+          </div>
+          <p class="sec-intro">Here is what you get with every order, from full pricing to your official stamp certificate.</p>
+
+          <div class="esj-frame">
+            <div class="esj-list" role="tablist" aria-label="Order journey previews">
+              <button type="button" class="esj-tab" data-esj-tab="0" data-esj-desc="Stamp duty, processing fee, and any late penalty are all listed upfront before you pay." aria-pressed="true">
+                <i>01</i>
+                <span>
+                  <b>See the full price first</b>
+                  <small>Stamp duty, processing fee, and any late penalty are all listed upfront before you pay.</small>
+                </span>
+              </button>
+
+              <button type="button" class="esj-tab" data-esj-tab="1" data-esj-desc="Every step shows who acted and the exact timestamp." aria-pressed="false">
+                <i>02</i>
+                <span>
+                  <b>Track every step</b>
+                  <small>Every step shows who acted and the exact timestamp.</small>
+                </span>
+              </button>
+
+              <button type="button" class="esj-tab" data-esj-tab="2" data-esj-desc="Live turnaround countdown: 2 hours for Express, 1–3 working days for Standard." aria-pressed="false">
+                <i>03</i>
+                <span>
+                  <b>Know when it&rsquo;s ready</b>
+                  <small>Live turnaround countdown: 2 hours for Express, 1&ndash;3 working days for Standard.</small>
+                </span>
+              </button>
+
+              <button type="button" class="esj-tab" data-esj-tab="3" data-esj-desc="Both are emailed to you and stored safely in your account for 7 years." aria-pressed="false">
+                <i>04</i>
+                <span>
+                  <b>Download certificate &amp; receipt</b>
+                  <small>Both are emailed to you and stored safely in your account for 7 years.</small>
+                </span>
+              </button>
+            </div>
+
+            <div class="esj-stage">
+              <div class="esj-stage-bar">
+                <span id="esj-stage-step">STEP 01 / 04</span>
+                <span>SAMPLE ORDER</span>
+              </div>
+
+              <div class="esj-stage-body">
+                <p class="esj-say" id="esj-mobile-desc">Stamp duty, processing fee, and any late penalty are all listed upfront before you pay.</p>
+
+                <div class="esj-pics">
+                  <!-- Panel 0: Pricing Breakdown -->
+                  <div class="esj-panel on" data-esj-panel="0">
+                    <div class="esj-card">
+                      <div class="esj-card-top stack">
+                        <strong class="esj-h">Tenancy Agreement</strong>
+                        <span class="esj-sub">RM 1,500 per month &middot; 1 year</span>
+                      </div>
+                      <div class="esj-row"><span>LHDN Stamp Duty</span><strong>RM 72.00</strong></div>
+                      <div class="esj-row"><span>Processing Fee</span><strong>RM 50.00</strong></div>
+                      <div class="esj-total">
+                        <span>You pay</span>
+                        <strong>RM 122.00</strong>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Panel 1: Sequential Animated Audit Trail -->
+                  <div class="esj-panel" data-esj-panel="1" id="esj-audit-panel">
+                    <div class="esj-card">
+                      <div class="esj-card-top">
+                        <strong class="esj-h">Audit Trail</strong>
+                        <span class="esj-tag proc" id="esj-audit-pill">In progress</span>
+                      </div>
+                      <ol class="esj-timeline" id="esj-timeline">
+                        <li class="on">
+                          <i><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></i>
+                          <div>
+                            <b>Order submitted</b>
+                            <span class="esj-d">9:14:08 AM, by Nur Aisyah Rahman</span>
+                            <span class="esj-w">Waiting</span>
+                          </div>
+                        </li>
+                        <li>
+                          <i><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></i>
+                          <div>
+                            <b>Paid via FPX</b>
+                            <span class="esj-d">9:16:32 AM, by Nur Aisyah Rahman</span>
+                            <span class="esj-w">Waiting</span>
+                          </div>
+                        </li>
+                        <li>
+                          <i><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></i>
+                          <div>
+                            <b>Document review</b>
+                            <span class="esj-d">10:05:17 AM, by eStamp</span>
+                            <span class="esj-w">Waiting</span>
+                          </div>
+                        </li>
+                        <li>
+                          <i><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></i>
+                          <div>
+                            <b>Submitted to LHDN</b>
+                            <span class="esj-d">10:41:52 AM, by eStamp</span>
+                            <span class="esj-w">Waiting</span>
+                          </div>
+                        </li>
+                        <li>
+                          <i><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></i>
+                          <div>
+                            <b>Stamp certificate emailed</b>
+                            <span class="esj-d">3:23:04 PM, by eStamp</span>
+                            <span class="esj-w">Waiting</span>
+                          </div>
+                        </li>
+                      </ol>
+                    </div>
+                  </div>
+
+                  <!-- Panel 2: Live ETA & Countdown -->
+                  <div class="esj-panel" data-esj-panel="2">
+                    <div class="esj-card esj-blue">
+                      <div class="esj-eta-top">
+                        <span>Estimated completion</span>
+                        <em>EXPRESS &middot; 2-HOUR SLA</em>
+                      </div>
+                      <strong class="esj-eta-time" id="esj-eta-headline">Today, 11:21 AM</strong>
+                      <p class="esj-eta-sub">2 hours after your payment is verified.</p>
+                      <div class="esj-cd-grid">
+                        <div class="esj-cd-tile">
+                          <strong id="esj-cd-h">01</strong>
+                          <span>hours</span>
+                        </div>
+                        <div class="esj-cd-tile">
+                          <strong id="esj-cd-m">41</strong>
+                          <span>mins</span>
+                        </div>
+                        <div class="esj-cd-tile">
+                          <strong id="esj-cd-s">56</strong>
+                          <span>secs</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Panel 3: Files Download -->
+                  <div class="esj-panel" data-esj-panel="3">
+                    <div class="esj-card">
+                      <div class="esj-card-top">
+                        <strong class="esj-h">Files</strong>
+                        <span class="esj-tag done">Completed</span>
+                      </div>
+                      <div class="esj-file">
+                        <div class="esj-file-ico" aria-hidden="true">
+                          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
+                        </div>
+                        <div class="esj-file-meta">
+                          <b>Stamp certificate</b>
+                          <small>Ready to download</small>
+                        </div>
+                        <span class="esj-dl primary" aria-hidden="true">
+                          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                        </span>
+                      </div>
+                      <div class="esj-file">
+                        <div class="esj-file-ico" aria-hidden="true">
+                          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1z"/><line x1="8" y1="8" x2="16" y2="8"/><line x1="8" y1="12" x2="16" y2="12"/><line x1="8" y1="16" x2="12" y2="16"/></svg>
+                        </div>
+                        <div class="esj-file-meta">
+                          <b>Payment receipt</b>
+                          <small>PDF, RM 122.00</small>
+                        </div>
+                        <span class="esj-dl" aria-hidden="true">
+                          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                        </span>
+                      </div>
+                      <div class="esj-file">
+                        <div class="esj-file-ico" aria-hidden="true">
+                          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                        </div>
+                        <div class="esj-file-meta">
+                          <b>Tenancy-Agreement.pdf</b>
+                          <small>Your document</small>
+                        </div>
+                        <span class="esj-dl" aria-hidden="true">
+                          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                        </span>
+                      </div>
+                      <div class="esj-file-note">Your stamp certificate and receipt are also sent to your email.</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="esj-end">
+            <span>Most documents are completed within 1&ndash;3 working days.</span>
+            <a href="javascript:void(0)" onclick="openStampWizard()" class="esj-cta">
+              <span>Start Stamping Now</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </a>
           </div>
         </div>
       </section>
@@ -1304,6 +2392,61 @@
           </li>
         </ol>
 
+        <div class="rail-confirmed-art" id="rail-confirmed-art" aria-hidden="true">
+          <div class="rail-art-stage">
+            <svg class="rail-art-svg" viewBox="0 0 220 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <radialGradient id="idxRailGlow" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#60A5FA" stop-opacity="0.34"/>
+                  <stop offset="65%" stop-color="#3B82F6" stop-opacity="0.10"/>
+                  <stop offset="100%" stop-color="#3B82F6" stop-opacity="0"/>
+                </radialGradient>
+                <linearGradient id="idxRailDocGrad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#FFFFFF"/>
+                  <stop offset="100%" stop-color="#DBEAFE"/>
+                </linearGradient>
+                <linearGradient id="idxRailSealGrad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#34D399"/>
+                  <stop offset="100%" stop-color="#059669"/>
+                </linearGradient>
+              </defs>
+              <circle cx="110" cy="100" r="88" fill="url(#idxRailGlow)"/>
+              <g class="rail-art-orbit">
+                <circle cx="110" cy="100" r="76" stroke="rgba(147,197,253,0.34)" stroke-width="1.5" stroke-dasharray="6 8"/>
+                <circle cx="186" cy="100" r="4" fill="#93C5FD" opacity="0.85"/>
+                <circle cx="34" cy="100" r="3" fill="#FBBF24" opacity="0.85"/>
+              </g>
+              <g class="rail-art-sparks">
+                <circle cx="48" cy="48" r="3" fill="#FBBF24" opacity="0.9"/>
+                <path d="M172 42l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#93C5FD" opacity="0.9"/>
+                <circle cx="174" cy="152" r="2.5" fill="#6EE7B7" opacity="0.9"/>
+                <circle cx="46" cy="144" r="2" fill="#BFDBFE" opacity="0.75"/>
+              </g>
+              <g class="rail-art-doc">
+                <rect x="64" y="34" width="90" height="122" rx="12" fill="rgba(2,17,61,0.35)" transform="translate(0 6)"/>
+                <path d="M64 46C64 39.373 69.373 34 76 34H128L154 60V144C154 150.627 148.627 156 142 156H76C69.373 156 64 150.627 64 144V46Z" fill="url(#idxRailDocGrad)" stroke="rgba(255,255,255,0.65)" stroke-width="1.5"/>
+                <path d="M128 34V52C128 56.418 131.582 60 136 60H154L128 34Z" fill="#93C5FD"/>
+                <rect x="80" y="58" width="34" height="6" rx="3" fill="#032278" opacity="0.85"/>
+                <rect x="80" y="76" width="58" height="5" rx="2.5" fill="#60A5FA" opacity="0.55"/>
+                <rect x="80" y="88" width="50" height="5" rx="2.5" fill="#93C5FD" opacity="0.7"/>
+                <rect x="80" y="100" width="42" height="5" rx="2.5" fill="#93C5FD" opacity="0.55"/>
+                <rect x="80" y="118" width="28" height="5" rx="2.5" fill="#032278" opacity="0.3"/>
+                <g class="rail-art-stamp">
+                  <rect x="69" y="87" width="80" height="24" rx="5" fill="#ECFDF5" fill-opacity="0.96" stroke="#059669" stroke-width="2.2"/>
+                  <rect x="72" y="90" width="74" height="18" rx="3" fill="none" stroke="#059669" stroke-width="1" stroke-dasharray="3 2" opacity="0.7"/>
+                  <text x="109" y="102.8" text-anchor="middle" fill="#047857" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="9.5" font-weight="800" letter-spacing="1.2">SUBMITTED</text>
+                </g>
+                <g class="rail-art-seal">
+                  <circle class="rail-art-pulse" cx="148" cy="136" r="24" stroke="#34D399" stroke-width="2.5" fill="none"/>
+                  <circle cx="148" cy="136" r="24" fill="#02113D" opacity="0.24" transform="translate(0 3)"/>
+                  <circle cx="148" cy="136" r="23" fill="url(#idxRailSealGrad)" stroke="#FFFFFF" stroke-width="3"/>
+                  <path class="rail-art-check" d="M138 136.5L145 143.5L158.5 129.5" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+                </g>
+              </g>
+            </svg>
+          </div>
+        </div>
+
         <div class="rail-foot">
           <ul class="rail-assurance">
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg><span>LHDN Compliant</span></li>
@@ -1326,6 +2469,8 @@
           <div class="prog-track" id="st-prog-wrap"><div class="prog-fill" id="st-prog"></div></div>
 
           <div class="stamp-surface">
+            <div class="st-wizard-grid">
+            <div class="st-wizard-main">
             <!-- STEP 1 -->
             <div class="stamp-step active" data-step="1">
               <div id="st-cart-box" style="display:none; margin-bottom:18px; padding:14px 16px; border-radius:10px; background:#F8FAFC; border:1px solid #E2E8F0;">
@@ -1371,7 +2516,7 @@
                     </div>
                   </div>
                 </div>
-                <div class="date-status" id="st-date-status"></div>
+                <div class="date-status" id="st-date-status" style="display:none !important;"></div>
               </div>
 
               <div class="field">
@@ -1383,7 +2528,10 @@
                   <span>PDF, DOC, DOCX, JPG / PNG</span>
                 </div>
                 <div class="file-pill" id="st-file-pill">
-                  <span id="st-file-name">document.pdf</span>
+                  <span style="min-width:0; display:flex; flex-direction:column; gap:1px;">
+                    <span id="st-file-name" style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">document.pdf</span>
+                    <span id="st-file-size" style="font-size:11.5px; font-weight:500; color:#475569;"></span>
+                  </span>
                   <button type="button" class="file-rm" id="st-file-rm">&times;</button>
                 </div>
               </div>
@@ -1460,7 +2608,7 @@
 
             <!-- STEP 3 -->
             <div class="stamp-step" data-step="3">
-              <div class="os-card">
+              <div class="os-card" style="overflow:visible;">
                 <div id="st-summary-list"></div>
                 <div class="os-foot">
                   <div>
@@ -1468,6 +2616,34 @@
                     <span style="font-size:12.5px; color:#475569;" id="st-total-sub">Total Payable</span>
                   </div>
                   <div class="os-due" id="st-total">RM 30.00</div>
+                </div>
+              </div>
+
+              <!-- Inline Manual Payment (Auto-shown only when ANY document selects Express = Yes) -->
+              <div id="st-pay-method-panel" style="display:none; margin-top:16px; border:1px solid #D4D8DF; border-radius:14px; background:#FFFFFF; padding:18px;">
+                <div style="display:flex; margin-bottom:14px; padding:10px 13px; border-radius:10px; background:#EFF6FF; border:1px solid #93C5FD; color:#032278; font-size:12.5px; font-weight:600; align-items:center; gap:8px;">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex:none;"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                  <span>Express Stamping can only be paid by bank transfer or DuitNow QR. Please transfer and upload your receipt below.</span>
+                </div>
+                <div style="padding:16px; border:1px solid #D4D8DF; border-radius:12px; background:#F8FAFC;">
+                  <div style="margin:0 0 12px; font-size:11px; font-weight:700; letter-spacing:0.12em; color:#616772; text-transform:uppercase;">BANK TRANSFER DETAILS</div>
+                  <div style="display:grid; gap:9px; font-size:13px;">
+                    <div style="display:flex; justify-content:space-between; gap:10px; align-items:center;"><span style="color:#616772;">Bank</span><strong style="color:#1F2937;">Maybank Berhad</strong></div>
+                    <div style="display:flex; justify-content:space-between; gap:10px; align-items:center;"><span style="color:#616772;">Account no.</span><span style="display:inline-flex; align-items:center; gap:8px;"><strong style="color:#1F2937; font-variant-numeric:tabular-nums;">5142 0899 1234</strong><button type="button" onclick="var b=this; navigator.clipboard?.writeText('514208991234').then(function(){ b.textContent='Copied'; setTimeout(function(){ b.textContent='Copy'; }, 1600); });" style="font-size:11.5px; font-weight:600; color:#0059FF; background:#FFFFFF; border:1px solid #BFDBFE; border-radius:7px; padding:3px 10px; cursor:pointer;">Copy</button></span></div>
+                    <div style="display:flex; justify-content:space-between; gap:10px; align-items:center;"><span style="color:#616772;">Account name</span><strong style="color:#1F2937;">eStamp Digital Services</strong></div>
+                    <div style="display:flex; justify-content:space-between; gap:10px; align-items:center; padding-top:10px; border-top:1px solid #E2E8F0;"><span style="color:#616772; font-weight:500;">Amount to transfer</span><strong id="st-bank-amt-due" style="color:#032278; font-family:var(--display); font-size:16px; font-weight:800;">RM 30.00</strong></div>
+                  </div>
+                  <div style="margin-top:14px; padding:14px; border-radius:12px; background:#FFFFFF; border:1px solid #E2E8F0; text-align:center;">
+                    <div style="margin:0 0 10px; font-size:11px; font-weight:700; letter-spacing:0.12em; color:#032278; text-transform:uppercase;">DUITNOW QR</div>
+                    <div style="padding:18px 12px; font-size:12.5px; color:#616772; border:1px dashed #CBD5E1; border-radius:10px; background:#F8FAFC;">DuitNow QR preview (synced from Admin &rarr; Settings &rarr; Manual Payment)</div>
+                  </div>
+                  <p style="font-size:12px; color:#616772; margin:14px 0 8px; line-height:1.55;">After you transfer, upload a screenshot of the receipt below. Our team verifies the payment manually and the process starts once it is confirmed.</p>
+                  <input type="file" id="st-manual-receipt" accept=".pdf,.jpg,.jpeg,.png" hidden>
+                  <button type="button" id="st-manual-receipt-btn" onclick="document.getElementById('st-manual-receipt').click()" style="width:100%; padding:12px 14px; border-radius:10px; border:1.5px dashed #93C5FD; background:#FFFFFF; color:#032278; font-size:13px; font-weight:600; cursor:pointer; text-align:center;">Choose transfer receipt (JPG, PNG or PDF, max 5MB)</button>
+                  <div id="st-manual-receipt-pill" style="display:none; margin-top:8px; padding:9px 12px; border-radius:9px; background:#EFF6FF; border:1px solid #BFDBFE; font-size:12.5px; font-weight:600; color:#032278; align-items:center; justify-content:space-between; gap:8px;">
+                    <span id="st-manual-receipt-name" style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">receipt.pdf</span>
+                    <button type="button" onclick="clearDemoManualReceipt()" style="border:0; background:none; color:#B91C1C; font-weight:700; cursor:pointer; font-size:16px; line-height:1;">&times;</button>
+                  </div>
                 </div>
               </div>
 
@@ -1494,10 +2670,31 @@
 
             <!-- STEP 4: CONFIRMED -->
             <div class="stamp-step" data-step="4">
-              <div class="conf-hero">
-                <h2 id="ok-greet" style="margin-bottom:8px;">Your order is in, Customer.</h2>
-                <p class="sub" style="margin:0 auto; max-width:440px;">Your document is under stamping process. You will be notified via email once it has been completed.</p>
+              <div class="conf-hero" style="position:relative; display:flex; align-items:flex-start; justify-content:space-between; gap:16px; text-align:left; padding:22px 24px; border-radius:16px; background:linear-gradient(135deg,#EFF6FF 0%,#F8FAFC 100%); border:1px solid #BFDBFE; margin-bottom:16px;">
+                <div style="flex:1; min-width:0;">
+                  <h2 id="ok-greet" style="margin:0 0 8px; color:#032278;">Your order is in, Customer.</h2>
+                  <p class="sub" id="ok-sub-msg" style="font-size:14px; margin:0; max-width:440px; color:#334155;">Your document is under stamping process. You will be notified via email once it has been completed.</p>
+                </div>
+                <div class="conf-submitted-seal" aria-hidden="true" style="flex-shrink:0; width:74px; height:74px; display:flex; align-items:center; justify-content:center;">
+                  <svg viewBox="0 0 90 90" width="74" height="74" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="20" y="10" width="50" height="66" rx="8" fill="#FFFFFF" stroke="#0059FF" stroke-width="2.2"/>
+                    <line x1="30" y1="26" x2="60" y2="26" stroke="#93C5FD" stroke-width="3" stroke-linecap="round"/>
+                    <line x1="30" y1="36" x2="54" y2="36" stroke="#BFDBFE" stroke-width="3" stroke-linecap="round"/>
+                    <line x1="30" y1="46" x2="48" y2="46" stroke="#BFDBFE" stroke-width="3" stroke-linecap="round"/>
+                    <g style="transform-origin:45px 52px; transform:rotate(-12deg); animation:submittedStampPop 0.9s cubic-bezier(0.22,1,0.36,1) both;">
+                      <rect x="14" y="42" width="62" height="22" rx="4" fill="rgba(5,150,105,0.10)" stroke="#059669" stroke-width="2.2"/>
+                      <text x="45" y="57" text-anchor="middle" fill="#059669" font-size="9.5" font-weight="800" letter-spacing="1.2">SUBMITTED</text>
+                    </g>
+                  </svg>
+                </div>
               </div>
+              <style>
+                @keyframes submittedStampPop {
+                  0% { opacity: 0; transform: rotate(-18deg) scale(1.65); }
+                  65% { opacity: 1; transform: rotate(-11deg) scale(0.95); }
+                  100% { opacity: 1; transform: rotate(-12deg) scale(1); }
+                }
+              </style>
               <div class="meta-card" style="padding:18px; border-color:rgba(0,89,255,.22);">
                 <strong style="display:block; font-size:14.5px; color:#1E2547; margin-bottom:6px;">Your User Panel Account Has Been Created</strong>
                 <div style="font-size:13px; color:#475569;">Your login email (<b id="ok-acct-email">-</b>), temporary password, and invoice details have been sent to your email address.</div>
@@ -1512,13 +2709,48 @@
               </div>
               <div class="meta-card">
                 <div class="meta-hd">ORDER DETAILS</div>
-                <div class="meta-row"><span>Order ID</span><b id="ok-order-no">#ORD-8901</b></div>
-                <div class="meta-row"><span>Tracking No.</span><b id="ok-track-no">#346</b></div>
+                <div class="meta-row"><span>Order ID</span><b id="ok-order-no">#2026000001</b></div>
                 <div class="meta-row"><span>Name</span><b id="ok-name">-</b></div>
                 <div class="meta-row"><span>Email</span><b id="ok-email">-</b></div>
+                <div class="meta-row"><span>Document Type</span><b id="ok-type">-</b></div>
+                <div class="meta-row"><span>Agreement Date</span><b id="ok-date">-</b></div>
+              </div>
+              <div class="meta-card">
+                <div class="meta-hd">PAYMENT BREAKDOWN</div>
+                <div class="meta-row"><span>Stamp Duty</span><b id="ok-duty">RM 0.00</b></div>
+                <div class="meta-row"><span>Processing Fee</span><b id="ok-proc">RM 0.00</b></div>
+                <div class="meta-row" id="ok-pen-row" style="display:none;"><span>Late Penalty</span><b id="ok-pen">RM 0.00</b></div>
+                <div class="meta-row" id="ok-copies-row" style="display:none;"><span>Additional Copies</span><b id="ok-copies-fee">RM 0.00</b></div>
+                <div class="meta-row" id="ok-express-row" style="display:none;"><span>Express Submission</span><b id="ok-express-fee">RM 0.00</b></div>
                 <div class="meta-row"><span>Total Paid</span><b id="ok-total">RM 30.00</b></div>
               </div>
               <button type="button" class="btn primary" style="width:100%; height:48px;" onclick="showView('home')">Back to Home</button>
+            </div>
+            </div>
+
+            <aside class="st-estimate-aside" id="st-estimate-aside" aria-live="polite">
+              <div class="st-estimate-card">
+                <div class="st-est-top">
+                  <div class="st-est-kicker">Order summary</div>
+                  <div class="st-est-doc" id="st-est-doc">Select document type</div>
+                </div>
+                <div class="st-est-rows">
+                  <div class="st-est-row"><span>LHDN stamp duty</span><strong id="st-est-duty">RM 0.00</strong></div>
+                  <div class="st-est-row"><span>Processing fee</span><strong id="st-est-proc">RM 0.00</strong></div>
+                  <div class="st-est-row" id="st-est-pen-row" style="display:none;"><span>Late penalty</span><strong id="st-est-pen">RM 0.00</strong></div>
+                  <div class="st-est-row" id="st-est-copy-row" style="display:none;"><span>Additional copies</span><strong id="st-est-copy">RM 0.00</strong></div>
+                  <div class="st-est-row" id="st-est-exp-row" style="display:none;"><span>Express Stamping</span><strong id="st-est-exp">RM 20.00</strong></div>
+                </div>
+                <div class="st-est-total-bar">
+                  <span class="st-est-eyebrow">Total</span>
+                  <div class="st-est-total" id="st-est-total">RM 0.00</div>
+                </div>
+                <div class="st-est-mobile-foot">
+                  <span>Estimated total</span>
+                  <strong id="st-est-total-mob">RM 0.00</strong>
+                </div>
+              </div>
+            </aside>
             </div>
           </div>
         </div>
@@ -1594,6 +2826,72 @@
     var currentStep = 1;
     var acctType = "individual";
 
+    var EXPRESS_CONFIG = {
+      enabled: true,
+      price: 20,
+      durationMinutes: 120,
+      durationLabel: "2 hours",
+      operatingDays: ["Mon", "Tue", "Wed", "Thu", "Fri"],
+      startTime: "09:00",
+      endTime: "17:00",
+      title: "Express Submission",
+      description: "Priority stamping queue processed within 2 hours during operating hours."
+    };
+
+    var PENALTY_RULES = {
+      graceDays: 30,
+      t1Months: 3,
+      t1Min: 50,
+      t1Pct: 10,
+      t2Min: 100,
+      t2Pct: 20
+    };
+
+    function getMalaysiaNowDate() {
+      try {
+        var parts = new Intl.DateTimeFormat("en-CA", {
+          timeZone: "Asia/Kuala_Lumpur",
+          year: "numeric",
+          month: "2-digit",
+          day: "2-digit"
+        }).formatToParts(new Date());
+        var map = {};
+        parts.forEach(function (p) { map[p.type] = p.value; });
+        return new Date(Number(map.year), Number(map.month) - 1, Number(map.day));
+      } catch (e) {
+        var d = new Date();
+        return new Date(d.getFullYear(), d.getMonth(), d.getDate());
+      }
+    }
+
+    function isExpressAvailableNow() {
+      if (!EXPRESS_CONFIG.enabled) return false;
+      try {
+        var parts = new Intl.DateTimeFormat("en-GB", {
+          timeZone: "Asia/Kuala_Lumpur",
+          weekday: "short",
+          hour: "2-digit",
+          minute: "2-digit",
+          hour12: false
+        }).formatToParts(new Date());
+        var map = {};
+        parts.forEach(function (p) { map[p.type] = p.value; });
+        var dayOk = EXPRESS_CONFIG.operatingDays.indexOf(map.weekday) !== -1;
+        var hm = map.hour + ":" + map.minute;
+        return dayOk && hm >= EXPRESS_CONFIG.startTime && hm < EXPRESS_CONFIG.endTime;
+      } catch (e) {
+        return false;
+      }
+    }
+
+    function isWithinTier1AfterStamping(dateObj, today0, graceDays, tier1Months) {
+      if (!dateObj) return true;
+      var deadline = new Date(dateObj.getFullYear(), dateObj.getMonth(), dateObj.getDate());
+      deadline.setDate(deadline.getDate() + (graceDays !== undefined ? graceDays : 30));
+      var tierLimit = new Date(deadline.getFullYear(), deadline.getMonth() + (tier1Months || 3), deadline.getDate());
+      return today0.getTime() <= tierLimit.getTime();
+    }
+
     function rm(n) { return "RM " + Number(n || 0).toFixed(2); }
     function esc(s) { return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
     function fmtDate(d) { return String(d.getDate()).padStart(2, "0") + "/" + String(d.getMonth() + 1).padStart(2, "0") + "/" + d.getFullYear(); }
@@ -1609,16 +2907,19 @@
         duty = Math.round((Math.max(0, Number(amt) || 0) * 0.001) * 100) / 100;
       }
       var lateDays = 0;
-      if (dateObj) {
-        var today = new Date();
-        today.setHours(0, 0, 0, 0);
-        var d0 = new Date(dateObj.getTime());
-        d0.setHours(0, 0, 0, 0);
-        lateDays = Math.max(0, Math.floor((today - d0) / 86400000));
-      }
       var penalty = 0;
-      if (lateDays > 90) penalty = Math.max(100, Math.round(duty * 0.2 * 100) / 100);
-      else if (lateDays > 30) penalty = Math.max(50, Math.round(duty * 0.1 * 100) / 100);
+      if (dateObj) {
+        var today0 = getMalaysiaNowDate();
+        var d0 = new Date(dateObj.getFullYear(), dateObj.getMonth(), dateObj.getDate());
+        lateDays = Math.max(0, Math.floor((today0.getTime() - d0.getTime()) / 86400000));
+        if (lateDays > PENALTY_RULES.graceDays) {
+          if (isWithinTier1AfterStamping(d0, today0, PENALTY_RULES.graceDays, PENALTY_RULES.t1Months)) {
+            penalty = Math.max(PENALTY_RULES.t1Min, Math.round(duty * (PENALTY_RULES.t1Pct / 100) * 100) / 100);
+          } else {
+            penalty = Math.max(PENALTY_RULES.t2Min, Math.round(duty * (PENALTY_RULES.t2Pct / 100) * 100) / 100);
+          }
+        }
+      }
       var proc = cfg.proc;
       return { duty: duty, proc: proc, penalty: penalty, lateDays: lateDays, total: duty + proc + penalty };
     }
@@ -1726,6 +3027,8 @@
         document.getElementById("rail-heading").textContent = "Order received";
         document.getElementById("rail-sub").textContent = "We'll email you once your certificate is ready.";
         document.getElementById("rail-steps").style.display = "none";
+        var railArtEl = document.getElementById("rail-confirmed-art");
+        if (railArtEl) railArtEl.style.display = "flex";
         kicker.style.display = "none";
         progWrap.style.display = "none";
       } else {
@@ -1735,7 +3038,12 @@
         progWrap.style.display = "block";
         prog.style.width = (step * 33.333) + "%";
         document.getElementById("rail-steps").style.display = "grid";
+        var railArtElOff = document.getElementById("rail-confirmed-art");
+        if (railArtElOff) railArtElOff.style.display = "none";
       }
+      var estAside = document.getElementById("st-estimate-aside");
+      if (estAside) estAside.style.display = step === 1 ? "grid" : "none";
+      if (step === 1) updateEstimateAside();
       if (step === 3) renderSummary();
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
@@ -1758,24 +3066,89 @@
         amtWrap.style.display = "none";
         document.getElementById("st-amt1").value = "";
       }
+      if (pickedDate) updateDateStatus();
+      else updateEstimateAside();
+    }
+
+    function formatDemoFileSize(file) {
+      if (!file || typeof file.size !== "number") return "";
+      var b = file.size;
+      var s = b >= 1048576 ? (b / 1048576).toFixed(2) + " MB" : (b >= 1024 ? (b / 1024).toFixed(1) + " KB" : b + " B");
+      var parts = String(file.name || "").split(".");
+      var ext = parts.length > 1 ? parts.pop().toUpperCase() : "";
+      return ext ? (s + " · " + ext) : s;
+    }
+
+    function updateEstimateAside() {
+      var elTot = document.getElementById("st-est-total");
+      if (!elTot) return;
+      var amt = Number(document.getElementById("st-amt1")?.value || 0);
+      var duty = 0, proc = 0, pen = 0, copyFee = 0, expFee = 0, grand = 0;
+      var items = cart.slice();
+      if (wizardDocCode) {
+        items.push({ code: wizardDocCode, label: DOC_TYPES[wizardDocCode].label, dateObj: pickedDate, amount: amt, copies: 0, express: false });
+      }
+      if (!items.length) {
+        elTot.textContent = "RM 0.00";
+        document.getElementById("st-est-total-mob").textContent = "RM 0.00";
+        document.getElementById("st-est-doc").textContent = "Select document type";
+        document.getElementById("st-est-duty").textContent = "RM 0.00";
+        document.getElementById("st-est-proc").textContent = "RM 0.00";
+        document.getElementById("st-est-pen-row").style.display = "none";
+        document.getElementById("st-est-copy-row").style.display = "none";
+        document.getElementById("st-est-exp-row").style.display = "none";
+        return;
+      }
+      items.forEach(function (it) {
+        var b = calcBreakdown(it.code, Number(it.amount || 0), it.dateObj);
+        var cp = Number(it.copies || 0) * 10;
+        var ef = it.express ? EXPRESS_CONFIG.price : 0;
+        duty += b.duty; proc += b.proc; pen += b.penalty; copyFee += cp; expFee += ef;
+        grand += b.total + cp + ef;
+      });
+      elTot.textContent = rm(grand);
+      document.getElementById("st-est-total-mob").textContent = rm(grand);
+      document.getElementById("st-est-doc").textContent = items.length > 1 ? (items.length + " documents combined") : items[0].label;
+      document.getElementById("st-est-duty").textContent = rm(duty);
+      document.getElementById("st-est-proc").textContent = rm(proc);
+      document.getElementById("st-est-pen-row").style.display = pen > 0 ? "flex" : "none";
+      document.getElementById("st-est-pen").textContent = rm(pen);
+      document.getElementById("st-est-copy-row").style.display = copyFee > 0 ? "flex" : "none";
+      document.getElementById("st-est-copy").textContent = rm(copyFee);
+      document.getElementById("st-est-exp-row").style.display = expFee > 0 ? "flex" : "none";
+      document.getElementById("st-est-exp").textContent = rm(expFee);
     }
 
     function renderCalendar() {
       var months = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+      var t0 = getMalaysiaNowDate();
       document.getElementById("cd-title").textContent = months[viewM] + " " + viewY;
       var grid = document.getElementById("cd-grid");
-      var html = ["Su","Mo","Tu","We","Th","Fr","Sa"].map(function (w) { return '<div class="cdate-wk">' + w + '</div>'; }).join("");
-      var first = new Date(viewY, viewM, 1).getDay();
+      var html = ["Mo","Tu","We","Th","Fr","Sa","Su"].map(function (w) { return '<div class="cdate-wk">' + w + '</div>'; }).join("");
+      var first = new Date(viewY, viewM, 1);
+      var offset = (first.getDay() + 6) % 7;
       var days = new Date(viewY, viewM + 1, 0).getDate();
-      for (var i = 0; i < first; i++) html += '<div></div>';
-      var now = new Date();
+      for (var i = 0; i < offset; i++) html += '<div></div>';
       for (var d = 1; d <= days; d++) {
-        var isToday = d === now.getDate() && viewM === now.getMonth() && viewY === now.getFullYear();
-        var isSel = pickedDate && d === pickedDate.getDate() && viewM === pickedDate.getMonth() && viewY === pickedDate.getFullYear();
-        html += '<button type="button" class="cdate-day' + (isToday ? ' today' : '') + (isSel ? ' sel' : '') + '" data-d="' + d + '">' + d + '</button>';
+        var cur = new Date(viewY, viewM, d);
+        var isFuture = cur.getTime() > t0.getTime();
+        var isToday = cur.getTime() === t0.getTime();
+        var isSel = pickedDate && cur.getFullYear() === pickedDate.getFullYear() && cur.getMonth() === pickedDate.getMonth() && cur.getDate() === pickedDate.getDate();
+        if (isFuture) {
+          html += '<button type="button" class="cdate-day' + (isToday ? ' today' : '') + '" disabled style="opacity:0.35;cursor:not-allowed;pointer-events:none;">' + d + '</button>';
+        } else {
+          html += '<button type="button" class="cdate-day' + (isToday ? ' today' : '') + (isSel ? ' sel' : '') + '" data-d="' + d + '">' + d + '</button>';
+        }
+      }
+      var nextBtn = document.getElementById("cd-next");
+      if (nextBtn) {
+        var atMaxMonth = viewY > t0.getFullYear() || (viewY === t0.getFullYear() && viewM >= t0.getMonth());
+        nextBtn.disabled = atMaxMonth;
+        nextBtn.style.opacity = atMaxMonth ? "0.35" : "";
+        nextBtn.style.cursor = atMaxMonth ? "not-allowed" : "";
       }
       grid.innerHTML = html;
-      grid.querySelectorAll(".cdate-day").forEach(function (b) {
+      grid.querySelectorAll(".cdate-day[data-d]").forEach(function (b) {
         b.addEventListener("click", function () {
           pickedDate = new Date(viewY, viewM, Number(b.getAttribute("data-d")));
           document.getElementById("st-date-val").textContent = fmtDate(pickedDate);
@@ -1789,16 +3162,12 @@
 
     function updateDateStatus() {
       var el = document.getElementById("st-date-status");
-      if (!pickedDate) { el.style.display = "none"; return; }
-      var b = calcBreakdown(wizardDocCode || "am", 0, pickedDate);
-      if (b.lateDays > 30) {
-        el.className = "date-status late";
-        el.textContent = "Late stamping (" + b.lateDays + " days since signing) — LHDN penalty applies.";
-      } else {
-        el.className = "date-status ok";
-        el.textContent = "Within 30-day period — No late stamping penalty.";
+      if (el) {
+        el.className = "date-status";
+        el.style.display = "none";
+        el.textContent = "";
       }
-      el.style.display = "block";
+      updateEstimateAside();
     }
 
     function syncExtraUI() {
@@ -1868,16 +3237,36 @@
       renderCart();
     }
 
+    function specificStep1Error(hasDoc, hasDate, hasFile) {
+      var missing = [];
+      if (!hasDoc) missing.push("document type");
+      if (!hasDate) missing.push("agreement date");
+      if (!hasFile) missing.push("document file");
+      if (missing.length === 1) {
+        if (missing[0] === "document type") return "Please select a document type.";
+        if (missing[0] === "agreement date") return "Please select the date your agreement was signed.";
+        return "Please upload your document file.";
+      }
+      if (missing.length === 2) return "Please provide your " + missing[0] + " and " + missing[1] + ".";
+      return "Please select a document type, agreement date, and upload your document file.";
+    }
+
+    function specificAmountError(docCode) {
+      if (docCode === "sewa") return "Please enter a valid Monthly Rental amount greater than RM 0.";
+      if (docCode === "pinjaman") return "Please enter a valid Loan Amount greater than RM 0.";
+      return "Please enter a valid Contract Value greater than RM 0.";
+    }
+
     function validateAndBuildEntry() {
       var err = document.getElementById("st-err1");
       if (!wizardDocCode || !pickedDate || !uploadedFile) {
-        err.textContent = "Please select document type, date signed, and upload your file.";
+        err.textContent = specificStep1Error(Boolean(wizardDocCode), Boolean(pickedDate), Boolean(uploadedFile));
         err.classList.add("show");
         return null;
       }
       var amt = Number(document.getElementById("st-amt1").value || 0);
       if (DOC_TYPES[wizardDocCode].adValorem && amt <= 0) {
-        err.textContent = "Please enter a valid agreement/rental/loan value greater than RM 0.";
+        err.textContent = specificAmountError(wizardDocCode);
         err.classList.add("show");
         return null;
       }
@@ -1888,27 +3277,114 @@
         dateObj: new Date(pickedDate.getTime()),
         dateDisp: fmtDate(pickedDate),
         amount: amt,
+        copies: 0,
+        express: false,
         fileName: uploadedFile.name,
+        fileSize: typeof uploadedFile.size === "number" ? uploadedFile.size : null,
         breakdown: calcBreakdown(wizardDocCode, amt, pickedDate)
       };
+    }
+
+    function setDemoCopies(idx, val) {
+      if (!cart[idx]) return;
+      cart[idx].copies = Number(val || 0);
+      renderSummary();
+    }
+
+    function setDemoExpress(idx, val) {
+      if (!cart[idx]) return;
+      if (val && !isExpressAvailableNow()) return;
+      cart[idx].express = Boolean(val);
+      renderSummary();
+    }
+
+    function clearDemoManualReceipt() {
+      var inp = document.getElementById("st-manual-receipt");
+      if (inp) inp.value = "";
+      var pill = document.getElementById("st-manual-receipt-pill");
+      if (pill) pill.style.display = "none";
     }
 
     function renderSummary() {
       var list = document.getElementById("st-summary-list");
       var total = 0;
+      var anyExpress = false;
+      var expressOpen = isExpressAvailableNow();
+      var rules = PENALTY_RULES;
       list.innerHTML = cart.map(function (it, idx) {
-        total += it.breakdown.total;
+        it.breakdown = calcBreakdown(it.code, Number(it.amount || 0), it.dateObj);
+        var cp = Number(it.copies || 0);
+        var cpFee = cp * 10;
+        var exp = expressOpen && Boolean(it.express);
+        it.express = exp;
+        if (exp) anyExpress = true;
+        var expFee = exp ? EXPRESS_CONFIG.price : 0;
+        var sub = it.breakdown.total + cpFee + expFee;
+        total += sub;
+        var yesStyle = exp
+          ? "background:#0059FF;color:#fff;border-color:#0059FF;box-shadow:0 2px 8px rgba(0,89,255,0.28);"
+          : "background:#fff;color:#032278;border-color:#93C5FD;";
+        var noStyle = !exp
+          ? "background:#032278;color:#fff;border-color:#032278;"
+          : "background:#fff;color:#1E293B;border-color:#CBD5E1;";
+        var opts = [0,1,2,3,4,5].map(function (n) {
+          return '<option value="' + n + '"' + (n === cp ? ' selected' : '') + '>' + n + ' ' + (n === 1 ? 'Copy' : 'Copies') + (n > 0 ? ' (+ RM ' + (n * 10).toFixed(2) + ')' : '') + '</option>';
+        }).join("");
+        var lateBanner = (it.breakdown.penalty > 0 && it.breakdown.lateDays > rules.graceDays)
+          ? '<div style="font-size:11.5px;color:#92400E;padding:6px 0 8px;line-height:1.55;">'
+            + '<div><strong>Late by ' + it.breakdown.lateDays + ' days (&gt; ' + rules.graceDays + ' days) &mdash; LHDN Penalty:</strong></div>'
+            + '<div>(a) RM' + rules.t1Min.toFixed(2) + ' or ' + rules.t1Pct + '% of the duty stamp, whichever is higher (within ' + rules.t1Months + ' months)</div>'
+            + '<div>(b) RM' + rules.t2Min.toFixed(2) + ' or ' + rules.t2Pct + '% of the duty stamp, whichever is higher (after ' + rules.t1Months + ' months)</div>'
+            + '</div>'
+          : '';
         return '<div class="os-sec">'
-          + '<span class="eyebrow" style="margin-bottom:4px;">' + (cart.length > 1 ? 'STAMP #' + (idx + 1) : 'ORDER SUMMARY') + '</span>'
-          + '<div class="os-doc">' + esc(it.label) + '</div>'
-          + '<div style="font-size:12.5px; color:#64748B; margin-bottom:8px;">Signed: ' + esc(it.dateDisp) + ' &middot; ' + esc(it.fileName) + '</div>'
+          + '<div style="margin-bottom:10px;">'
+          + '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">'
+          + '<span class="eyebrow" style="margin:0;">STAMP #' + (idx + 1) + ' &middot; ' + esc(it.label) + '</span>'
+          + '<span style="font-size:12px;color:#64748B;">' + esc(it.dateDisp) + '</span>'
+          + '</div>'
+          + '<div style="font-size:11.5px;color:#334155;margin-top:4px;font-weight:600;">Date Document Signed: ' + esc(it.dateDisp) + '</div>'
+          + '<div style="font-size:11.5px;color:' + (exp ? '#0059FF' : '#616772') + ';margin-top:2px;font-weight:600;">Estimated completion: ' + (exp ? 'Within ' + esc(EXPRESS_CONFIG.durationLabel) + ' (Express)' : '1 - 3 working days') + '</div>'
+          + '</div>'
+          + '<div style="margin-bottom:10px;"><label style="display:block;font-size:12px;font-weight:600;color:#475569;margin-bottom:5px;">Additional Copies</label><select onchange="setDemoCopies(' + idx + ', this.value)" style="width:100%;height:38px;border:1px solid #CBD5E1;border-radius:8px;padding:0 10px;font:inherit;font-size:13px;background:#fff;">' + opts + '</select></div>'
+          + '<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin:10px 0 12px;padding:13px 15px;border-radius:12px;background:linear-gradient(135deg,#EFF6FF 0%,#F8FBFF 100%);border:1.5px solid ' + (exp ? '#0059FF' : '#93C5FD') + ';box-shadow:' + (exp ? '0 0 0 3px rgba(0,89,255,0.14), 0 6px 18px rgba(0,89,255,0.16)' : '0 2px 10px rgba(0,89,255,0.08)') + ';flex-wrap:wrap;">'
+          + '<div style="min-width:0;flex:1 1 220px;">'
+          + '<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">'
+          + '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#0059FF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" style="flex:none;" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>'
+          + '<span style="font-size:13.5px;font-weight:800;color:#032278;">' + esc(EXPRESS_CONFIG.title) + '</span>'
+          + '<span style="font-size:11px;font-weight:700;color:#FFFFFF;background:#032278;padding:2px 8px;border-radius:999px;">+RM ' + Number(EXPRESS_CONFIG.price).toFixed(2) + '</span>'
+          + '</div>'
+          + '<div style="margin-top:5px;font-size:12px;font-weight:600;color:#1E3A8A;line-height:1.45;">' + esc(EXPRESS_CONFIG.description) + ' (' + esc(EXPRESS_CONFIG.operatingDays.join(', ')) + ', ' + esc(EXPRESS_CONFIG.startTime) + ' &ndash; ' + esc(EXPRESS_CONFIG.endTime) + ' MYT)</div>'
+          + '</div>'
+          + '<div style="display:inline-flex;gap:6px;flex-shrink:0;">'
+          + '<button type="button" ' + (expressOpen ? '' : 'disabled ') + 'onclick="setDemoExpress(' + idx + ', true)" style="padding:6px 14px;border-radius:8px;border:1px solid;font-size:12.5px;font-weight:700;' + (expressOpen ? 'cursor:pointer;' : 'opacity:0.45;cursor:not-allowed;') + yesStyle + '">Yes</button>'
+          + '<button type="button" onclick="setDemoExpress(' + idx + ', false)" style="padding:6px 14px;border-radius:8px;border:1px solid;font-size:12.5px;font-weight:700;cursor:pointer;' + noStyle + '">No</button>'
+          + '</div></div>'
           + '<div class="os-row"><span>Stamp Duty</span><b>' + rm(it.breakdown.duty) + '</b></div>'
           + '<div class="os-row"><span>Processing Fee</span><b>' + rm(it.breakdown.proc) + '</b></div>'
           + '<div class="os-row"><span>Late Penalty</span><b>' + rm(it.breakdown.penalty) + '</b></div>'
+          + lateBanner
+          + '<details style="border-bottom:1px solid #E2E8F0;padding:2px 0 6px;margin-bottom:4px;">'
+          + '<summary style="cursor:pointer;font-size:12px;font-weight:600;color:#0B5CAB;list-style:none;display:flex;justify-content:space-between;align-items:center;padding:4px 0;"><span>Penalty details</span></summary>'
+          + '<div style="padding:4px 0;font-size:12px;line-height:1.55;color:#475569;">'
+          + '<p style="margin:0 0 6px;padding:0;font-size:12px;line-height:1.55;">A document must be stamped within ' + rules.graceDays + ' days from the date it is executed in Malaysia or within ' + rules.graceDays + ' days after it is received in Malaysia if it is executed outside Malaysia. If it is not executed within the prescribed period, a penalty of:</p>'
+          + '<p style="margin:0 0 4px;padding:0 0 0 10px;font-size:12px;line-height:1.55;">(a) RM' + rules.t1Min.toFixed(2) + ' or ' + rules.t1Pct + '% of the duty stamp, whichever is higher, if it is stamped within ' + rules.t1Months + ' months after the time for stamping.</p>'
+          + '<p style="margin:0;padding:0 0 0 10px;font-size:12px;line-height:1.55;">(b) RM' + rules.t2Min.toFixed(2) + ' or ' + rules.t2Pct + '% of the duty stamp, whichever is higher, if it is stamped after ' + rules.t1Months + ' months after the time for stamping.</p>'
+          + '</div>'
+          + '</details>'
+          + '<div class="os-row"><span>Additional Copies (' + cp + ')</span><b>' + rm(cpFee) + '</b></div>'
+          + '<div class="os-row"><span>Express Submission</span><b>' + rm(expFee) + '</b></div>'
+          + '<div class="os-row" style="padding-top:8px;border-top:1px solid #E2E8F0;font-weight:700;"><span>Subtotal #' + (idx + 1) + '</span><b>' + rm(sub) + '</b></div>'
           + '</div>';
       }).join("");
-      document.getElementById("st-total-sub").textContent = cart.length > 1 ? (cart.length + " Documents Combined") : "Total Payable";
+      document.getElementById("st-total-sub").textContent = cart.length > 1 ? ("Combined Total (" + cart.length + " Stamps)") : "Total Payable";
       document.getElementById("st-total").textContent = rm(total);
+      var bankAmt = document.getElementById("st-bank-amt-due");
+      if (bankAmt) bankAmt.textContent = rm(total);
+      var payPanel = document.getElementById("st-pay-method-panel");
+      if (payPanel) payPanel.style.display = anyExpress ? "block" : "none";
+      var payBtn = document.getElementById("st-pay");
+      if (payBtn) payBtn.textContent = anyExpress ? "Submit Order & Receipt" : "Proceed to Payment";
     }
 
     function openLegalModal(type) {
@@ -1993,10 +3469,16 @@
         renderCalendar();
       });
       document.getElementById("cd-prev").addEventListener("click", function (e) { e.stopPropagation(); viewM--; if (viewM < 0) { viewM = 11; viewY--; } renderCalendar(); });
-      document.getElementById("cd-next").addEventListener("click", function (e) { e.stopPropagation(); viewM++; if (viewM > 11) { viewM = 0; viewY++; } renderCalendar(); });
+      document.getElementById("cd-next").addEventListener("click", function (e) {
+        e.stopPropagation();
+        var t0 = getMalaysiaNowDate();
+        if (viewY > t0.getFullYear() || (viewY === t0.getFullYear() && viewM >= t0.getMonth())) return;
+        viewM++; if (viewM > 11) { viewM = 0; viewY++; }
+        renderCalendar();
+      });
       document.getElementById("cd-today").addEventListener("click", function (e) {
         e.stopPropagation();
-        var n = new Date(); viewY = n.getFullYear(); viewM = n.getMonth(); pickedDate = new Date(viewY, viewM, n.getDate());
+        var n = getMalaysiaNowDate(); viewY = n.getFullYear(); viewM = n.getMonth(); pickedDate = new Date(viewY, viewM, n.getDate());
         document.getElementById("st-date-val").textContent = fmtDate(pickedDate);
         document.getElementById("st-date-val").classList.remove("ph");
         document.getElementById("st-cdate").classList.remove("open");
@@ -2015,14 +3497,42 @@
       drop.addEventListener("click", function () { fileIn.click(); });
       fileIn.addEventListener("change", function () {
         if (fileIn.files && fileIn.files[0]) {
-          uploadedFile = fileIn.files[0];
+          var f = fileIn.files[0];
+          var err1 = document.getElementById("st-err1");
+          var ext = (f.name.split(".").pop() || "").toLowerCase();
+          var allowed = ["pdf", "doc", "docx", "jpg", "jpeg", "png"];
+          if (allowed.indexOf(ext) === -1) {
+            fileIn.value = "";
+            if (err1) { err1.textContent = "Unsupported file type. Allowed: PDF, DOC, DOCX, JPG, PNG."; err1.classList.add("show"); }
+            return;
+          }
+          if (f.size > 10 * 1024 * 1024) {
+            fileIn.value = "";
+            if (err1) { err1.textContent = "File exceeds the 10 MB upload limit."; err1.classList.add("show"); }
+            return;
+          }
+          if (err1) err1.classList.remove("show");
+          uploadedFile = f;
           document.getElementById("st-file-name").textContent = uploadedFile.name;
+          var fsEl = document.getElementById("st-file-size");
+          if (fsEl) fsEl.textContent = formatDemoFileSize(uploadedFile);
           document.getElementById("st-file-pill").classList.add("show");
         }
       });
       document.getElementById("st-file-rm").addEventListener("click", function () {
         uploadedFile = null; fileIn.value = "";
+        var fsEl = document.getElementById("st-file-size");
+        if (fsEl) fsEl.textContent = "";
         document.getElementById("st-file-pill").classList.remove("show");
+      });
+      var amt1El = document.getElementById("st-amt1");
+      if (amt1El) amt1El.addEventListener("input", updateEstimateAside);
+      var mrIn = document.getElementById("st-manual-receipt");
+      if (mrIn) mrIn.addEventListener("change", function () {
+        if (mrIn.files && mrIn.files[0]) {
+          document.getElementById("st-manual-receipt-name").textContent = mrIn.files[0].name;
+          document.getElementById("st-manual-receipt-pill").style.display = "flex";
+        }
       });
 
       document.getElementById("st-extra-toggle").addEventListener("change", syncExtraUI);
@@ -2061,11 +3571,43 @@
 
       document.getElementById("st-back2").addEventListener("click", function () { setStep(1); });
       document.getElementById("st-next2").addEventListener("click", function () {
+        var comp = document.getElementById("st-company").value.trim();
         var nm = document.getElementById("st-name").value.trim();
         var em = document.getElementById("st-email").value.trim();
         var ph = document.getElementById("st-phone").value.trim();
+        var dial = document.getElementById("st-cc-dial").textContent.trim();
         var err = document.getElementById("st-err2");
-        if (!nm || !em || em.indexOf("@") < 1 || !ph) { err.classList.add("show"); return; }
+        if (acctType === "corporate" && !comp) {
+          err.textContent = "Please enter your company name.";
+          err.classList.add("show");
+          return;
+        }
+        if (!nm) {
+          err.textContent = "Please enter your full name.";
+          err.classList.add("show");
+          return;
+        }
+        if (!em || /\s/.test(em) || em.indexOf("..") !== -1 || !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)) {
+          err.textContent = "Please enter a valid email address.";
+          err.classList.add("show");
+          return;
+        }
+        var dialDigits = dial.replace(/\D/g, "");
+        var phDigits = ph.replace(/\D/g, "");
+        if (ph.charAt(0) === "+" && phDigits.indexOf(dialDigits) === 0) phDigits = phDigits.slice(dialDigits.length);
+        else if (phDigits.indexOf(dialDigits) === 0 && phDigits.length > 9) phDigits = phDigits.slice(dialDigits.length);
+        if (phDigits.charAt(0) === "0") phDigits = phDigits.replace(/^0+/, "");
+        var e164 = "+" + dialDigits + phDigits;
+        var phValid = dial === "+60"
+          ? /^(1\d{8,9}|[3-9]\d{7,8})$/.test(phDigits)
+          : (phDigits.length >= 6 && /^\+[1-9]\d{6,14}$/.test(e164));
+        if (!phValid) {
+          err.textContent = dial === "+60"
+            ? "Enter a valid Malaysia number (e.g. 12-345 6789 or 012-345 6789)."
+            : "Please enter a valid phone number.";
+          err.classList.add("show");
+          return;
+        }
         err.classList.remove("show");
         setStep(3);
       });
@@ -2080,17 +3622,58 @@
       document.getElementById("st-back3").addEventListener("click", function () { setStep(2); });
       document.getElementById("st-pay").addEventListener("click", function () {
         var err = document.getElementById("st-err3");
-        if (!document.getElementById("st-terms").checked) { err.classList.add("show"); return; }
+        if (!document.getElementById("st-terms").checked) {
+          err.textContent = "Please agree to the Terms and Conditions and Privacy Policy.";
+          err.classList.add("show");
+          return;
+        }
+        var anyExpress = cart.some(function (it) { return Boolean(it.express); });
+        if (anyExpress) {
+          var receiptIn = document.getElementById("st-manual-receipt");
+          var receiptFile = receiptIn && receiptIn.files && receiptIn.files[0] ? receiptIn.files[0] : null;
+          if (!receiptFile) {
+            err.textContent = "Express Stamping requires uploading your bank transfer receipt before submitting your order.";
+            err.classList.add("show");
+            return;
+          }
+        }
         err.classList.remove("show");
         var nm = document.getElementById("st-name").value.trim();
         var em = document.getElementById("st-email").value.trim();
-        var total = cart.reduce(function (s, it) { return s + it.breakdown.total; }, 0);
+        var sumDuty = 0, sumProc = 0, sumPen = 0, sumCopies = 0, sumExpress = 0, total = 0;
+        cart.forEach(function (it) {
+          var b = calcBreakdown(it.code, Number(it.amount || 0), it.dateObj);
+          var cpFee = Number(it.copies || 0) * 10;
+          var expFee = it.express ? EXPRESS_CONFIG.price : 0;
+          sumDuty += b.duty;
+          sumProc += b.proc;
+          sumPen += b.penalty;
+          sumCopies += cpFee;
+          sumExpress += expFee;
+          total += b.total + cpFee + expFee;
+        });
         document.getElementById("ok-greet").textContent = "Your order is in, " + nm + ".";
+        var subMsg = document.getElementById("ok-sub-msg");
+        if (subMsg) {
+          subMsg.textContent = anyExpress
+            ? "We have received your bank transfer receipt. Our team is verifying your payment manually and will process your order once confirmed."
+            : "Your document is under stamping process. You will be notified via email once it has been completed.";
+        }
         document.getElementById("ok-name").textContent = nm;
         document.getElementById("ok-email").textContent = em;
         document.getElementById("ok-acct-email").textContent = em;
+        document.getElementById("ok-type").textContent = cart.length > 1 ? (cart.length + " Documents Combined") : (cart[0] ? cart[0].label : "-");
+        document.getElementById("ok-date").textContent = cart[0] ? cart[0].dateDisp : "-";
+        document.getElementById("ok-duty").textContent = rm(sumDuty);
+        document.getElementById("ok-proc").textContent = rm(sumProc);
+        document.getElementById("ok-pen-row").style.display = sumPen > 0 ? "flex" : "none";
+        document.getElementById("ok-pen").textContent = rm(sumPen);
+        document.getElementById("ok-copies-row").style.display = sumCopies > 0 ? "flex" : "none";
+        document.getElementById("ok-copies-fee").textContent = rm(sumCopies);
+        document.getElementById("ok-express-row").style.display = sumExpress > 0 ? "flex" : "none";
+        document.getElementById("ok-express-fee").textContent = rm(sumExpress);
         document.getElementById("ok-total").textContent = rm(total);
-        var now = new Date();
+        var now = getMalaysiaNowDate();
         var end = new Date(now.getFullYear(), now.getMonth() + 1, 0);
         document.getElementById("ok-deadline").textContent = end.toLocaleDateString("en-GB", { day: "2-digit", month: "long", year: "numeric" });
         setStep(4);
@@ -2166,30 +3749,105 @@
       var calcValIn = document.getElementById("calc-val-input");
       if (calcValIn) calcValIn.addEventListener("input", runCalculator);
 
-      // Express Stamping live MYT status check
+      // Express Stamping live MYT status check (synced with EXPRESS_CONFIG)
       (function () {
         var btn = document.getElementById("express-cta-btn");
         var pill = document.getElementById("express-status-pill");
         var txt = document.getElementById("express-status-txt");
         if (!btn || !pill || !txt) return;
-        try {
-          var parts = new Intl.DateTimeFormat("en-GB", {
-            timeZone: "Asia/Kuala_Lumpur",
-            weekday: "short", hour: "2-digit", minute: "2-digit", hour12: false
-          }).formatToParts(new Date());
-          var map = {};
-          parts.forEach(function (p) { map[p.type] = p.value; });
-          var dayOk = ["Mon", "Tue", "Wed", "Thu"].indexOf(map.weekday) !== -1;
-          var hr = parseInt(map.hour, 10);
-          var timeOk = (hr >= 10 && hr < 12) || (hr >= 14 && hr < 16);
-          if (dayOk && timeOk) {
-            btn.classList.add("is-open");
-            btn.removeAttribute("aria-disabled");
-            btn.textContent = "Apply for Express Now";
-            pill.classList.add("is-open");
-            txt.textContent = "Open now";
+        if (isExpressAvailableNow()) {
+          btn.classList.add("is-open");
+          btn.removeAttribute("aria-disabled");
+          btn.textContent = "Apply for Express Now";
+          pill.classList.add("is-open");
+          txt.textContent = "Open now";
+        }
+      })();
+
+      // Order Journey interactive tabs, sequential Audit Trail & live countdown
+      (function () {
+        var root = document.getElementById("order-journey");
+        if (!root) return;
+        var tabs = Array.prototype.slice.call(root.querySelectorAll(".esj-tab"));
+        var panels = Array.prototype.slice.call(root.querySelectorAll(".esj-panel"));
+        var mobileDesc = document.getElementById("esj-mobile-desc");
+        var stageStep = document.getElementById("esj-stage-step");
+        var auditPanel = document.getElementById("esj-audit-panel");
+        var auditPill = document.getElementById("esj-audit-pill");
+        var auditItems = Array.prototype.slice.call(root.querySelectorAll("#esj-timeline li"));
+        var auditTimers = [];
+
+        function clearAuditTimers() {
+          auditTimers.forEach(function (t) { clearTimeout(t); });
+          auditTimers = [];
+        }
+
+        function playAuditAnimation() {
+          clearAuditTimers();
+          if (!auditPanel || !auditItems.length) return;
+          auditPanel.classList.remove("full");
+          if (auditPill) auditPill.textContent = "In progress";
+          auditItems.forEach(function (li, i) { li.classList.toggle("on", i === 0); });
+          for (var i = 1; i < auditItems.length; i++) {
+            (function (idx) {
+              var timer = setTimeout(function () {
+                auditItems[idx].classList.add("on");
+                if (idx === auditItems.length - 1) {
+                  auditPanel.classList.add("full");
+                  if (auditPill) auditPill.textContent = "Completed";
+                }
+              }, idx * 800);
+              auditTimers.push(timer);
+            })(i);
           }
+        }
+
+        function setTab(index) {
+          tabs.forEach(function (t, i) {
+            var active = i === index;
+            t.setAttribute("aria-pressed", active ? "true" : "false");
+            if (active && mobileDesc) mobileDesc.textContent = t.getAttribute("data-esj-desc") || "";
+          });
+          if (stageStep) stageStep.textContent = "STEP 0" + (index + 1) + " / 04";
+          panels.forEach(function (p, i) {
+            var active = i === index;
+            p.classList.remove("on");
+            if (active) {
+              void p.offsetWidth;
+              p.classList.add("on");
+            }
+          });
+          if (index === 1) playAuditAnimation();
+          else clearAuditTimers();
+        }
+
+        tabs.forEach(function (t, i) {
+          t.addEventListener("click", function () { setTab(i); });
+        });
+
+        var etaEl = document.getElementById("esj-eta-headline");
+        var hEl = document.getElementById("esj-cd-h");
+        var mEl = document.getElementById("esj-cd-m");
+        var sEl = document.getElementById("esj-cd-s");
+        try {
+          var target = new Date(Date.now() + 2 * 60 * 60 * 1000);
+          var tStr = new Intl.DateTimeFormat("en-US", {
+            timeZone: "Asia/Kuala_Lumpur",
+            hour: "numeric",
+            minute: "2-digit",
+            hour12: true
+          }).format(target);
+          if (etaEl) etaEl.textContent = "Today, " + tStr;
         } catch (e) {}
+
+        var secsLeft = (1 * 3600) + (41 * 60) + 56;
+        function pad2(n) { return n < 10 ? "0" + n : String(n); }
+        setInterval(function () {
+          secsLeft = secsLeft > 0 ? secsLeft - 1 : ((1 * 3600) + (41 * 60) + 56);
+          if (hEl) hEl.textContent = pad2(Math.floor(secsLeft / 3600));
+          if (mEl) mEl.textContent = pad2(Math.floor((secsLeft % 3600) / 60));
+          if (sEl) sEl.textContent = pad2(secsLeft % 60);
+        }, 1000);
       })();
 
       document.addEventListener("click", function () {
