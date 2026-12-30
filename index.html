@@ -1152,7 +1152,7 @@
         <a class="btn primary" onclick="openStampWizard()">Start stamping your document</a>
 
         <!-- Authentic eStamp Workflow Preview (Editorial Product UI) -->
-        <div class="ws-stage" id="wsWorkflowStage" data-active-step="0" aria-label="Interactive eStamp workflow: Upload Document, Document Review and Filing, Stamp Duty Payment, Certificate Ready">
+        <div class="ws-stage" id="wsWorkflowStage" data-active-step="0" aria-label="Interactive eStamp workflow: Upload Document, Stamp Duty Payment, Document Review and Filing, Certificate Ready">
           <div class="ws-head">
             <div class="ws-head-left">
               <span class="ws-step-idx" id="wsStepBadge">01</span>
@@ -1195,28 +1195,8 @@
               </div>
             </div>
 
-            <!-- Scene 1: Document Review & Filing -->
+            <!-- Scene 1: Stamp Duty Payment -->
             <div class="ws-scene" data-scene="1">
-              <div class="ws-ui-card">
-                <div class="ws-ui-head">
-                  <span class="ws-mono-id">ORDER #EST-260418</span>
-                  <span class="ws-ui-kicker">LHDN STAMPS</span>
-                </div>
-                <div class="ws-ledger">
-                  <div class="ws-ledger-row ws-lr-1">
-                    <span class="ws-lr-label">Parties &amp; signatures</span>
-                    <span class="ws-lr-val is-ok">Verified</span>
-                  </div>
-                  <div class="ws-ledger-row ws-lr-2">
-                    <span class="ws-lr-label">Instrument date</span>
-                    <span class="ws-lr-val ws-mono">12 Jan 2026</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <!-- Scene 2: Stamp Duty Payment -->
-            <div class="ws-scene" data-scene="2">
               <div class="ws-ui-card ws-pay-wrap">
                 <div class="ws-ui-head">
                   <div>
@@ -1242,6 +1222,26 @@
                 <div class="ws-pay-bar">
                   <span class="ws-pb-1">Pay RM 82.00 via FPX</span>
                   <span class="ws-pb-2">Payment Confirmed &middot; Receipt Issued</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Scene 2: Document Review & Filing -->
+            <div class="ws-scene" data-scene="2">
+              <div class="ws-ui-card">
+                <div class="ws-ui-head">
+                  <span class="ws-mono-id">ORDER #EST-260418</span>
+                  <span class="ws-ui-kicker">LHDN STAMPS</span>
+                </div>
+                <div class="ws-ledger">
+                  <div class="ws-ledger-row ws-lr-1">
+                    <span class="ws-lr-label">Parties &amp; signatures</span>
+                    <span class="ws-lr-val is-ok">Verified</span>
+                  </div>
+                  <div class="ws-ledger-row ws-lr-2">
+                    <span class="ws-lr-label">Instrument date</span>
+                    <span class="ws-lr-val ws-mono">12 Jan 2026</span>
+                  </div>
                 </div>
               </div>
             </div>
@@ -1287,19 +1287,31 @@
             </div>
             <div class="ws-rail-steps">
               <button type="button" class="ws-rnode is-active" data-step="0" role="tab" aria-selected="true">
-                <span class="ws-rdot" aria-hidden="true"></span>
+                <span class="ws-rdot" aria-hidden="true">
+                  <svg class="ws-rico ws-rico-step" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                  <svg class="ws-rico ws-rico-done" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                </span>
                 <span class="ws-rlabel">Upload</span>
               </button>
               <button type="button" class="ws-rnode" data-step="1" role="tab" aria-selected="false">
-                <span class="ws-rdot" aria-hidden="true"></span>
-                <span class="ws-rlabel">Review</span>
-              </button>
-              <button type="button" class="ws-rnode" data-step="2" role="tab" aria-selected="false">
-                <span class="ws-rdot" aria-hidden="true"></span>
+                <span class="ws-rdot" aria-hidden="true">
+                  <svg class="ws-rico ws-rico-step" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+                  <svg class="ws-rico ws-rico-done" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                </span>
                 <span class="ws-rlabel">Payment</span>
               </button>
+              <button type="button" class="ws-rnode" data-step="2" role="tab" aria-selected="false">
+                <span class="ws-rdot" aria-hidden="true">
+                  <svg class="ws-rico ws-rico-step" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><circle cx="11.5" cy="14.5" r="2.5"/><line x1="13.4" y1="16.4" x2="15.5" y2="18.5"/></svg>
+                  <svg class="ws-rico ws-rico-done" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                </span>
+                <span class="ws-rlabel">Review</span>
+              </button>
               <button type="button" class="ws-rnode" data-step="3" role="tab" aria-selected="false">
-                <span class="ws-rdot" aria-hidden="true"></span>
+                <span class="ws-rdot" aria-hidden="true">
+                  <svg class="ws-rico ws-rico-step" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+                  <svg class="ws-rico ws-rico-done" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                </span>
                 <span class="ws-rlabel">Certificate</span>
               </button>
             </div>
@@ -1602,25 +1614,32 @@
 
   /* Bottom Connected Rail */
   .ws-rail{position:relative;padding:13px 14px 12px;background:var(--ws-tint);border-top:1px solid var(--ws-line)}
-  .ws-rail-track{position:absolute;left:calc(12.5% + 5px);right:calc(12.5% + 5px);top:18px;height:1.5px;background:var(--ws-line)}
+  .ws-rail-track{position:absolute;left:calc(12.5% + 13px);right:calc(12.5% + 13px);top:25px;height:1.5px;background:var(--ws-line)}
   .ws-rail-fill{height:100%;width:0%;background:var(--ws-blue);transition:width .35s ease}
   .ws-rail-steps{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:4px;z-index:1}
   .ws-rnode{
     border:0;background:transparent;padding:0 2px;
-    display:flex;flex-direction:column;align-items:center;gap:5px;
+    display:flex;flex-direction:column;align-items:center;gap:6px;
     font:inherit;font-size:10.5px;font-weight:600;color:var(--ws-ink-3);
     cursor:pointer;transition:color .18s ease;
   }
   .ws-rnode:hover .ws-rlabel{color:var(--ws-ink)}
   .ws-rdot{
-    width:11px;height:11px;border-radius:999px;
+    width:26px;height:26px;border-radius:999px;
+    display:inline-flex;align-items:center;justify-content:center;
     background:var(--ws-surface);border:1.5px solid var(--ws-border);
-    transition:background .2s ease,border-color .2s ease;
+    color:var(--ws-ink-3);
+    transition:background .2s ease,border-color .2s ease,color .2s ease;
   }
+  .ws-rico{display:block;flex-shrink:0}
+  .ws-rico-done{display:none}
+  .ws-rnode:hover .ws-rdot{border-color:var(--ws-blue);color:var(--ws-blue)}
   .ws-rnode.is-active{color:var(--ws-ink);font-weight:700}
-  .ws-rnode.is-active .ws-rdot{background:var(--ws-blue);border-color:var(--ws-blue)}
+  .ws-rnode.is-active .ws-rdot{background:var(--ws-blue);border-color:var(--ws-blue);color:#FFFFFF}
   .ws-rnode.is-done{color:var(--ws-ink-2)}
-  .ws-rnode.is-done .ws-rdot{background:var(--ws-green-dot);border-color:var(--ws-green-dot)}
+  .ws-rnode.is-done .ws-rdot{background:var(--ws-green-dot);border-color:var(--ws-green-dot);color:#FFFFFF}
+  .ws-rnode.is-done .ws-rico-step{display:none}
+  .ws-rnode.is-done .ws-rico-done{display:block}
 
   /* Subtle, Restrained Animations */
   @media (prefers-reduced-motion: no-preference) {
@@ -1628,16 +1647,16 @@
     .ws-scene[data-scene="0"].is-active .ws-prog-bar{animation:wsFillBar 1.2s ease-out .18s both}
     .ws-scene[data-scene="0"].is-active .ws-file-ok{animation:wsFadeIn .22s ease 1.38s both}
 
-    .ws-scene[data-scene="1"].is-active .ws-lr-1{animation:wsFadeIn .25s ease .12s both}
-    .ws-scene[data-scene="1"].is-active .ws-lr-2{animation:wsFadeIn .25s ease .36s both}
-    .ws-scene[data-scene="1"].is-active .ws-lr-3{animation:wsFadeIn .25s ease .58s both}
-    .ws-scene[data-scene="1"].is-active .ws-swap-wait{animation:wsFadeOut .18s ease 1.45s both}
-    .ws-scene[data-scene="1"].is-active .ws-swap-done{animation:wsFadeIn .24s ease 1.55s both}
+    .ws-scene[data-scene="1"].is-active .ws-pay-wrap{animation:wsFadeIn .28s ease both}
+    .ws-scene[data-scene="1"].is-active .ws-pay-bar{animation:wsPayBar 2.8s ease both}
+    .ws-scene[data-scene="1"].is-active .ws-pb-1{animation:wsPayTextOut 2.8s ease both}
+    .ws-scene[data-scene="1"].is-active .ws-pb-2{animation:wsPayTextIn 2.8s ease both}
 
-    .ws-scene[data-scene="2"].is-active .ws-pay-wrap{animation:wsFadeIn .28s ease both}
-    .ws-scene[data-scene="2"].is-active .ws-pay-bar{animation:wsPayBar 2.8s ease both}
-    .ws-scene[data-scene="2"].is-active .ws-pb-1{animation:wsPayTextOut 2.8s ease both}
-    .ws-scene[data-scene="2"].is-active .ws-pb-2{animation:wsPayTextIn 2.8s ease both}
+    .ws-scene[data-scene="2"].is-active .ws-lr-1{animation:wsFadeIn .25s ease .12s both}
+    .ws-scene[data-scene="2"].is-active .ws-lr-2{animation:wsFadeIn .25s ease .36s both}
+    .ws-scene[data-scene="2"].is-active .ws-lr-3{animation:wsFadeIn .25s ease .58s both}
+    .ws-scene[data-scene="2"].is-active .ws-swap-wait{animation:wsFadeOut .18s ease 1.45s both}
+    .ws-scene[data-scene="2"].is-active .ws-swap-done{animation:wsFadeIn .24s ease 1.55s both}
 
     .ws-scene[data-scene="3"].is-active .ws-dl-1{animation:wsFadeIn .26s ease .1s both}
     .ws-scene[data-scene="3"].is-active .ws-dl-2{animation:wsFadeIn .26s ease .26s both}
@@ -1690,8 +1709,8 @@
 
     var meta = [
       { badge: '01', title: 'Upload Document', count: '1 / 4', fill: '0%' },
-      { badge: '02', title: 'Document Review & Filing', count: '2 / 4', fill: '33.3%' },
-      { badge: '03', title: 'Stamp Duty Payment', count: '3 / 4', fill: '66.6%' },
+      { badge: '02', title: 'Stamp Duty Payment', count: '2 / 4', fill: '33.3%' },
+      { badge: '03', title: 'Document Review & Filing', count: '3 / 4', fill: '66.6%' },
       { badge: '04', title: 'Certificate Ready', count: '4 / 4', fill: '100%' }
     ];
 
