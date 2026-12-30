@@ -69,7 +69,7 @@
     }
 
     *, *::before, *::after { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
+    html { scroll-padding-top: 84px; scroll-behavior: smooth; }
     body {
       margin: 0;
       background: var(--white);
@@ -89,6 +89,8 @@
       background-image: radial-gradient(#7f8790 0.55px, transparent 0.55px);
       background-size: 7px 7px;
       opacity: .16;
+      contain: strict;
+      transform: translateZ(0);
     }
     header, main, footer { position: relative; z-index: 1; }
     .wrap { max-width: 1200px; margin: 0 auto; padding: 0 36px; }
@@ -130,8 +132,16 @@
     .btn.muted-btn { background: var(--light-grey); border-color: var(--line); color: var(--body-ink); cursor: not-allowed; }
 
     /* Header */
-    header { position: sticky; top: 0; z-index: 40; background: var(--header-bg); backdrop-filter: blur(16px); border-bottom: 1px solid var(--line); }
-    nav .wrap { display: flex; align-items: center; justify-content: space-between; gap: 20px; height: 80px; }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: #FFFFFF;
+      border-bottom: 1px solid var(--line);
+      contain: layout style;
+    }
+    :root[data-theme="dark"] header { background: #041530; }
+    nav .wrap { display: flex; align-items: center; justify-content: space-between; gap: 20px; height: 72px; }
     .logo { display: inline-flex; align-items: center; gap: 10px; flex: none; line-height: 1; cursor: pointer; }
     .logo-mark { width: 26px; height: 32px; flex: none; color: var(--orange); }
     .logo-text { display: flex; flex-direction: column; }
@@ -149,9 +159,34 @@
     .mode .sun { display: none; }
     :root[data-theme="dark"] .mode .sun { display: block; }
     :root[data-theme="dark"] .mode .moon { display: none; }
+    .nav-login-btn {
+      min-height: 38px;
+      padding: 0 16px;
+      font-size: 13px;
+      color: #FFFFFF !important;
+      opacity: 0;
+      max-width: 0;
+      padding-left: 0;
+      padding-right: 0;
+      margin-left: -10px;
+      border-width: 0;
+      overflow: hidden;
+      pointer-events: none;
+      transform: translateY(-4px);
+      transition: opacity .2s ease, transform .2s ease, max-width .22s ease, padding .22s ease, margin .22s ease;
+    }
+    .nav-login-btn.is-visible {
+      opacity: 1;
+      max-width: 140px;
+      padding: 0 16px;
+      margin-left: 0;
+      border-width: 1px;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
 
     /* Hero */
-    .hero { padding: 64px 0 46px; }
+    .hero { padding: 44px 0 46px; }
     .hero-grid { display: grid; grid-template-columns: 1fr 1.03fr; gap: 62px; align-items: center; }
     .hero-left h1 { margin-bottom: 22px; }
     .hero-left .lead { max-width: 44ch; margin-bottom: 26px; }
@@ -322,13 +357,6 @@
     .stamp-shell { display: grid; grid-template-columns: 350px 1fr; min-height: 100vh; }
     .stamp-rail {
       background:
-        repeating-linear-gradient(
-          -45deg,
-          rgba(255, 255, 255, 0.035) 0px,
-          rgba(255, 255, 255, 0.035) 2px,
-          transparent 2px,
-          transparent 14px
-        ),
         radial-gradient(circle at 82% 18%, rgba(59, 130, 246, .26) 0%, transparent 48%),
         linear-gradient(135deg, #02113D 0%, #032278 52%, #0044C9 100%);
       color: #FFFFFF;
@@ -390,13 +418,13 @@
 
     .stamp-workspace { padding: 36px 28px 64px; display: flex; justify-content: center; }
     .stamp-workspace-in { width: 100%; max-width: 640px; }
-    .stamp-workspace-in:has(.stamp-step[data-step="1"].active) { max-width: 1040px; }
+    .stamp-workspace-in:has(.stamp-step[data-step="1"].active) { max-width: 924px; }
     .st-wizard-grid { display: grid; grid-template-columns: 1fr; gap: 24px; align-items: start; }
     .st-wizard-grid:has(.stamp-step[data-step="1"].active) { grid-template-columns: minmax(0, 1fr) 280px; }
     .st-wizard-main { min-width: 0; }
     .st-estimate-aside { position: sticky; top: 24px; display: grid; gap: 14px; }
     .st-estimate-card { position: relative; background: #FFFFFF; color: #0F172A; border: 1px solid #CBD5E1; border-radius: 12px; padding: 0; overflow: hidden; box-shadow: 6px 6px 0 #E6ECF5; }
-    .st-est-top { padding: 18px 20px 17px; background: repeating-linear-gradient(-45deg, rgba(255,255,255,0.03) 0px, rgba(255,255,255,0.03) 2px, transparent 2px, transparent 12px), linear-gradient(135deg, #02164F 0%, #032B8F 62%, #0047D1 100%); border-bottom: 1px solid #02164F; }
+    .st-est-top { padding: 18px 20px 17px; background: linear-gradient(135deg, #02164F 0%, #032B8F 62%, #0047D1 100%); border-bottom: 1px solid #02164F; }
     .st-est-kicker { font-size: 10.5px; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; color: #93C5FD; margin-bottom: 5px; }
     .st-est-doc { font-family: var(--display); font-size: 16px; font-weight: 700; color: #FFFFFF; letter-spacing: -.015em; line-height: 1.35; }
     .st-est-rows { display: grid; gap: 12px; padding: 17px 20px; font-size: 13.5px; background: #FFFFFF; border-bottom: 0; }
@@ -488,7 +516,7 @@
 
     /* Header Documents Dropdown (minimalist 4x2 mega-menu + hover auto-open) */
     .nav-dd { position: static; display: inline-flex; align-items: center; }
-    .nav-dd-btn { display: inline-flex; align-items: center; gap: 5px; padding: 28px 0; margin: -22px 0; border: 0; background: transparent; font: inherit; font-size: inherit; font-weight: inherit; color: inherit; cursor: pointer; transition: color .15s ease; }
+    .nav-dd-btn { display: inline-flex; align-items: center; gap: 5px; padding: 24px 0; margin: -18px 0; border: 0; background: transparent; font: inherit; font-size: inherit; font-weight: inherit; color: inherit; cursor: pointer; transition: color .15s ease; }
     .nav-dd-btn:hover, .nav-dd.open .nav-dd-btn { color: var(--orange-ink); }
     .nav-dd-btn .chev { width: 14px; height: 14px; stroke: currentColor; fill: none; stroke-width: 2.2; transition: transform .16s ease; }
     .nav-dd.open .nav-dd-btn .chev { transform: rotate(180deg); }
@@ -730,6 +758,226 @@
     :root[data-theme="dark"] .dg-pill:hover, :root[data-theme="dark"] .dg-other-link:hover strong { color: #8EC5FF; }
     @media (max-width: 960px) { .dg-hero-grid, .dg-cost-grid, .dg-two-col { grid-template-columns: 1fr; gap: 24px; } .dg-bulk-card { padding: 26px 22px; } }
   </style>
+<style>
+  /* Shared User Login Vibe for First-Time (/stamp) & Current User (#panel-stamp) — Side Rail Restored to Original */
+
+  /* 1. First-Time User (/stamp): Single-Layer Full-Bleed White Workspace */
+  body.stamp-split-body,
+  .stamp-shell,
+  .stamp-workspace {
+    background: #FFFFFF !important;
+  }
+  .stamp-workspace {
+    padding: 36px 40px 64px !important;
+  }
+  .stamp-surface {
+    background: #FFFFFF !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    padding: 8px 0 0 !important;
+    border-radius: 0 !important;
+  }
+  .stamp-ws-bar {
+    margin-bottom: 14px;
+  }
+  .ws-back-link {
+    color: #374151 !important;
+    font-weight: 600 !important;
+  }
+  .ws-back-link:hover {
+    color: #0059FF !important;
+  }
+  .stamp-surface .step-kicker,
+  #stamp-kicker,
+  #wizKicker {
+    color: #0059FF !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.08em !important;
+  }
+  .prog-track,
+  .wiz-prog-track {
+    height: 4px !important;
+    border-radius: 999px !important;
+    background: #E5E7EB !important;
+  }
+  .prog-fill,
+  .wiz-prog-fill {
+    background: #0059FF !important;
+    border-radius: 999px !important;
+  }
+
+  /* 3. Current User (#panel-stamp): Clean Single-Layer Card Vibe */
+  #panel-stamp .panel-stamp-workspace .card {
+    background: #FFFFFF !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+  }
+  #panel-stamp .panel-stamp-workspace .card > form > .card-section {
+    padding: 8px 0 12px !important;
+  }
+  :root[data-theme="dark"] #panel-stamp .panel-stamp-workspace .card {
+    background: transparent !important;
+  }
+
+  /* 4. Crisp High-Contrast Ink & Labels matching /login */
+  .stamp-surface h2,
+  .stamp-surface h3,
+  #panel-stamp .wiz-step h3 {
+    color: #0A0F1C !important;
+    font-weight: 700 !important;
+    letter-spacing: -0.02em;
+  }
+  .stamp-surface .field label,
+  .stamp-surface .field-lbl,
+  #panel-stamp .field label {
+    font-family: inherit !important;
+    font-size: 12px !important;
+    font-weight: 600 !important;
+    color: #374151 !important;
+    letter-spacing: 0 !important;
+    text-transform: none !important;
+    margin-bottom: 6px !important;
+  }
+  .stamp-surface input::placeholder,
+  #panel-stamp input::placeholder {
+    color: #6B7280 !important;
+    font-weight: 400 !important;
+  }
+  :root[data-theme="dark"] #panel-stamp .wiz-step h3 {
+    color: #F8FAFC !important;
+  }
+  :root[data-theme="dark"] #panel-stamp .field label {
+    color: #CBD5E1 !important;
+  }
+  :root[data-theme="dark"] #panel-stamp input::placeholder {
+    color: #94A3B8 !important;
+  }
+
+  /* 5. Tall Smooth Rounded Inputs, Dropdowns & Dropzone (Login Page Field Style) */
+  .stamp-surface .cselect-btn:not(.phone-cc-btn),
+  .stamp-surface .input-group,
+  .stamp-surface .phone-input-wrap,
+  #panel-stamp .input,
+  #panel-stamp .custom-select-trigger,
+  #panel-stamp .wiz-amt-group {
+    min-height: 50px !important;
+    border-radius: 14px !important;
+    border: 1px solid #D1D5DB !important;
+    background: #FFFFFF !important;
+    color: #0A0F1C !important;
+    font-size: 14px !important;
+    font-weight: 600 !important;
+    box-shadow: none !important;
+    transition: border-color 0.16s ease, box-shadow 0.16s ease !important;
+  }
+  .stamp-surface .cselect-btn:not(.phone-cc-btn):focus,
+  .stamp-surface .cselect-btn:not(.phone-cc-btn):hover,
+  .stamp-surface .input-group:focus-within,
+  .stamp-surface .phone-input-wrap:focus-within,
+  #panel-stamp .input:focus,
+  #panel-stamp .custom-select-trigger:focus,
+  #panel-stamp .custom-select-trigger:hover,
+  #panel-stamp .wiz-amt-group:focus-within {
+    border-color: #0059FF !important;
+    box-shadow: 0 0 0 3px rgba(0, 89, 255, 0.12) !important;
+    outline: 0 !important;
+  }
+  :root[data-theme="dark"] #panel-stamp .input,
+  :root[data-theme="dark"] #panel-stamp .custom-select-trigger,
+  :root[data-theme="dark"] #panel-stamp .wiz-amt-group {
+    background: #0D1F3C !important;
+    border-color: #1E3A5F !important;
+    color: #F8FAFC !important;
+  }
+  .stamp-surface .file-dropzone,
+  #panel-stamp .file-dropzone {
+    border-radius: 14px !important;
+    border: 1.5px dashed #CBD5E1 !important;
+    background: #F8FAFC !important;
+    padding: 16px 18px !important;
+    transition: border-color 0.16s ease, background-color 0.16s ease !important;
+  }
+  .stamp-surface .file-dropzone:hover,
+  #panel-stamp .file-dropzone:hover {
+    border-color: #0059FF !important;
+    background: #EFF6FF !important;
+  }
+  :root[data-theme="dark"] #panel-stamp .file-dropzone {
+    background: #0D1F3C !important;
+    border-color: #1E3A5F !important;
+  }
+
+  /* 6. Step 1 Width Parity with Step 2 (both /stamp & #panel-stamp) + Order Summary Positioning */
+  /* Keep Step 1 form column strictly 620px (same as Step 2) + 24px gap + 280px Order Summary */
+  .stamp-workspace-in:has(.stamp-step[data-step="1"].active) {
+    max-width: 924px !important;
+  }
+  #panel-stamp .panel-stamp-workspace:has(.wiz-step[data-wstep="1"].active) {
+    max-width: 980px !important;
+  }
+  .st-estimate-aside {
+    margin-top: 76px;
+  }
+  .st-wizard-grid:has(.err-msg.show) .st-estimate-aside {
+    margin-top: 140px;
+  }
+  #panel-stamp .p-est-aside {
+    margin-top: 52px;
+  }
+
+  /* 7. Crisp Rounded Primary CTA Buttons matching /login */
+  .stamp-surface .btn.primary,
+  #panel-stamp .btn.primary,
+  #panel-stamp .wiz-btn-primary,
+  #panel-stamp .btn-accent {
+    background: #0059FF !important;
+    border-color: #0059FF !important;
+    color: #FFFFFF !important;
+    border-radius: 13px !important;
+    min-height: 46px !important;
+    font-weight: 700 !important;
+    box-shadow: none !important;
+    transition: background-color 0.16s ease, transform 0.12s ease !important;
+  }
+  .stamp-surface .btn.primary:hover,
+  #panel-stamp .btn.primary:hover,
+  #panel-stamp .wiz-btn-primary:hover,
+  #panel-stamp .btn-accent:hover {
+    background: #0046CC !important;
+    border-color: #0046CC !important;
+  }
+  .stamp-surface .btn.line,
+  .stamp-surface .btn.ghost,
+  #panel-stamp .wiz-btn-secondary {
+    border-radius: 13px !important;
+    min-height: 46px !important;
+    border: 1px solid #D1D5DB !important;
+    color: #0A0F1C !important;
+    font-weight: 600 !important;
+  }
+  :root[data-theme="dark"] #panel-stamp .wiz-btn-secondary {
+    border-color: #1E3A5F !important;
+    color: #F8FAFC !important;
+  }
+
+  @media (max-width: 960px) {
+    .stamp-workspace {
+      padding: 24px 20px 48px !important;
+    }
+    .stamp-workspace-in:has(.stamp-step[data-step="1"].active) {
+      max-width: 620px !important;
+    }
+    #panel-stamp .panel-stamp-workspace:has(.wiz-step[data-wstep="1"].active) {
+      max-width: 676px !important;
+    }
+    .st-estimate-aside,
+    #panel-stamp .p-est-aside {
+      margin-top: 0;
+    }
+  }
+</style>
+
 </head>
 <body>
   <a href="#top" class="skip-link">Skip to main content</a>
@@ -737,7 +985,7 @@
 
   <!-- ================= VIEW 1: HOMEPAGE ================= -->
   <div id="view-home">
-    <header>
+    <header id="site-header" data-home="1">
       <nav aria-label="Primary navigation">
         <div class="wrap">
           <a class="logo" onclick="showView('home')">
@@ -770,9 +1018,10 @@
                 </div>
               </div>
             </div>
-            <a data-nav="calculator" onclick="showView('calculator')">Stamp Duty Calculator</a>
-            <a data-nav="about" onclick="showView('about')">About eStamp</a>
-            <a data-nav="help" onclick="showView('help')">Help Center</a>
+            <a data-nav="calculator" onclick="showView('calculator')">Calculator</a>
+            <a data-nav="fee" onclick="window.open('https://esetem.my/en/lhdn-stamping-fee/','_blank')">Stamping Fee</a>
+            <a data-nav="about" onclick="showView('about')">About</a>
+            <a data-nav="help" onclick="showView('help')">Help</a>
           </div>
           <div class="nav-end">
             <div class="lang-dd" id="lang-dd">
@@ -796,7 +1045,7 @@
               <svg class="moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/></svg>
               <svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
             </button>
-            <button type="button" class="btn primary sm" onclick="showView('login')">Log In</button>
+            <button type="button" class="btn primary sm nav-login-btn" id="nav-login-btn" aria-hidden="true" tabindex="-1" onclick="showView('login')">Log In</button>
             <button type="button" class="burger" id="demo-burger" aria-label="Open menu" aria-expanded="false" onclick="var m=document.getElementById('demo-mnav'); var o=m.classList.toggle('open'); this.setAttribute('aria-expanded', String(o));">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
             </button>
@@ -818,7 +1067,8 @@
             <a onclick="document.getElementById('demo-mnav').classList.remove('open'); openDocumentPage('nda')"><strong>NDA</strong><small>RM10 duty</small></a>
           </div>
         </details>
-        <a onclick="document.getElementById('demo-mnav').classList.remove('open'); showView('calculator')">Stamp Duty Calculator</a>
+        <a onclick="document.getElementById('demo-mnav').classList.remove('open'); showView('calculator')">Calculator</a>
+        <a onclick="document.getElementById('demo-mnav').classList.remove('open'); window.open('https://esetem.my/en/lhdn-stamping-fee/','_blank')">Stamping Fee</a>
         <a onclick="document.getElementById('demo-mnav').classList.remove('open'); showView('about')">About eStamp</a>
         <a onclick="document.getElementById('demo-mnav').classList.remove('open'); showView('help')">Help Center</a>
       </div>
@@ -834,8 +1084,9 @@
               <h1>Hassle-Free<br>LHDN Stamping.</h1>
               <p class="lead">eStamp is a digital platform that simplifies stamp duty payments. Make your payment online and receive your stamp slip easily.</p>
               <div class="hero-actions">
-                <button type="button" class="btn primary" onclick="openStampWizard()">Log In Now</button>
-                <a class="arrow-link" href="#how"><span>Track an order</span></a>
+                <button type="button" class="btn primary" onclick="showView('login')">Log In Now</button>
+                <a class="btn line" onclick="showView('help')">Bulk Stamping</a>
+                <a class="arrow-link" onclick="showView('tracking')"><span>Track an order</span></a>
               </div>
               <div class="hero-meta">
                 <strong>1,400+ Documents Stamped</strong>
@@ -866,6 +1117,10 @@
                   <span class="trust-pill"><svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg><span>Data Privacy Protected</span></span>
                   <span class="trust-pill"><svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><path d="M22 4L12 14.01l-3-3"/></svg><span>Legally Compliant</span></span>
                 </div>
+                <div style="margin-top:12px;padding-top:11px;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:12.5px;color:var(--body-ink);flex-wrap:wrap;">
+                  <span>Stamping 10+ documents a month?</span>
+                  <a onclick="showView('help')" style="color:var(--blue-mid);font-weight:700;text-decoration:none;white-space:nowrap;cursor:pointer;">Bulk Stamping &rarr;</a>
+                </div>
               </div>
               <div class="hero-cap">
                 <span class="hero-cap-l">ONLINE LHDN FILING</span>
@@ -886,30 +1141,667 @@
         </div>
       </div>
 
-      <!-- Simpler Stamping -->
-      <section class="inset-band">
-        <div class="wrap">
-          <div class="inset-panel">
-            <div class="inset-left">
-              <span class="eyebrow">SIMPLIFIED COMPLIANCE</span>
-              <h2>Simpler Stamping.</h2>
-              <p>Everything you need to stamp documents accurately, securely and without hassle.</p>
-              <a class="btn primary" style="margin-top:8px;" onclick="openStampWizard()">Start stamping your document</a>
+      <!-- Simpler Stamping (Synced from Laravel work.blade.php) -->
+<section class="inset-band">
+  <div class="wrap">
+    <div class="inset-panel ws-panel">
+      <div class="inset-left">
+        <span class="eyebrow">SIMPLIFIED COMPLIANCE</span>
+        <h2>Simpler Stamping.</h2>
+        <p>Everything you need to stamp documents accurately, securely and without hassle.</p>
+        <a class="btn primary" onclick="openStampWizard()">Start stamping your document</a>
+
+        <!-- Authentic eStamp Workflow Preview (Editorial Product UI) -->
+        <div class="ws-stage" id="wsWorkflowStage" data-active-step="0" aria-label="Interactive eStamp workflow: Upload Document, Document Review and Filing, Stamp Duty Payment, Certificate Ready">
+          <div class="ws-head">
+            <div class="ws-head-left">
+              <span class="ws-step-idx" id="wsStepBadge">01</span>
+              <span class="ws-step-sep" aria-hidden="true">/</span>
+              <span class="ws-step-title" id="wsStepTitle">Upload Document</span>
             </div>
-            <div class="inset-right">
-              <span class="float-tag">LEGAL &amp; AUDIT READY</span>
-              <div class="inset-card">
-                <div class="num-list" style="border-top:0">
-                  <div class="num-row" style="padding-top:0"><span class="num-idx">01</span><div><h3>Submit Documents Easily</h3><p>Submit your agreements, forms and documents quickly and easily. No complicated steps or repetitive processes.</p></div></div>
-                  <div class="num-row"><span class="num-idx">02</span><div><h3>Check Status Clearly</h3><p>Check your document status anytime transparently. You always know the latest stage of the stamping process.</p></div></div>
-                  <div class="num-row"><span class="num-idx">03</span><div><h3>Safe &amp; Legally Compliant</h3><p>Your documents are stored and managed securely according to established regulations. Ready for audit whenever needed.</p></div></div>
-                  <div class="num-row"><span class="num-idx">04</span><div><h3>All in One Place</h3><p>Manage document preparation, stamping and storage in one organised and easy-to-use place.</p></div></div>
+            <div class="ws-head-right">
+              <span class="ws-step-count" id="wsStepCount">1 / 4</span>
+              <button type="button" class="ws-replay-btn" id="wsReplayBtn" aria-label="Replay current step" title="Replay step">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><polyline points="3 3 3 8 8 8"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="ws-body" id="wsBodyTrigger" role="button" tabindex="0" aria-label="Click to replay current step animation">
+            <!-- Scene 0: Upload Document -->
+            <div class="ws-scene is-active" data-scene="0">
+              <div class="ws-stack">
+                <div class="ws-drop-box">
+                  <div class="ws-drop-ico" aria-hidden="true">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                  </div>
+                  <div class="ws-drop-copy">
+                    <div class="ws-drop-title">Upload signed agreement</div>
+                    <div class="ws-drop-sub">PDF, DOC, or image up to 20 MB</div>
+                  </div>
+                </div>
+
+                <div class="ws-file-row">
+                  <span class="ws-ext-tag">PDF</span>
+                  <div class="ws-file-mid">
+                    <div class="ws-file-top">
+                      <span class="ws-file-name">Tenancy_Agreement_2026.pdf</span>
+                      <span class="ws-file-ok">Uploaded</span>
+                    </div>
+                    <div class="ws-file-meta">1.42 MB &middot; Tenancy Agreement</div>
+                    <div class="ws-prog-track"><div class="ws-prog-bar"></div></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Scene 1: Document Review & Filing -->
+            <div class="ws-scene" data-scene="1">
+              <div class="ws-ui-card">
+                <div class="ws-ui-head">
+                  <span class="ws-mono-id">ORDER #EST-260418</span>
+                  <span class="ws-ui-kicker">LHDN STAMPS</span>
+                </div>
+                <div class="ws-ledger">
+                  <div class="ws-ledger-row ws-lr-1">
+                    <span class="ws-lr-label">Parties &amp; signatures</span>
+                    <span class="ws-lr-val is-ok">Verified</span>
+                  </div>
+                  <div class="ws-ledger-row ws-lr-2">
+                    <span class="ws-lr-label">Instrument date</span>
+                    <span class="ws-lr-val ws-mono">12 Jan 2026</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Scene 2: Stamp Duty Payment -->
+            <div class="ws-scene" data-scene="2">
+              <div class="ws-ui-card ws-pay-wrap">
+                <div class="ws-ui-head">
+                  <div>
+                    <div class="ws-pay-title">Payment Summary</div>
+                    <div class="ws-mono-sub">Order #EST-260418</div>
+                  </div>
+                  <img src="public/images/fpx-logo.svg" alt="FPX" class="ws-fpx-img" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-block';" /><span class="ws-fpx-fallback" style="display:none;">FPX</span>
+                </div>
+                <div class="ws-ledger">
+                  <div class="ws-ledger-row">
+                    <span class="ws-lr-label">LHDN Stamp Duty</span>
+                    <span class="ws-lr-val ws-mono">RM 72.00</span>
+                  </div>
+                  <div class="ws-ledger-row">
+                    <span class="ws-lr-label">Service Fee</span>
+                    <span class="ws-lr-val ws-mono">RM 10.00</span>
+                  </div>
+                  <div class="ws-ledger-row is-total">
+                    <span class="ws-lr-label">Total</span>
+                    <span class="ws-lr-val ws-mono">RM 82.00</span>
+                  </div>
+                </div>
+                <div class="ws-pay-bar">
+                  <span class="ws-pb-1">Pay RM 82.00 via FPX</span>
+                  <span class="ws-pb-2">Payment Confirmed &middot; Receipt Issued</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Scene 3: Certificate Ready -->
+            <div class="ws-scene" data-scene="3">
+              <div class="ws-ui-card">
+                <div class="ws-ui-head">
+                  <div class="ws-head-meta">
+                    <span class="ws-mono-id">ORDER #EST-260418</span>
+                    <span class="ws-mono-sub">ADJ-2026-084912</span>
+                  </div>
+                  <span class="ws-status-dot"><i></i>Completed</span>
+                </div>
+
+                <div class="ws-file-list">
+                  <div class="ws-dl-row ws-dl-1">
+                    <span class="ws-ext-tag is-primary">PDF</span>
+                    <div class="ws-dl-info">
+                      <div class="ws-dl-title">LHDN Stamp Certificate</div>
+                      <div class="ws-dl-sub">Sijil_Setem_EST-260418.pdf &middot; LHDN Malaysia</div>
+                    </div>
+                    <span class="ws-dl-act">Download</span>
+                  </div>
+
+                  <div class="ws-dl-row ws-dl-2">
+                    <span class="ws-ext-tag">PDF</span>
+                    <div class="ws-dl-info">
+                      <div class="ws-dl-title">Signed Agreement</div>
+                      <div class="ws-dl-sub">Tenancy_Agreement_2026.pdf &middot; 1.42 MB</div>
+                    </div>
+                    <span class="ws-dl-muted">Attached</span>
+                  </div>
                 </div>
               </div>
             </div>
           </div>
+
+          <!-- Interactive Connected 4-Step Rail -->
+          <div class="ws-rail" role="tablist" aria-label="Stamping workflow steps">
+            <div class="ws-rail-track" aria-hidden="true">
+              <div class="ws-rail-fill" id="wsRailFill"></div>
+            </div>
+            <div class="ws-rail-steps">
+              <button type="button" class="ws-rnode is-active" data-step="0" role="tab" aria-selected="true">
+                <span class="ws-rdot" aria-hidden="true"></span>
+                <span class="ws-rlabel">Upload</span>
+              </button>
+              <button type="button" class="ws-rnode" data-step="1" role="tab" aria-selected="false">
+                <span class="ws-rdot" aria-hidden="true"></span>
+                <span class="ws-rlabel">Review</span>
+              </button>
+              <button type="button" class="ws-rnode" data-step="2" role="tab" aria-selected="false">
+                <span class="ws-rdot" aria-hidden="true"></span>
+                <span class="ws-rlabel">Payment</span>
+              </button>
+              <button type="button" class="ws-rnode" data-step="3" role="tab" aria-selected="false">
+                <span class="ws-rdot" aria-hidden="true"></span>
+                <span class="ws-rlabel">Certificate</span>
+              </button>
+            </div>
+          </div>
         </div>
-      </section>
+      </div>
+
+      <div class="inset-right">
+        <span class="float-tag">LEGAL &amp; AUDIT READY</span>
+        <div class="inset-card">
+          <div class="num-list" style="border-top:0">
+            <div class="num-row" style="padding-top:0"><span class="num-idx">01</span><div><h3>Submit Documents Easily</h3><p>Submit your agreements, forms and documents quickly and easily. No complicated steps or repetitive processes.</p></div></div>
+            <div class="num-row"><span class="num-idx">02</span><div><h3>Check Status Clearly</h3><p>Check your document status anytime transparently. You always know the latest stage of the stamping process.</p></div></div>
+            <div class="num-row"><span class="num-idx">03</span><div><h3>Safe &amp; Legally Compliant</h3><p>Your documents are stored and managed securely according to established regulations. Ready for audit whenever needed.</p></div></div>
+            <div class="num-row"><span class="num-idx">04</span><div><h3>All in One Place</h3><p>Manage document preparation, stamping and storage in one organised and easy-to-use place.</p></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  /* Authentic eStamp Portal Workflow Preview (Swiss-editorial UI) */
+  .inset-panel.ws-panel{grid-template-columns:1.12fr 1fr;padding:38px 40px;gap:38px;align-items:stretch}
+  .inset-panel.ws-panel .inset-left{display:flex;flex-direction:column;justify-content:center;min-width:0}
+  .inset-panel.ws-panel .inset-left p{margin-bottom:16px}
+  .inset-panel.ws-panel .inset-left > .btn{align-self:flex-start}
+  .inset-panel.ws-panel .inset-right{display:flex;flex-direction:column;justify-content:center;min-width:0}
+
+  .ws-stage{
+    --ws-blue:#0059FF;
+    --ws-navy:#0F172A;
+    --ws-green:#15803D;
+    --ws-green-dot:#16A34A;
+    --ws-surface:#FFFFFF;
+    --ws-stage-bg:#F8FAFC;
+    --ws-tint:#FFFFFF;
+    --ws-line:#E2E8F0;
+    --ws-border:#CBD5E1;
+    --ws-ink:#0F172A;
+    --ws-ink-2:#475569;
+    --ws-ink-3:#64748B;
+    --ws-tag-bg:#F1F5F9;
+    width:100%;
+    margin-top:22px;
+    background:var(--ws-surface);
+    border:1px solid var(--ws-line);
+    border-radius:10px;
+    overflow:hidden;
+  }
+  :root[data-theme="dark"] .ws-stage{
+    --ws-blue:#3B82F6;
+    --ws-navy:#1E40AF;
+    --ws-green:#4ADE80;
+    --ws-green-dot:#22C55E;
+    --ws-surface:#0A254E;
+    --ws-stage-bg:#061B3B;
+    --ws-tint:#082043;
+    --ws-line:#1D4470;
+    --ws-border:#2B5A8E;
+    --ws-ink:#F1F5F9;
+    --ws-ink-2:#B8CEE8;
+    --ws-ink-3:#84A6CF;
+    --ws-tag-bg:#0F3163;
+  }
+
+  /* Header Bar */
+  .ws-head{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:10px;
+    padding:10px 14px 10px 16px;
+    background:var(--ws-tint);
+    border-bottom:1px solid var(--ws-line);
+  }
+  .ws-head-left,.ws-head-right{display:flex;align-items:center;gap:7px;min-width:0}
+  .ws-step-idx{
+    font-family:var(--mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+    font-size:11px;
+    font-weight:700;
+    color:var(--ws-ink-3);
+    font-variant-numeric:tabular-nums;
+    letter-spacing:.04em;
+  }
+  .ws-step-sep{font-size:11px;color:var(--ws-border);font-weight:500}
+  .ws-step-title{
+    font-size:12.5px;
+    font-weight:700;
+    color:var(--ws-ink);
+    white-space:nowrap;
+    overflow:hidden;
+    text-overflow:ellipsis;
+  }
+  .ws-step-count{
+    font-family:var(--mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+    font-size:11px;
+    font-weight:600;
+    color:var(--ws-ink-3);
+    font-variant-numeric:tabular-nums;
+    white-space:nowrap;
+  }
+  .ws-replay-btn{
+    width:24px;height:24px;border-radius:5px;
+    border:1px solid var(--ws-line);background:var(--ws-surface);color:var(--ws-ink-2);
+    display:inline-flex;align-items:center;justify-content:center;cursor:pointer;
+    transition:border-color .15s ease,color .15s ease,background .15s ease;
+  }
+  .ws-replay-btn:hover{border-color:var(--ws-border);color:var(--ws-ink);background:var(--ws-tag-bg)}
+
+  /* Stage Body */
+  .ws-body{
+    position:relative;
+    height:232px;
+    background:var(--ws-stage-bg);
+    overflow:hidden;
+    cursor:pointer;
+  }
+  .ws-body:focus-visible{outline:2px solid var(--ws-blue);outline-offset:-2px}
+  .ws-scene{
+    position:absolute;
+    inset:0;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:18px 20px;
+    opacity:0;
+    pointer-events:none;
+    transform:translateY(5px);
+    transition:opacity .22s ease,transform .24s ease;
+  }
+  .ws-scene.is-active{opacity:1;pointer-events:auto;transform:translateY(0)}
+
+  /* Shared Helpers */
+  .ws-mono,.ws-mono-id,.ws-mono-sub{
+    font-family:var(--mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+    font-variant-numeric:tabular-nums;
+  }
+  .ws-mono-id{font-size:10.5px;font-weight:700;letter-spacing:.03em;color:var(--ws-ink)}
+  .ws-mono-sub{font-size:10px;color:var(--ws-ink-3);margin-top:2px;display:block}
+  .ws-ext-tag{
+    flex-shrink:0;
+    display:inline-flex;align-items:center;justify-content:center;
+    min-width:34px;height:28px;padding:0 6px;
+    border-radius:5px;
+    border:1px solid var(--ws-line);
+    background:var(--ws-tag-bg);
+    color:var(--ws-ink-2);
+    font-family:var(--mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+    font-size:9.5px;font-weight:700;letter-spacing:.04em;
+  }
+  .ws-ext-tag.is-primary{
+    border-color:rgba(0,89,255,.26);
+    background:rgba(0,89,255,.06);
+    color:var(--ws-blue);
+  }
+  :root[data-theme="dark"] .ws-ext-tag.is-primary{
+    border-color:rgba(96,165,250,.35);
+    background:rgba(59,130,246,.14);
+    color:#93C5FD;
+  }
+
+  /* Shared Card Frame */
+  .ws-ui-card{
+    width:100%;max-width:420px;
+    background:var(--ws-surface);
+    border:1px solid var(--ws-line);
+    border-radius:8px;
+    overflow:hidden;
+  }
+  .ws-ui-card.ws-pay-wrap{max-width:400px}
+  .ws-ui-head{
+    display:flex;align-items:center;justify-content:space-between;gap:12px;
+    padding:11px 14px;
+    border-bottom:1px solid var(--ws-line);
+  }
+  .ws-ui-kicker{
+    font-family:var(--mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+    font-size:9.5px;font-weight:700;letter-spacing:.06em;color:var(--ws-ink-3);
+  }
+  .ws-ui-foot{
+    padding:9px 14px;
+    border-top:1px solid var(--ws-line);
+    background:var(--ws-stage-bg);
+    font-size:10.5px;
+    line-height:1.4;
+    color:var(--ws-ink-3);
+  }
+
+  /* Scene 0: Upload Document */
+  .ws-stack{width:100%;max-width:420px;display:grid;gap:10px}
+  .ws-drop-box{
+    display:flex;align-items:center;gap:12px;
+    padding:14px 15px;
+    border:1px dashed var(--ws-border);
+    border-radius:8px;
+    background:var(--ws-surface);
+  }
+  .ws-drop-ico{
+    width:32px;height:32px;border-radius:6px;flex-shrink:0;
+    border:1px solid var(--ws-line);background:var(--ws-tag-bg);
+    color:var(--ws-ink-2);
+    display:inline-flex;align-items:center;justify-content:center;
+  }
+  .ws-drop-copy{min-width:0}
+  .ws-drop-title{font-size:12.5px;font-weight:700;color:var(--ws-ink);line-height:1.3}
+  .ws-drop-sub{font-size:11px;color:var(--ws-ink-3);margin-top:2px}
+  .ws-file-row{
+    display:flex;align-items:center;gap:11px;
+    padding:11px 13px;
+    border:1px solid var(--ws-line);
+    border-radius:8px;
+    background:var(--ws-surface);
+  }
+  .ws-file-mid{flex:1;min-width:0}
+  .ws-file-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .ws-file-name{font-size:11.5px;font-weight:700;color:var(--ws-ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .ws-file-ok{font-size:10.5px;font-weight:700;color:var(--ws-green);white-space:nowrap;opacity:0}
+  .ws-file-meta{font-size:10.5px;color:var(--ws-ink-3);margin:2px 0 7px}
+  .ws-prog-track{height:3px;border-radius:999px;background:var(--ws-line);overflow:hidden}
+  .ws-prog-bar{height:100%;width:0%;border-radius:999px;background:var(--ws-blue)}
+
+  /* Scene 1 & 2: Hairline Ledger Rows */
+  .ws-ledger{display:grid}
+  .ws-ledger-row{
+    display:flex;align-items:center;justify-content:space-between;gap:12px;
+    padding:11px 14px;
+    border-bottom:1px solid var(--ws-line);
+    font-size:11.5px;
+  }
+  .ws-ledger-row:last-child{border-bottom:0}
+  .ws-lr-label{color:var(--ws-ink-2);font-weight:500}
+  .ws-lr-val{color:var(--ws-ink);font-weight:700;text-align:right;white-space:nowrap}
+  .ws-lr-val.is-ok{color:var(--ws-green)}
+  .ws-ledger-row.is-total .ws-lr-label,.ws-ledger-row.is-total .ws-lr-val{
+    color:var(--ws-ink);font-weight:800;font-size:12px;
+  }
+  .ws-lr-swap{position:relative;min-width:128px;height:16px;display:flex;align-items:center;justify-content:flex-end}
+  .ws-swap-wait,.ws-swap-done{position:absolute;right:0;white-space:nowrap}
+  .ws-swap-wait{color:var(--ws-ink-3);font-size:11px;font-weight:500}
+  .ws-swap-done{color:var(--ws-ink);font-size:11px;font-weight:700;opacity:0}
+
+  /* Scene 2: Checkout Summary Bar */
+  .ws-pay-title{font-size:12.5px;font-weight:700;color:var(--ws-ink);line-height:1.2}
+  .ws-fpx-img{height:20px;width:auto;display:block;object-fit:contain;flex-shrink:0}
+  :root[data-theme="dark"] .ws-fpx-img{background:#FFFFFF;padding:2px 6px;border-radius:4px;height:22px}
+  .ws-fpx-fallback{
+    padding:3px 8px;border:1px solid var(--ws-border);border-radius:4px;
+    font-family:var(--mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+    font-size:10px;font-weight:800;color:var(--ws-ink);
+  }
+  .ws-pay-bar{
+    position:relative;
+    height:34px;
+    background:var(--ws-navy);
+    color:#FFFFFF;
+    display:flex;align-items:center;justify-content:center;
+    font-size:11.5px;font-weight:700;letter-spacing:.01em;
+    border-top:1px solid var(--ws-line);
+  }
+  .ws-pb-1,.ws-pb-2{position:absolute;white-space:nowrap}
+  .ws-pb-2{opacity:0}
+
+  /* Scene 3: Deliverables Card */
+  .ws-head-meta{display:flex;flex-direction:column;min-width:0}
+  .ws-status-dot{
+    display:inline-flex;align-items:center;gap:6px;
+    font-size:11px;font-weight:700;color:var(--ws-green);white-space:nowrap;
+  }
+  .ws-status-dot i{
+    width:6px;height:6px;border-radius:999px;background:var(--ws-green-dot);display:inline-block;
+  }
+  .ws-file-list{display:grid}
+  .ws-dl-row{
+    display:flex;align-items:center;gap:11px;
+    padding:12px 14px;
+    border-bottom:1px solid var(--ws-line);
+  }
+  .ws-dl-row:last-child{border-bottom:0}
+  .ws-dl-info{flex:1;min-width:0}
+  .ws-dl-title{font-size:12px;font-weight:700;color:var(--ws-ink);line-height:1.25}
+  .ws-dl-sub{
+    font-size:10.5px;color:var(--ws-ink-3);margin-top:2px;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+  }
+  .ws-dl-act{
+    flex-shrink:0;
+    padding:4px 10px;
+    border:1px solid var(--ws-border);
+    border-radius:5px;
+    background:var(--ws-surface);
+    color:var(--ws-ink);
+    font-size:10.5px;font-weight:700;white-space:nowrap;
+  }
+  .ws-dl-muted{
+    flex-shrink:0;
+    font-size:10.5px;font-weight:600;color:var(--ws-ink-3);white-space:nowrap;
+  }
+
+  /* Bottom Connected Rail */
+  .ws-rail{position:relative;padding:13px 14px 12px;background:var(--ws-tint);border-top:1px solid var(--ws-line)}
+  .ws-rail-track{position:absolute;left:calc(12.5% + 5px);right:calc(12.5% + 5px);top:18px;height:1.5px;background:var(--ws-line)}
+  .ws-rail-fill{height:100%;width:0%;background:var(--ws-blue);transition:width .35s ease}
+  .ws-rail-steps{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:4px;z-index:1}
+  .ws-rnode{
+    border:0;background:transparent;padding:0 2px;
+    display:flex;flex-direction:column;align-items:center;gap:5px;
+    font:inherit;font-size:10.5px;font-weight:600;color:var(--ws-ink-3);
+    cursor:pointer;transition:color .18s ease;
+  }
+  .ws-rnode:hover .ws-rlabel{color:var(--ws-ink)}
+  .ws-rdot{
+    width:11px;height:11px;border-radius:999px;
+    background:var(--ws-surface);border:1.5px solid var(--ws-border);
+    transition:background .2s ease,border-color .2s ease;
+  }
+  .ws-rnode.is-active{color:var(--ws-ink);font-weight:700}
+  .ws-rnode.is-active .ws-rdot{background:var(--ws-blue);border-color:var(--ws-blue)}
+  .ws-rnode.is-done{color:var(--ws-ink-2)}
+  .ws-rnode.is-done .ws-rdot{background:var(--ws-green-dot);border-color:var(--ws-green-dot)}
+
+  /* Subtle, Restrained Animations */
+  @media (prefers-reduced-motion: no-preference) {
+    .ws-scene[data-scene="0"].is-active .ws-file-row{animation:wsFadeIn .3s ease both}
+    .ws-scene[data-scene="0"].is-active .ws-prog-bar{animation:wsFillBar 1.2s ease-out .18s both}
+    .ws-scene[data-scene="0"].is-active .ws-file-ok{animation:wsFadeIn .22s ease 1.38s both}
+
+    .ws-scene[data-scene="1"].is-active .ws-lr-1{animation:wsFadeIn .25s ease .12s both}
+    .ws-scene[data-scene="1"].is-active .ws-lr-2{animation:wsFadeIn .25s ease .36s both}
+    .ws-scene[data-scene="1"].is-active .ws-lr-3{animation:wsFadeIn .25s ease .58s both}
+    .ws-scene[data-scene="1"].is-active .ws-swap-wait{animation:wsFadeOut .18s ease 1.45s both}
+    .ws-scene[data-scene="1"].is-active .ws-swap-done{animation:wsFadeIn .24s ease 1.55s both}
+
+    .ws-scene[data-scene="2"].is-active .ws-pay-wrap{animation:wsFadeIn .28s ease both}
+    .ws-scene[data-scene="2"].is-active .ws-pay-bar{animation:wsPayBar 2.8s ease both}
+    .ws-scene[data-scene="2"].is-active .ws-pb-1{animation:wsPayTextOut 2.8s ease both}
+    .ws-scene[data-scene="2"].is-active .ws-pb-2{animation:wsPayTextIn 2.8s ease both}
+
+    .ws-scene[data-scene="3"].is-active .ws-dl-1{animation:wsFadeIn .26s ease .1s both}
+    .ws-scene[data-scene="3"].is-active .ws-dl-2{animation:wsFadeIn .26s ease .26s both}
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ws-prog-bar{width:100%}
+    .ws-file-ok,.ws-swap-done,.ws-pb-2{opacity:1}
+    .ws-swap-wait,.ws-pb-1{opacity:0}
+    .ws-pay-bar{background:#15803D}
+  }
+
+  @keyframes wsFadeIn { from{opacity:0;transform:translateY(4px)} to{opacity:1;transform:translateY(0)} }
+  @keyframes wsFadeOut { from{opacity:1} to{opacity:0} }
+  @keyframes wsFillBar { from{width:0%} to{width:100%} }
+  @keyframes wsPayBar {
+    0%,52%{background:var(--ws-navy)}
+    62%,100%{background:#15803D}
+  }
+  @keyframes wsPayTextOut { 0%,56%{opacity:1} 62%,100%{opacity:0} }
+  @keyframes wsPayTextIn { 0%,58%{opacity:0} 66%,100%{opacity:1} }
+
+  @media (max-width: 980px) {
+    .inset-panel.ws-panel{grid-template-columns:1fr;padding:30px 24px;gap:30px}
+  }
+  @media (max-width: 540px) {
+    .inset-panel.ws-panel{padding:24px 16px;gap:24px}
+    .ws-body{height:244px}
+    .ws-scene{padding:14px 12px}
+    .ws-rnode{font-size:9.5px}
+    .ws-dl-row{padding:10px 11px;gap:9px}
+    .ws-ui-head,.ws-ledger-row,.ws-ui-foot{padding-left:11px;padding-right:11px}
+    .ws-lr-swap{min-width:112px}
+  }
+</style>
+
+<script>
+  (function () {
+    var stage = document.getElementById('wsWorkflowStage');
+    if (!stage) return;
+
+    var scenes = stage.querySelectorAll('.ws-scene[data-scene]');
+    var nodes = stage.querySelectorAll('.ws-rnode[data-step]');
+    var badgeEl = document.getElementById('wsStepBadge');
+    var titleEl = document.getElementById('wsStepTitle');
+    var countEl = document.getElementById('wsStepCount');
+    var fillEl = document.getElementById('wsRailFill');
+    var replayBtn = document.getElementById('wsReplayBtn');
+    var bodyEl = document.getElementById('wsBodyTrigger');
+
+    var meta = [
+      { badge: '01', title: 'Upload Document', count: '1 / 4', fill: '0%' },
+      { badge: '02', title: 'Document Review & Filing', count: '2 / 4', fill: '33.3%' },
+      { badge: '03', title: 'Stamp Duty Payment', count: '3 / 4', fill: '66.6%' },
+      { badge: '04', title: 'Certificate Ready', count: '4 / 4', fill: '100%' }
+    ];
+
+    var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var current = reduceMotion ? 3 : 0;
+    var timer = null;
+    var inView = true;
+    var hovering = false;
+
+    function activate(idx, restartAnim) {
+      current = (idx + 4) % 4;
+      var m = meta[current];
+      stage.setAttribute('data-active-step', String(current));
+      if (badgeEl) badgeEl.textContent = m.badge;
+      if (titleEl) titleEl.textContent = m.title;
+      if (countEl) countEl.textContent = m.count;
+      if (fillEl) fillEl.style.width = m.fill;
+
+      scenes.forEach(function (sc, i) {
+        if (i === current) {
+          if (restartAnim) {
+            sc.classList.remove('is-active');
+            void sc.offsetWidth;
+          }
+          sc.classList.add('is-active');
+        } else {
+          sc.classList.remove('is-active');
+        }
+      });
+
+      nodes.forEach(function (n, i) {
+        n.classList.toggle('is-active', i === current);
+        n.classList.toggle('is-done', i < current);
+        n.setAttribute('aria-selected', i === current ? 'true' : 'false');
+      });
+    }
+
+    function stopAuto() {
+      if (timer) {
+        clearInterval(timer);
+        timer = null;
+      }
+    }
+
+    function startAuto() {
+      if (reduceMotion || timer || !inView || hovering) return;
+      timer = setInterval(function () {
+        activate(current + 1, true);
+      }, 3900);
+    }
+
+    nodes.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var idx = parseInt(btn.getAttribute('data-step'), 10);
+        if (isNaN(idx)) return;
+        activate(idx, true);
+        stopAuto();
+        startAuto();
+      });
+    });
+
+    if (replayBtn) {
+      replayBtn.addEventListener('click', function () {
+        activate(current, true);
+        stopAuto();
+        startAuto();
+      });
+    }
+
+    if (bodyEl) {
+      bodyEl.addEventListener('click', function () {
+        activate(current, true);
+        stopAuto();
+        startAuto();
+      });
+      bodyEl.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          activate(current, true);
+          stopAuto();
+          startAuto();
+        }
+      });
+    }
+
+    stage.addEventListener('mouseenter', function () {
+      hovering = true;
+      stopAuto();
+    });
+    stage.addEventListener('mouseleave', function () {
+      hovering = false;
+      startAuto();
+    });
+
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          inView = entry.isIntersecting;
+          if (inView) startAuto();
+          else stopAuto();
+        });
+      }, { threshold: 0.15 });
+      io.observe(stage);
+    }
+
+    activate(current, !reduceMotion);
+    startAuto();
+  })();
+</script>
+
 
       <!-- Express Stamping (placed right below Simpler Stamping.) -->
       <section class="express-band" id="express-stamping">
@@ -2135,6 +3027,1720 @@
         </div>
       </section>
 
+      <!-- One Dashboard for Every Stamp (Synced from Laravel workflow-dashboard.blade.php) -->
+<section class="sec-bordered hwf-band" id="home-workflow" aria-labelledby="hwf-heading">
+  <style>
+    #home-workflow.hwf-band {
+      background: var(--white, #FFFFFF);
+      background-image: none !important;
+      color: var(--charcoal, #0F172A);
+      padding: 76px 0;
+      overflow: hidden;
+      content-visibility: auto;
+      contain-intrinsic-size: 920px;
+    }
+    #home-workflow .hwf-top-row {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+    #home-workflow .hwf-top-row .sec-intro {
+      margin: 0;
+      max-width: 620px;
+    }
+
+    /* Interactive Switcher — eStamp Editorial Hairline Toggle */
+    #home-workflow .hwf-switch {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px;
+      border-radius: 10px;
+      background: #F4F6FA;
+      border: 1px solid var(--line, #D4D8DF);
+      flex-shrink: 0;
+    }
+    #home-workflow .hwf-switch-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      height: 36px;
+      padding: 0 15px;
+      border: 0;
+      border-radius: 7px;
+      background: transparent;
+      color: #475569;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+    }
+    #home-workflow .hwf-switch-btn:hover {
+      color: #0F172A;
+    }
+    #home-workflow .hwf-switch-btn.is-active[data-hwf-mode="user"] {
+      background: #0059FF;
+      color: #FFFFFF;
+      box-shadow: 0 4px 12px rgba(0, 89, 255, 0.22);
+    }
+    #home-workflow .hwf-switch-btn.is-active[data-hwf-mode="corporate"] {
+      background: #4C1D95;
+      color: #FFFFFF;
+      box-shadow: 0 4px 12px rgba(76, 29, 149, 0.26);
+    }
+
+    /* Outer Stage Frame — eStamp Clean Bordered Frame */
+    #home-workflow .hwf-stage {
+      position: relative;
+      width: 100%;
+      margin: 26px auto 0;
+      padding: 32px 32px 0;
+      border-radius: 12px;
+      border: 1px solid var(--line, #D4D8DF);
+      overflow: hidden;
+      background: linear-gradient(135deg, #02164F 0%, #032B8F 52%, #0059FF 100%);
+      transition: background 0.3s ease;
+    }
+    #home-workflow .hwf-stage[data-mode="corporate"] {
+      background: linear-gradient(135deg, #2E1065 0%, #4C1D95 52%, #6D28D9 100%);
+    }
+
+    /* Panel Visibility */
+    #home-workflow .hwf-panel {
+      display: none;
+    }
+    #home-workflow .hwf-panel.is-active {
+      display: block;
+      animation: hwfFadeIn 0.28s ease;
+    }
+    @keyframes hwfFadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Inner App Frame */
+    #home-workflow .hwf-app {
+      display: grid;
+      grid-template-columns: 192px minmax(0, 1fr);
+      background: #FAFBFD;
+      border-radius: 16px 16px 0 0;
+      box-shadow: 0 26px 60px -18px rgba(3, 27, 107, 0.55);
+      overflow: hidden;
+      text-align: left;
+      font-family: "Inter", "Plus Jakarta Sans", system-ui, sans-serif;
+      color: #1F2937;
+    }
+    #home-workflow .hwf-panel[data-hwf-panel="corporate"] .hwf-app {
+      box-shadow: 0 26px 60px -18px rgba(24, 6, 62, 0.62);
+    }
+
+    /* Sidebar — Exact Match */
+    #home-workflow .hwf-side {
+      padding: 16px 13px 14px;
+      display: flex;
+      flex-direction: column;
+      color: #FFFFFF;
+      background: linear-gradient(180deg, #031B6B 0%, #0339B8 45%, #0059FF 100%);
+    }
+    #home-workflow .hwf-side.is-corp {
+      background: linear-gradient(180deg, #2E1065 0%, #4C1D95 55%, #5B21B6 100%);
+      border-right: 1px solid rgba(196, 181, 253, 0.2);
+    }
+    #home-workflow .hwf-brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 2px 4px 16px;
+    }
+    #home-workflow .hwf-brand.is-corp {
+      padding: 2px 2px 12px;
+      border-bottom: 1px solid rgba(221, 214, 254, 0.18);
+      margin-bottom: 8px;
+    }
+    #home-workflow .hwf-brand-badge {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: #FFFFFF;
+      color: #0059FF;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 15px;
+      flex-shrink: 0;
+    }
+    #home-workflow .hwf-brand-circle {
+      width: 30px;
+      height: 30px;
+      border-radius: 999px;
+      background: #7C3AED;
+      color: #FFFFFF;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 13px;
+      flex-shrink: 0;
+    }
+    #home-workflow .hwf-wordmark {
+      font-size: 15px;
+      font-weight: 700;
+      color: #FFFFFF;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+    #home-workflow .hwf-wordmark span {
+      color: #9CE6FF;
+    }
+    #home-workflow .hwf-corp-sub {
+      font-size: 8px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #DDD6FE;
+      margin-top: 2px;
+    }
+    #home-workflow .hwf-nav-lbl {
+      padding: 8px 9px 4px;
+      font-size: 9.5px;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.78);
+      letter-spacing: 0.03em;
+    }
+    #home-workflow .hwf-side.is-corp .hwf-nav-lbl {
+      color: #C4B5FD;
+    }
+    #home-workflow .hwf-nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    #home-workflow .hwf-nav-item {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 7px 9px;
+      border-radius: 8px;
+      font-size: 11.5px;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.90);
+      white-space: nowrap;
+    }
+    #home-workflow .hwf-side.is-corp .hwf-nav-item {
+      color: #F5F3FF;
+    }
+    #home-workflow .hwf-nav-item svg {
+      width: 14px;
+      height: 14px;
+      flex-shrink: 0;
+    }
+    #home-workflow .hwf-nav-item.is-active {
+      background: rgba(255, 255, 255, 0.24);
+      color: #FFFFFF;
+      font-weight: 600;
+    }
+    #home-workflow .hwf-nav-count {
+      margin-left: auto;
+      font-size: 10px;
+      font-weight: 700;
+      color: rgba(255, 255, 255, 0.92);
+    }
+    #home-workflow .hwf-profile-pill {
+      margin-top: auto;
+      padding: 8px 9px;
+      border-radius: 10px;
+      background: #FFFFFF;
+      color: #031B6B;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 8px 18px rgba(18, 52, 107, 0.16);
+    }
+    #home-workflow .hwf-profile-pill.is-corp {
+      background: rgba(255, 255, 255, 0.10);
+      border: 1px solid rgba(221, 214, 254, 0.25);
+      color: #F5F3FF;
+      box-shadow: none;
+    }
+    #home-workflow .hwf-pavatar {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: #0059FF;
+      color: #FFFFFF;
+      display: grid;
+      place-items: center;
+      font-size: 11px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+    #home-workflow .hwf-pavatar.is-corp {
+      background: #7C3AED;
+    }
+    #home-workflow .hwf-pname {
+      font-size: 11px;
+      font-weight: 600;
+      line-height: 1.2;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    #home-workflow .hwf-prole {
+      font-size: 9.5px;
+      color: #64748B;
+      line-height: 1.2;
+      margin-top: 1px;
+    }
+    #home-workflow .hwf-profile-pill.is-corp .hwf-prole {
+      color: #DDD6FE;
+    }
+
+    /* Main Wrap & Topbar */
+    #home-workflow .hwf-body {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      background: #FAFBFD;
+    }
+    #home-workflow .hwf-topbar {
+      height: 52px;
+      padding: 0 18px;
+      background: #FFFFFF;
+      border-bottom: 1px solid #E5E8F0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    #home-workflow .hwf-search {
+      flex: 1;
+      max-width: 300px;
+      height: 32px;
+      padding: 0 11px;
+      border-radius: 999px;
+      background: #F4F6FA;
+      border: 1px solid #E5E8F0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 10.5px;
+      color: #6B7280;
+      white-space: nowrap;
+      overflow: hidden;
+    }
+    #home-workflow .hwf-search span {
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    #home-workflow .hwf-search svg {
+      width: 13px;
+      height: 13px;
+      flex-shrink: 0;
+      color: #64748B;
+    }
+    #home-workflow .hwf-top-actions {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-shrink: 0;
+    }
+    #home-workflow .hwf-ico-pill {
+      position: relative;
+      width: 30px;
+      height: 30px;
+      border-radius: 999px;
+      background: #F4F6FA;
+      border: 1px solid #E5E8F0;
+      color: #334155;
+      display: grid;
+      place-items: center;
+    }
+    #home-workflow .hwf-notif-dot {
+      position: absolute;
+      top: -3px;
+      right: -3px;
+      min-width: 15px;
+      height: 15px;
+      padding: 0 4px;
+      border-radius: 999px;
+      background: #EF4444;
+      color: #FFFFFF;
+      font-size: 9px;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+      border: 1.5px solid #FFFFFF;
+    }
+    #home-workflow .hwf-logout-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      height: 30px;
+      padding: 0 11px;
+      border-radius: 999px;
+      background: #FFFFFF;
+      border: 1px solid #E5E8F0;
+      font-size: 10.5px;
+      font-weight: 600;
+      color: #334155;
+    }
+
+    /* Canvas Body */
+    #home-workflow .hwf-canvas {
+      padding: 16px 18px 26px;
+      flex: 1;
+      min-width: 0;
+    }
+    #home-workflow .hwf-page-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+    #home-workflow .hwf-page-title {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: #1F2937;
+      margin: 0;
+      line-height: 1.25;
+    }
+    #home-workflow .hwf-corp-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    #home-workflow .hwf-corp-avatar-lg {
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      background: #4C1D95;
+      color: #FFFFFF;
+      display: grid;
+      place-items: center;
+      font-size: 13.5px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+    #home-workflow .hwf-corp-meta {
+      font-size: 10px;
+      color: #4B5563;
+      margin-top: 1px;
+    }
+    #home-workflow .hwf-period-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 28px;
+      padding: 0 11px;
+      border-radius: 8px;
+      border: 1px solid #E5E8F0;
+      background: #FFFFFF;
+      font-size: 10.5px;
+      font-weight: 600;
+      color: #334155;
+      white-space: nowrap;
+    }
+
+    /* Prod Grid */
+    #home-workflow .hwf-prod-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 216px;
+      gap: 14px;
+      align-items: stretch;
+    }
+    #home-workflow .hwf-main-col {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      min-width: 0;
+    }
+    #home-workflow .hwf-aside {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      min-width: 0;
+    }
+    #home-workflow .hwf-card {
+      background: #FFFFFF;
+      border: 1px solid #E5E8F0;
+      border-radius: 11px;
+      padding: 12px 13px;
+      box-shadow: 0 4px 14px rgba(8, 56, 182, 0.04);
+      min-width: 0;
+    }
+    #home-workflow .hwf-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    #home-workflow .hwf-card-title {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #1F2937;
+      margin: 0;
+    }
+
+    /* 5 KPI Glow Cards — Exact Real Panel Style */
+    #home-workflow .hwf-kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 9px;
+    }
+    #home-workflow .hwf-kpi {
+      background: #FFFFFF;
+      border: 1px solid #E5E8F0;
+      border-radius: 11px;
+      padding: 11px 6px 10px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      position: relative;
+      overflow: hidden;
+    }
+    #home-workflow .hwf-kpi.g-sky { background: linear-gradient(180deg, rgba(14, 165, 233, 0.08) 0%, #FFFFFF 65%); }
+    #home-workflow .hwf-kpi.g-inprogress { background: linear-gradient(180deg, rgba(250, 160, 9, 0.10) 0%, #FFFFFF 65%); }
+    #home-workflow .hwf-kpi.g-mint { background: linear-gradient(180deg, rgba(1, 237, 100, 0.10) 0%, #FFFFFF 65%); }
+    #home-workflow .hwf-kpi.g-navy { background: linear-gradient(180deg, rgba(8, 56, 182, 0.08) 0%, #FFFFFF 65%); }
+    #home-workflow .hwf-kpi.g-danger { background: linear-gradient(180deg, rgba(239, 68, 68, 0.09) 0%, #FFFFFF 65%); }
+    #home-workflow .hwf-kpi.g-purple { background: linear-gradient(180deg, rgba(124, 58, 237, 0.10) 0%, #FFFFFF 65%); }
+
+    #home-workflow .hwf-kpi-ico {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      color: #FFFFFF;
+      margin-bottom: 1px;
+    }
+    #home-workflow .hwf-kpi-ico svg { width: 14px; height: 14px; }
+    #home-workflow .hwf-kpi-ico.c-sky { background: #00A1E0; box-shadow: 0 5px 12px rgba(0, 161, 224, 0.24); }
+    #home-workflow .hwf-kpi-ico.c-inprogress { background: #FAA009; box-shadow: 0 5px 12px rgba(250, 160, 9, 0.28); }
+    #home-workflow .hwf-kpi-ico.c-mint { background: #01ED64; box-shadow: 0 5px 12px rgba(1, 237, 100, 0.26); color: #052E16; }
+    #home-workflow .hwf-kpi-ico.c-navy { background: #031B6B; box-shadow: 0 5px 12px rgba(3, 27, 107, 0.22); }
+    #home-workflow .hwf-kpi-ico.c-danger { background: #EF4444; box-shadow: 0 5px 12px rgba(239, 68, 68, 0.24); }
+    #home-workflow .hwf-kpi-ico.c-purple { background: #7C3AED; box-shadow: 0 5px 12px rgba(124, 58, 237, 0.28); }
+
+    #home-workflow .hwf-kpi-t {
+      font-size: 9.5px;
+      font-weight: 700;
+      color: #1F2937;
+      line-height: 1.2;
+      white-space: nowrap;
+    }
+    #home-workflow .hwf-kpi-s {
+      font-size: 8.5px;
+      color: #6B7280;
+      line-height: 1.15;
+      white-space: nowrap;
+    }
+    #home-workflow .hwf-kpi-n {
+      position: relative;
+      height: 20px;
+      min-width: 24px;
+      font-size: 16px;
+      font-weight: 800;
+      color: #111827;
+      font-variant-numeric: tabular-nums;
+      line-height: 20px;
+      margin-top: 1px;
+    }
+    #home-workflow .hwf-kpi-n.is-amber { color: #FAA009; }
+    #home-workflow .hwf-kpi-n.is-red { color: #EF4444; }
+
+    /* Corporate Bulk Dropzone & 3-Row Full-Width Overview */
+    #home-workflow .hwf-corp-stack {
+      display: grid;
+      gap: 12px;
+      min-width: 0;
+    }
+    #home-workflow .hwf-corp-charts-3 {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr) minmax(0, 0.85fr);
+      gap: 12px;
+      align-items: stretch;
+    }
+    #home-workflow .hwf-corp-charts-3 .hwf-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    #home-workflow .hwf-corp-drop {
+      border: 1.5px dashed rgba(124, 58, 237, 0.36);
+      border-radius: 10px;
+      background: #FAF8FF;
+      padding: 13px 16px;
+      display: flex;
+      align-items: center;
+      gap: 13px;
+    }
+    #home-workflow .hwf-drop-ico {
+      width: 36px;
+      height: 36px;
+      border-radius: 999px;
+      background: #EDE9FE;
+      color: #7C3AED;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    #home-workflow .hwf-drop-t {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #1F2937;
+      line-height: 1.25;
+    }
+    #home-workflow .hwf-drop-s {
+      font-size: 9px;
+      color: #4B5563;
+      line-height: 1.3;
+      margin-top: 1px;
+    }
+
+    /* Charts Row */
+    #home-workflow .hwf-charts {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    #home-workflow .hwf-legend {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 6px;
+      font-size: 9px;
+      color: #6B7280;
+      font-weight: 500;
+    }
+    #home-workflow .hwf-legend i {
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      border-radius: 2px;
+      margin-right: 4px;
+      vertical-align: middle;
+    }
+    #home-workflow .hwf-bars {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 6px;
+      height: 82px;
+      padding: 6px 4px 0;
+      border-bottom: 1px solid #E5E8F0;
+    }
+    #home-workflow .hwf-bar-col {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      height: 100%;
+      justify-content: flex-end;
+    }
+    #home-workflow .hwf-bar-pair {
+      display: flex;
+      align-items: flex-end;
+      gap: 3px;
+      width: 100%;
+      justify-content: center;
+      height: 62px;
+    }
+    #home-workflow .hwf-bar {
+      width: 7px;
+      border-radius: 3px 3px 0 0;
+    }
+    #home-workflow .hwf-bar-lbl {
+      font-size: 8px;
+      color: #6B7280;
+      line-height: 1;
+      padding-bottom: 3px;
+    }
+
+    /* Last Orders Table */
+    #home-workflow .hwf-see-all {
+      font-size: 9.5px;
+      font-weight: 600;
+      color: #334155;
+      padding: 3px 9px;
+      border-radius: 6px;
+      border: 1px solid #E5E8F0;
+      background: #FFFFFF;
+    }
+    #home-workflow .hwf-tbl-head {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) 54px 66px minmax(0, 1.15fr) 92px;
+      gap: 8px;
+      padding: 7px 10px;
+      border-radius: 7px;
+      background: #F4F6FA;
+      border: 1px solid #E5E8F0;
+      font-size: 9.5px;
+      font-weight: 600;
+      color: #4B5563;
+      margin-bottom: 4px;
+    }
+    #home-workflow .hwf-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) 54px 66px minmax(0, 1.15fr) 92px;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 7px;
+      font-size: 10px;
+      color: #1F2937;
+      transition: background-color 0.25s ease;
+    }
+    #home-workflow .hwf-row + .hwf-row {
+      border-top: 1px solid #F1F5F9;
+    }
+    #home-workflow .hwf-ord-cell {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 600;
+      min-width: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    #home-workflow .hwf-ord-badge {
+      padding: 2px 5px;
+      border-radius: 5px;
+      background: #EBF3FF;
+      color: #0339B8;
+      font-size: 9px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
+    }
+    #home-workflow .hwf-ord-badge.is-corp {
+      background: #F5F3FF;
+      color: #5B21B6;
+    }
+    #home-workflow .hwf-date {
+      color: #6B7280;
+      white-space: nowrap;
+    }
+    #home-workflow .hwf-price {
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    #home-workflow .hwf-doc {
+      color: #374151;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    #home-workflow .hwf-status {
+      position: relative;
+      height: 18px;
+      font-size: 10px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    #home-workflow .hwf-s-sky { color: #0059FF; }
+    #home-workflow .hwf-s-amber { color: #D97706; }
+    #home-workflow .hwf-s-green { color: #16A34A; }
+    #home-workflow .hwf-s-purple { color: #6D28D9; }
+
+    /* Right Aside Cards */
+    #home-workflow .hwf-cta-card {
+      border-radius: 12px;
+      padding: 14px;
+      color: #FFFFFF;
+      background: linear-gradient(145deg, #0059FF 0%, #0339B8 55%, #031B6B 100%);
+      box-shadow: 0 10px 20px rgba(3, 27, 107, 0.22);
+    }
+    #home-workflow .hwf-cta-card.is-corp {
+      background: #4C1D95;
+      border: 1px solid #3B0764;
+      box-shadow: none;
+    }
+    #home-workflow .hwf-cta-t {
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 3px;
+    }
+    #home-workflow .hwf-cta-d {
+      font-size: 9.5px;
+      color: rgba(255, 255, 255, 0.88);
+      line-height: 1.4;
+      margin-bottom: 10px;
+    }
+    #home-workflow .hwf-cta-btn {
+      width: 100%;
+      height: 30px;
+      border-radius: 8px;
+      background: #FFFFFF;
+      color: #0339B8;
+      font-size: 10.5px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    #home-workflow .hwf-cta-card.is-corp .hwf-cta-btn {
+      color: #4C1D95;
+    }
+
+    #home-workflow .hwf-gauge-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    #home-workflow .hwf-gauge-scale {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      font-size: 9.5px;
+      font-weight: 600;
+      color: #6B7280;
+      margin-top: 2px;
+      font-variant-numeric: tabular-nums;
+    }
+    #home-workflow .hwf-up-list {
+      display: grid;
+      gap: 8px;
+    }
+    #home-workflow .hwf-up-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 10px;
+    }
+    #home-workflow .hwf-up-left {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: #4B5563;
+      font-weight: 500;
+      min-width: 0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    #home-workflow .hwf-up-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    #home-workflow .hwf-up-pill {
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: #EBF3FF;
+      color: #0339B8;
+      font-size: 9.5px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    #home-workflow .hwf-up-pill.is-corp {
+      background: #F5F3FF;
+      color: #5B21B6;
+    }
+
+    /* 9s Automated Live Simulation Loop (paused when offscreen) */
+    #home-workflow .hwf-flip-a,
+    #home-workflow .hwf-flip-b {
+      position: absolute;
+      inset: 0;
+      display: inline-flex;
+      align-items: center;
+    }
+    #home-workflow .hwf-kpi-n .hwf-flip-a,
+    #home-workflow .hwf-kpi-n .hwf-flip-b {
+      justify-content: center;
+    }
+    #home-workflow .hwf-flip-b {
+      opacity: 0;
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      #home-workflow.is-inview .hwf-panel.is-active .hwf-flip-a {
+        animation: hwfStateA 9s infinite;
+      }
+      #home-workflow.is-inview .hwf-panel.is-active .hwf-flip-b {
+        animation: hwfStateB 9s infinite;
+      }
+      #home-workflow.is-inview .hwf-panel.is-active .hwf-live-row {
+        animation: hwfRowFlash 9s infinite;
+      }
+    }
+    @keyframes hwfStateA {
+      0%, 26% { opacity: 1; }
+      31%, 91% { opacity: 0; }
+      96%, 100% { opacity: 1; }
+    }
+    @keyframes hwfStateB {
+      0%, 26% { opacity: 0; }
+      31%, 91% { opacity: 1; }
+      96%, 100% { opacity: 0; }
+    }
+    @keyframes hwfRowFlash {
+      0%, 26% { background-color: transparent; }
+      32%, 82% { background-color: #E9FBF1; }
+      92%, 100% { background-color: transparent; }
+    }
+
+    /* 4-Column Feature Grid — eStamp Hairline Bordered Card Style */
+    #home-workflow .hwf-feats {
+      width: 100%;
+      margin: 22px 0 0;
+      padding: 0;
+      list-style: none;
+      display: none;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+    #home-workflow .hwf-feats.is-active {
+      display: grid;
+      animation: hwfFadeIn 0.25s ease;
+    }
+    #home-workflow .hwf-feats.is-corp .hwf-feat-num {
+      color: #6D28D9;
+    }
+    #home-workflow .hwf-feats.is-corp .hwf-feat-ico {
+      background: #F5F3FF;
+      color: #6D28D9;
+    }
+    #home-workflow .hwf-feat {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 20px 18px;
+      border-radius: 10px;
+      border: 1px solid var(--line, #D4D8DF);
+      background: var(--white, #FFFFFF);
+      text-align: left;
+    }
+    #home-workflow .hwf-feat-head {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    #home-workflow .hwf-feat-num {
+      font-family: var(--mono, ui-monospace, monospace);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: #0059FF;
+    }
+    #home-workflow .hwf-feat-ico {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      background: #EBF3FF;
+      color: #0059FF;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    #home-workflow .hwf-feat-ico svg {
+      width: 17px;
+      height: 17px;
+    }
+    #home-workflow .hwf-feat h3 {
+      font-family: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--charcoal, #0F172A);
+      letter-spacing: -0.015em;
+      line-height: 1.3;
+      margin: 2px 0 0;
+    }
+    #home-workflow .hwf-feat p {
+      font-size: 13px;
+      line-height: 1.55;
+      color: #475569;
+      margin: 0;
+    }
+
+    /* Dark Mode */
+    :root[data-theme="dark"] #home-workflow.hwf-band {
+      background: #021631;
+      color: #F8FAFC;
+    }
+    :root[data-theme="dark"] #home-workflow .hwf-switch {
+      background: #0A2247;
+      border-color: #1E3A5F;
+    }
+    :root[data-theme="dark"] #home-workflow .hwf-switch-btn {
+      color: #CBD5E1;
+    }
+    :root[data-theme="dark"] #home-workflow .hwf-switch-btn:hover {
+      color: #FFFFFF;
+    }
+    :root[data-theme="dark"] #home-workflow .hwf-stage {
+      border-color: #1E3A5F;
+    }
+    :root[data-theme="dark"] #home-workflow .hwf-feat {
+      background: #04244C;
+      border-color: #1E3A5F;
+    }
+    :root[data-theme="dark"] #home-workflow .hwf-feat-num {
+      color: #60A5FA;
+    }
+    :root[data-theme="dark"] #home-workflow .hwf-feat-ico {
+      background: rgba(0, 89, 255, 0.22);
+      color: #60A5FA;
+    }
+    :root[data-theme="dark"] #home-workflow .hwf-feats.is-corp .hwf-feat-num {
+      color: #C4B5FD;
+    }
+    :root[data-theme="dark"] #home-workflow .hwf-feats.is-corp .hwf-feat-ico {
+      background: rgba(124, 58, 237, 0.24);
+      color: #C4B5FD;
+    }
+    :root[data-theme="dark"] #home-workflow .hwf-feat h3 {
+      color: #F8FAFC;
+    }
+    :root[data-theme="dark"] #home-workflow .hwf-feat p {
+      color: #CBD5E1;
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 1024px) {
+      #home-workflow .hwf-stage {
+        padding: 26px 24px 0;
+      }
+      #home-workflow .hwf-prod-grid {
+        grid-template-columns: 1fr;
+      }
+      #home-workflow .hwf-aside {
+        display: none;
+      }
+      #home-workflow .hwf-feats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+    @media (max-width: 820px) {
+      #home-workflow .hwf-stage {
+        padding: 20px 16px 0;
+        border-radius: 12px;
+      }
+      #home-workflow .hwf-app {
+        grid-template-columns: 1fr;
+      }
+      #home-workflow .hwf-side {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        padding: 12px 16px;
+      }
+      #home-workflow .hwf-brand,
+      #home-workflow .hwf-brand.is-corp {
+        padding: 0;
+        border: 0;
+        margin: 0;
+      }
+      #home-workflow .hwf-nav-lbl,
+      #home-workflow .hwf-nav-list,
+      #home-workflow .hwf-profile-pill {
+        display: none;
+      }
+      #home-workflow .hwf-kpi-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+      #home-workflow .hwf-charts,
+      #home-workflow .hwf-corp-charts-3 {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 680px) {
+      #home-workflow.hwf-band {
+        padding: 56px 0;
+      }
+      #home-workflow .hwf-switch {
+        width: 100%;
+        justify-content: stretch;
+      }
+      #home-workflow .hwf-switch-btn {
+        flex: 1;
+        justify-content: center;
+        padding: 0 10px;
+        font-size: 12.5px;
+      }
+      #home-workflow .hwf-feats {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+    }
+    @media (max-width: 640px) {
+      #home-workflow .hwf-kpi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      #home-workflow .hwf-kpi:last-child {
+        display: none;
+      }
+      #home-workflow .hwf-tbl-head {
+        display: none;
+      }
+      #home-workflow .hwf-row {
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 6px 10px;
+      }
+      #home-workflow .hwf-date,
+      #home-workflow .hwf-price {
+        display: none;
+      }
+      #home-workflow .hwf-doc {
+        grid-column: 1 / -1;
+        font-size: 9.5px;
+        color: #6B7280;
+      }
+      #home-workflow .hwf-search {
+        display: none;
+      }
+    }
+  </style>
+
+  <div class="wrap">
+    <div class="sec-bar">
+      <h2 id="hwf-heading">One Dashboard for Every Stamp.</h2>
+      <span class="bar-rule" aria-hidden="true"></span>
+      <span class="bar-tag">04 / DASHBOARD</span>
+    </div>
+
+    <div class="hwf-top-row">
+      <p class="sec-intro">Track every order, LHDN assessment, payment and official certificate from a single workspace &mdash; built for individuals and corporate teams.</p>
+
+      <div class="hwf-switch" role="tablist" aria-label="Dashboard preview mode">
+        <button type="button" class="hwf-switch-btn is-active" data-hwf-mode="user" role="tab" aria-selected="true" aria-controls="hwf-panel-user">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          User Panel
+        </button>
+        <button type="button" class="hwf-switch-btn" data-hwf-mode="corporate" role="tab" aria-selected="false" aria-controls="hwf-panel-corporate">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M9 9h2M13 9h2M9 13h2M13 13h2M10 21v-4h4v4"/></svg>
+          Corporate Panel
+        </button>
+      </div>
+    </div>
+
+    <div class="hwf-stage" id="hwfStage" data-mode="user">
+      
+      <div class="hwf-panel is-active" id="hwf-panel-user" data-hwf-panel="user" role="tabpanel" aria-hidden="true">
+        <div class="hwf-app">
+          <aside class="hwf-side">
+            <div class="hwf-brand">
+              <div class="hwf-brand-badge">e</div>
+              <span class="hwf-wordmark">eStamp<span>.my</span></span>
+            </div>
+
+            <div class="hwf-nav-lbl">Menu</div>
+            <div class="hwf-nav-list">
+              <div class="hwf-nav-item is-active">
+                <svg viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="3" width="8" height="8" rx="1.8"/><rect x="13" y="3" width="8" height="8" rx="1.8"/><rect x="13" y="13" width="8" height="8" rx="1.8"/><rect x="3" y="13" width="8" height="8" rx="1.8"/></svg>
+                Dashboard
+              </div>
+              <div class="hwf-nav-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+                Orders
+                <span class="hwf-nav-count">14</span>
+              </div>
+            </div>
+
+            <div class="hwf-nav-lbl">Account</div>
+            <div class="hwf-nav-list">
+              <div class="hwf-nav-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                Profile
+              </div>
+              <div class="hwf-nav-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                Password
+              </div>
+              <div class="hwf-nav-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                Security
+              </div>
+            </div>
+
+            <div class="hwf-nav-lbl">Support</div>
+            <div class="hwf-nav-list">
+              <div class="hwf-nav-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                Help
+              </div>
+            </div>
+
+            <div class="hwf-profile-pill">
+              <div class="hwf-pavatar">A</div>
+              <div style="min-width:0; flex:1;">
+                <div class="hwf-pname">Ahmad Faizal</div>
+                <div class="hwf-prole">Account Member</div>
+              </div>
+            </div>
+          </aside>
+
+          <div class="hwf-body">
+            <div class="hwf-topbar">
+              <div class="hwf-search">
+                <span>Search orders, documents, address book, help...</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              </div>
+              <div class="hwf-top-actions">
+                <span class="hwf-ico-pill">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                </span>
+                <span class="hwf-ico-pill">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9zm-4.27 13a2 2 0 0 1-3.46 0h3.46z"/></svg>
+                  <span class="hwf-notif-dot">2</span>
+                </span>
+                <span class="hwf-logout-pill">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg>
+                  Log Out
+                </span>
+              </div>
+            </div>
+
+            <div class="hwf-canvas">
+              <div class="hwf-page-head">
+                <div class="hwf-page-title">Overview</div>
+                <div class="hwf-period-pill">
+                  All time
+                  <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="6 9 12 15 18 9"/></svg>
+                </div>
+              </div>
+
+              <div class="hwf-prod-grid">
+                <div class="hwf-main-col">
+                  <div class="hwf-kpi-grid">
+                    <div class="hwf-kpi g-sky">
+                      <span class="hwf-kpi-ico c-sky"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></span>
+                      <div class="hwf-kpi-t">Total Orders</div>
+                      <div class="hwf-kpi-s">Active Records</div>
+                      <div class="hwf-kpi-n">14</div>
+                    </div>
+                    <div class="hwf-kpi g-inprogress">
+                      <span class="hwf-kpi-ico c-inprogress"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></span>
+                      <div class="hwf-kpi-t">In Progress</div>
+                      <div class="hwf-kpi-s">Active Processing</div>
+                      <div class="hwf-kpi-n is-amber">
+                        <span class="hwf-flip-a">2</span>
+                        <span class="hwf-flip-b">1</span>
+                      </div>
+                    </div>
+                    <div class="hwf-kpi g-mint">
+                      <span class="hwf-kpi-ico c-mint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></span>
+                      <div class="hwf-kpi-t">Stamped</div>
+                      <div class="hwf-kpi-s">LHDN Certified</div>
+                      <div class="hwf-kpi-n">
+                        <span class="hwf-flip-a">11</span>
+                        <span class="hwf-flip-b">12</span>
+                      </div>
+                    </div>
+                    <div class="hwf-kpi g-navy">
+                      <span class="hwf-kpi-ico c-navy"><svg viewBox="0 0 24 24" fill="none" stroke="#FAA009" stroke-width="2.2"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="7" y1="9" x2="17" y2="9"/><line x1="7" y1="13" x2="13" y2="13"/></svg></span>
+                      <div class="hwf-kpi-t">e-Invoice</div>
+                      <div class="hwf-kpi-s">Eligible Docs</div>
+                      <div class="hwf-kpi-n">9</div>
+                    </div>
+                    <div class="hwf-kpi g-danger">
+                      <span class="hwf-kpi-ico c-danger"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><circle cx="12" cy="17" r="1.15" fill="currentColor" stroke="none"/></svg></span>
+                      <div class="hwf-kpi-t">Action Due</div>
+                      <div class="hwf-kpi-s">All Clear</div>
+                      <div class="hwf-kpi-n is-red">0</div>
+                    </div>
+                  </div>
+
+                  <div class="hwf-charts">
+                    <div class="hwf-card">
+                      <div class="hwf-card-head">
+                        <div class="hwf-card-title">Summary Stamping</div>
+                      </div>
+                      <svg viewBox="0 0 320 96" width="100%" height="96" aria-hidden="true">
+                        <defs>
+                          <linearGradient id="hwfUserArea" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#0059FF" stop-opacity="0.22"/>
+                            <stop offset="100%" stop-color="#0059FF" stop-opacity="0.01"/>
+                          </linearGradient>
+                        </defs>
+                        <g stroke="#E5E8F0" stroke-width="1">
+                          <line x1="18" y1="16" x2="310" y2="16"/>
+                          <line x1="18" y1="42" x2="310" y2="42"/>
+                          <line x1="18" y1="68" x2="310" y2="68"/>
+                        </g>
+                        <path d="M22,64 C48,60 66,44 92,48 C118,52 138,34 166,38 C194,42 218,22 246,26 C272,30 288,18 308,20 L308,74 L22,74 Z" fill="url(#hwfUserArea)"/>
+                        <path d="M22,64 C48,60 66,44 92,48 C118,52 138,34 166,38 C194,42 218,22 246,26 C272,30 288,18 308,20" fill="none" stroke="#0059FF" stroke-width="2.2" stroke-linecap="round"/>
+                        <circle cx="246" cy="26" r="4" fill="#FFFFFF" stroke="#0059FF" stroke-width="2.5"/>
+                        <g transform="translate(216, 2)">
+                          <rect width="60" height="17" rx="5" fill="#0059FF"/>
+                          <text x="30" y="11.5" text-anchor="middle" font-size="8.5" font-weight="700" fill="#FFFFFF">12 Orders</text>
+                        </g>
+                        <g font-size="8" fill="#6B7280" text-anchor="middle">
+                          <text x="22" y="88">Jan</text><text x="78" y="88">Mar</text><text x="134" y="88">May</text><text x="190" y="88">Jul</text><text x="246" y="88">Sep</text><text x="302" y="88">Dec</text>
+                        </g>
+                      </svg>
+                    </div>
+
+                    <div class="hwf-card">
+                      <div class="hwf-card-head">
+                        <div class="hwf-card-title">Monthly Stamping Activity</div>
+                      </div>
+                      <div class="hwf-legend">
+                        <span><i style="background:#0059FF;"></i>Completed</span>
+                        <span><i style="background:#EBF3FF; border:1px solid #BFDBFE;"></i>Pending / Action</span>
+                      </div>
+                      <div class="hwf-bars">
+                        <div class="hwf-bar-col"><div class="hwf-bar-pair"><span class="hwf-bar" style="height:26px;background:#0059FF;"></span><span class="hwf-bar" style="height:10px;background:#DCEBFF;"></span></div><span class="hwf-bar-lbl">Jul</span></div>
+                        <div class="hwf-bar-col"><div class="hwf-bar-pair"><span class="hwf-bar" style="height:36px;background:#0059FF;"></span><span class="hwf-bar" style="height:14px;background:#DCEBFF;"></span></div><span class="hwf-bar-lbl">Aug</span></div>
+                        <div class="hwf-bar-col"><div class="hwf-bar-pair"><span class="hwf-bar" style="height:30px;background:#0059FF;"></span><span class="hwf-bar" style="height:8px;background:#DCEBFF;"></span></div><span class="hwf-bar-lbl">Sep</span></div>
+                        <div class="hwf-bar-col"><div class="hwf-bar-pair"><span class="hwf-bar" style="height:44px;background:#0059FF;"></span><span class="hwf-bar" style="height:12px;background:#DCEBFF;"></span></div><span class="hwf-bar-lbl">Oct</span></div>
+                        <div class="hwf-bar-col"><div class="hwf-bar-pair"><span class="hwf-bar" style="height:50px;background:#0059FF;"></span><span class="hwf-bar" style="height:10px;background:#DCEBFF;"></span></div><span class="hwf-bar-lbl">Nov</span></div>
+                        <div class="hwf-bar-col"><div class="hwf-bar-pair"><span class="hwf-bar" style="height:58px;background:#0059FF;"></span><span class="hwf-bar" style="height:16px;background:#DCEBFF;"></span></div><span class="hwf-bar-lbl">Dec</span></div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="hwf-card">
+                    <div class="hwf-card-head">
+                      <div class="hwf-card-title">Last Orders</div>
+                      <span class="hwf-see-all">See All</span>
+                    </div>
+                    <div class="hwf-tbl-head">
+                      <span>Order</span><span>Date</span><span>Price</span><span>Document</span><span>Status</span>
+                    </div>
+                    <div class="hwf-row">
+                      <div class="hwf-ord-cell"><span class="hwf-ord-badge">#1284</span><span>Ahmad Faizal</span></div>
+                      <span class="hwf-date">26 Dec</span>
+                      <span class="hwf-price">RM 82.00</span>
+                      <span class="hwf-doc">Tenancy Agreement</span>
+                      <div class="hwf-status"><span class="hwf-s-sky">Sent to LHDN</span></div>
+                    </div>
+                    <div class="hwf-row hwf-live-row">
+                      <div class="hwf-ord-cell"><span class="hwf-ord-badge">#1281</span><span>Ahmad Faizal</span></div>
+                      <span class="hwf-date">25 Dec</span>
+                      <span class="hwf-price">RM 60.00</span>
+                      <span class="hwf-doc">Employment Contract</span>
+                      <div class="hwf-status">
+                        <span class="hwf-flip-a hwf-s-amber">Sent to LHDN</span>
+                        <span class="hwf-flip-b hwf-s-green">Completed</span>
+                      </div>
+                    </div>
+                    <div class="hwf-row">
+                      <div class="hwf-ord-cell"><span class="hwf-ord-badge">#1278</span><span>Ahmad Faizal</span></div>
+                      <span class="hwf-date">22 Dec</span>
+                      <span class="hwf-price">RM 50.00</span>
+                      <span class="hwf-doc">Service Agreement</span>
+                      <div class="hwf-status"><span class="hwf-s-green">Completed</span></div>
+                    </div>
+                  </div>
+                </div>
+
+                <aside class="hwf-aside">
+                  <div class="hwf-cta-card">
+                    <div class="hwf-cta-t">New Stamping</div>
+                    <div class="hwf-cta-d">Submit a new agreement or document for LHDN stamping.</div>
+                    <div class="hwf-cta-btn">New Stamp <span>&#9654;</span></div>
+                  </div>
+
+                  <div class="hwf-card">
+                    <div class="hwf-card-head" style="margin-bottom:4px;">
+                      <div class="hwf-card-title">Stamping Progress</div>
+                    </div>
+                    <div class="hwf-gauge-wrap">
+                      <svg width="164" height="88" viewBox="0 0 200 110" aria-hidden="true">
+                        <path d="M22,94 A78,78 0 0,1 178,94" fill="none" stroke="#EBF3FF" stroke-width="14" stroke-linecap="round"/>
+                        <path d="M22,94 A78,78 0 0,1 168,54" fill="none" stroke="#0059FF" stroke-width="14" stroke-linecap="round"/>
+                        <text x="100" y="76" text-anchor="middle" font-size="23" font-weight="800" fill="#1F2937">86%</text>
+                        <text x="100" y="92" text-anchor="middle" font-size="11" fill="#6B7280">Completed Rate</text>
+                      </svg>
+                      <div class="hwf-gauge-scale"><span>12 Done</span><span>2 Left</span></div>
+                    </div>
+                  </div>
+
+                  <div class="hwf-card" style="flex:1;">
+                    <div class="hwf-card-head" style="margin-bottom:10px;">
+                      <div class="hwf-card-title">Upcoming &amp; Recent</div>
+                    </div>
+                    <div class="hwf-up-list">
+                      <div class="hwf-up-row">
+                        <span class="hwf-up-left"><span class="hwf-up-dot" style="background:#0059FF;"></span>Order #1284</span>
+                        <span class="hwf-up-pill">RM 82.00</span>
+                      </div>
+                      <div class="hwf-up-row">
+                        <span class="hwf-up-left"><span class="hwf-up-dot" style="background:#1FA87E;"></span>Order #1281</span>
+                        <span class="hwf-up-pill">RM 60.00</span>
+                      </div>
+                      <div class="hwf-up-row">
+                        <span class="hwf-up-left"><span class="hwf-up-dot" style="background:#1FA87E;"></span>Order #1278</span>
+                        <span class="hwf-up-pill">RM 50.00</span>
+                      </div>
+                    </div>
+                  </div>
+                </aside>
+              </div>
+            </div>
+          </div>
+        </div>
+
+
+      </div>
+
+      
+      <div class="hwf-panel" id="hwf-panel-corporate" data-hwf-panel="corporate" role="tabpanel" aria-hidden="true">
+        <div class="hwf-app">
+          <aside class="hwf-side is-corp">
+            <div class="hwf-brand is-corp">
+              <div class="hwf-brand-circle">A</div>
+              <div style="min-width:0;">
+                <div class="hwf-wordmark" style="font-size:12.5px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Apex Holdings</div>
+                <div class="hwf-corp-sub">Corporate Portal</div>
+              </div>
+            </div>
+
+            <div class="hwf-nav-lbl">Overview</div>
+            <div class="hwf-nav-list">
+              <div class="hwf-nav-item is-active">
+                <svg viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="3" width="8" height="8" rx="1.8"/><rect x="13" y="3" width="8" height="8" rx="1.8"/><rect x="13" y="13" width="8" height="8" rx="1.8"/><rect x="3" y="13" width="8" height="8" rx="1.8"/></svg>
+                Dashboard
+              </div>
+            </div>
+
+            <div class="hwf-nav-lbl">Orders &amp; Team</div>
+            <div class="hwf-nav-list">
+              <div class="hwf-nav-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+                Orders
+                <span class="hwf-nav-count">48</span>
+              </div>
+              <div class="hwf-nav-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                User Management
+              </div>
+            </div>
+
+            <div class="hwf-nav-lbl">Account &amp; Security</div>
+            <div class="hwf-nav-list">
+              <div class="hwf-nav-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                Profile
+              </div>
+              <div class="hwf-nav-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                Security (2FA)
+              </div>
+              <div class="hwf-nav-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                Password
+              </div>
+            </div>
+
+            <div class="hwf-profile-pill is-corp">
+              <div class="hwf-pavatar is-corp">F</div>
+              <div style="min-width:0; flex:1;">
+                <div class="hwf-pname">Farah Nadia</div>
+                <div class="hwf-prole">Master User</div>
+              </div>
+            </div>
+          </aside>
+
+          <div class="hwf-body">
+            <div class="hwf-topbar">
+              <div class="hwf-search">
+                <span>Search order #, file name, staff...</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              </div>
+              <div class="hwf-top-actions">
+                <span class="hwf-ico-pill">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                </span>
+                <span class="hwf-ico-pill">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9zm-4.27 13a2 2 0 0 1-3.46 0h3.46z"/></svg>
+                  <span class="hwf-notif-dot">3</span>
+                </span>
+                <span class="hwf-logout-pill">
+                  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg>
+                  Log Out
+                </span>
+              </div>
+            </div>
+
+            <div class="hwf-canvas">
+              <div class="hwf-page-head">
+                <div>
+                  <div class="hwf-page-title">Overview | Apex Holdings Sdn Bhd</div>
+                  <div class="hwf-corp-meta">Signed in as <strong>Farah Nadia</strong> &middot; Master User</div>
+                </div>
+              </div>
+
+              <div class="hwf-corp-stack">
+                <!-- Row 1: Full-width 5 KPI Cards -->
+                <div class="hwf-kpi-grid">
+                  <div class="hwf-kpi g-purple">
+                    <span class="hwf-kpi-ico c-purple"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></span>
+                    <div class="hwf-kpi-t">Total Orders</div>
+                    <div class="hwf-kpi-s">All Submissions</div>
+                    <div class="hwf-kpi-n">48</div>
+                  </div>
+                  <div class="hwf-kpi g-mint">
+                    <span class="hwf-kpi-ico c-mint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><polyline points="20 6 9 17 4 12"/></svg></span>
+                    <div class="hwf-kpi-t">Completed</div>
+                    <div class="hwf-kpi-s">Stamp Ready</div>
+                    <div class="hwf-kpi-n">
+                      <span class="hwf-flip-a">41</span>
+                      <span class="hwf-flip-b">42</span>
+                    </div>
+                  </div>
+                  <div class="hwf-kpi g-sky">
+                    <span class="hwf-kpi-ico c-sky"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></span>
+                    <div class="hwf-kpi-t">In Review</div>
+                    <div class="hwf-kpi-s">LHDN Processing</div>
+                    <div class="hwf-kpi-n">
+                      <span class="hwf-flip-a">5</span>
+                      <span class="hwf-flip-b">4</span>
+                    </div>
+                  </div>
+                  <div class="hwf-kpi g-navy">
+                    <span class="hwf-kpi-ico c-navy"><svg viewBox="0 0 24 24" fill="none" stroke="#FAA009" stroke-width="2.2"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg></span>
+                    <div class="hwf-kpi-t">Pending Pay</div>
+                    <div class="hwf-kpi-s">Awaiting Billing</div>
+                    <div class="hwf-kpi-n">2</div>
+                  </div>
+                  <div class="hwf-kpi g-danger">
+                    <span class="hwf-kpi-ico c-danger"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><circle cx="12" cy="17" r="1.15" fill="currentColor" stroke="none"/></svg></span>
+                    <div class="hwf-kpi-t">Action Due</div>
+                    <div class="hwf-kpi-s">All Clear</div>
+                    <div class="hwf-kpi-n is-red">0</div>
+                  </div>
+                </div>
+
+                <!-- Row 2: Full-width Bulk Document Upload Card -->
+                <div class="hwf-card" style="padding:14px 16px;">
+                  <div class="hwf-card-head" style="margin-bottom:9px;">
+                    <div>
+                      <div class="hwf-card-title" style="font-size:12.5px;">Bulk Document Upload</div>
+                      <div style="font-size:9.5px;color:#4B5563;margin-top:2px;">Each file automatically creates a separate order under <strong style="color:#1F2937;">Document Review</strong>, attributed to <strong style="color:#1F2937;">Farah Nadia</strong>.</div>
+                    </div>
+                  </div>
+                  <div class="hwf-corp-drop">
+                    <span class="hwf-drop-ico">
+                      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                    </span>
+                    <div>
+                      <div class="hwf-drop-t" style="font-size:11.5px;">Click or drag multiple documents here</div>
+                      <div class="hwf-drop-s" style="font-size:9.5px;">PDF, DOC, DOCX, JPG, PNG &middot; Max 10 MB each &middot; Supports 100+ files (auto-batched)</div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Row 3: 3 Charts Side-by-Side -->
+                <div class="hwf-corp-charts-3">
+                  <div class="hwf-card" style="padding:12px 14px;">
+                    <div class="hwf-card-head" style="margin-bottom:6px;">
+                      <div class="hwf-card-title">Summary Stamping</div>
+                    </div>
+                    <svg viewBox="0 0 360 112" width="100%" height="112" aria-hidden="true">
+                      <defs>
+                        <linearGradient id="hwfCorpArea" x1="0" y1="0" x2="0" y2="1">
+                          <stop offset="0%" stop-color="#7C3AED" stop-opacity="0.22"/>
+                          <stop offset="100%" stop-color="#7C3AED" stop-opacity="0.01"/>
+                        </linearGradient>
+                      </defs>
+                      <g stroke="#E5E8F0" stroke-width="1">
+                        <line x1="20" y1="20" x2="348" y2="20"/>
+                        <line x1="20" y1="50" x2="348" y2="50"/>
+                        <line x1="20" y1="80" x2="348" y2="80"/>
+                      </g>
+                      <path d="M24,78 C58,72 86,58 120,62 C156,66 184,42 222,47 C258,52 284,30 314,34 C330,36 338,24 346,25 L346,88 L24,88 Z" fill="url(#hwfCorpArea)"/>
+                      <path d="M24,78 C58,72 86,58 120,62 C156,66 184,42 222,47 C258,52 284,30 314,34 C330,36 338,24 346,25" fill="none" stroke="#7C3AED" stroke-width="2.4" stroke-linecap="round"/>
+                      <circle cx="314" cy="34" r="4.5" fill="#FFFFFF" stroke="#7C3AED" stroke-width="2.5"/>
+                      <g transform="translate(278, 6)">
+                        <rect width="68" height="18" rx="5" fill="#7C3AED"/>
+                        <text x="34" y="12" text-anchor="middle" font-size="8.8" font-weight="700" fill="#FFFFFF">48 Orders</text>
+                      </g>
+                      <g font-size="8.5" fill="#6B7280" text-anchor="middle">
+                        <text x="24" y="104">Jan</text><text x="88" y="104">Mar</text><text x="152" y="104">May</text><text x="216" y="104">Jul</text><text x="280" y="104">Sep</text><text x="340" y="104">Dec</text>
+                      </g>
+                    </svg>
+                  </div>
+
+                  <div class="hwf-card" style="padding:12px 14px;">
+                    <div class="hwf-card-head" style="margin-bottom:4px;">
+                      <div class="hwf-card-title">Monthly Stamping Activity</div>
+                    </div>
+                    <div class="hwf-legend" style="margin-bottom:6px;">
+                      <span><i style="background:#7C3AED;"></i>Completed</span>
+                      <span><i style="background:rgba(124,58,237,0.18);"></i>Pending / Active</span>
+                    </div>
+                    <div class="hwf-bars" style="height:86px;">
+                      <div class="hwf-bar-col"><div class="hwf-bar-pair" style="height:64px;"><span class="hwf-bar" style="height:32px;background:#7C3AED;"></span><span class="hwf-bar" style="height:14px;background:rgba(124,58,237,0.18);"></span></div><span class="hwf-bar-lbl">Jul</span></div>
+                      <div class="hwf-bar-col"><div class="hwf-bar-pair" style="height:64px;"><span class="hwf-bar" style="height:40px;background:#7C3AED;"></span><span class="hwf-bar" style="height:16px;background:rgba(124,58,237,0.18);"></span></div><span class="hwf-bar-lbl">Aug</span></div>
+                      <div class="hwf-bar-col"><div class="hwf-bar-pair" style="height:64px;"><span class="hwf-bar" style="height:36px;background:#7C3AED;"></span><span class="hwf-bar" style="height:11px;background:rgba(124,58,237,0.18);"></span></div><span class="hwf-bar-lbl">Sep</span></div>
+                      <div class="hwf-bar-col"><div class="hwf-bar-pair" style="height:64px;"><span class="hwf-bar" style="height:48px;background:#7C3AED;"></span><span class="hwf-bar" style="height:14px;background:rgba(124,58,237,0.18);"></span></div><span class="hwf-bar-lbl">Oct</span></div>
+                      <div class="hwf-bar-col"><div class="hwf-bar-pair" style="height:64px;"><span class="hwf-bar" style="height:54px;background:#7C3AED;"></span><span class="hwf-bar" style="height:18px;background:rgba(124,58,237,0.18);"></span></div><span class="hwf-bar-lbl">Nov</span></div>
+                      <div class="hwf-bar-col"><div class="hwf-bar-pair" style="height:64px;"><span class="hwf-bar" style="height:60px;background:#7C3AED;"></span><span class="hwf-bar" style="height:22px;background:rgba(124,58,237,0.18);"></span></div><span class="hwf-bar-lbl">Dec</span></div>
+                    </div>
+                  </div>
+
+                  <div class="hwf-card" style="padding:12px 14px;">
+                    <div class="hwf-card-head" style="margin-bottom:4px;">
+                      <div class="hwf-card-title">Stamping Progress</div>
+                    </div>
+                    <div class="hwf-gauge-wrap" style="margin-top:auto;">
+                      <svg width="176" height="94" viewBox="0 0 200 110" aria-hidden="true">
+                        <path d="M22,94 A78,78 0 0,1 178,94" fill="none" stroke="#EDE9FE" stroke-width="14" stroke-linecap="round"/>
+                        <path d="M22,94 A78,78 0 0,1 172,62" fill="none" stroke="#7C3AED" stroke-width="14" stroke-linecap="round"/>
+                        <text x="100" y="76" text-anchor="middle" font-size="24" font-weight="800" fill="#1F2937">88%</text>
+                        <text x="100" y="92" text-anchor="middle" font-size="11" fill="#6B7280">Completed Rate</text>
+                      </svg>
+                      <div class="hwf-gauge-scale"><span>42 Done</span><span>6 Left</span></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+
+      </div>
+    </div>
+
+    <ul class="hwf-feats is-active" data-hwf-feats="user">
+      <li class="hwf-feat">
+        <div class="hwf-feat-head">
+          <span class="hwf-feat-num">01</span>
+          <span class="hwf-feat-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          </span>
+        </div>
+        <h3>Live Order Status</h3>
+        <p>Track every document from submission, document review, LHDN endorsement to completion, and download your official stamp certificate immediately.</p>
+      </li>
+      <li class="hwf-feat">
+        <div class="hwf-feat-head">
+          <span class="hwf-feat-num">02</span>
+          <span class="hwf-feat-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+          </span>
+        </div>
+        <h3>Instant FPX &amp; Receipts</h3>
+        <p>Pay exact LHDN stamp duty online via FPX or bank transfer with instant official receipts and LHDN MyInvois e-Invoice support.</p>
+      </li>
+      <li class="hwf-feat">
+        <div class="hwf-feat-head">
+          <span class="hwf-feat-num">03</span>
+          <span class="hwf-feat-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+          </span>
+        </div>
+        <h3>7-Year Document Vault</h3>
+        <p>Every signed agreement, official receipt, LHDN e-Invoice, and stamped certificate is securely stored for 7 years and ready anytime.</p>
+      </li>
+      <li class="hwf-feat">
+        <div class="hwf-feat-head">
+          <span class="hwf-feat-num">04</span>
+          <span class="hwf-feat-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+          </span>
+        </div>
+        <h3>Upfront Duty &amp; Alerts</h3>
+        <p>Calculations follow current LHDN STSDS rates with instant email and dashboard updates from submission through completion.</p>
+      </li>
+    </ul>
+
+    <ul class="hwf-feats is-corp" data-hwf-feats="corporate">
+      <li class="hwf-feat">
+        <div class="hwf-feat-head">
+          <span class="hwf-feat-num">01</span>
+          <span class="hwf-feat-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          </span>
+        </div>
+        <h3>Auto-Batched Bulk Upload</h3>
+        <p>Upload 100+ agreements in a single batch; each document automatically creates a tracked order attributed to the submitting staff member.</p>
+      </li>
+      <li class="hwf-feat">
+        <div class="hwf-feat-head">
+          <span class="hwf-feat-num">02</span>
+          <span class="hwf-feat-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          </span>
+        </div>
+        <h3>Master &amp; Staff Sub-Accounts</h3>
+        <p>Add unlimited branch or department logins with mandatory 2FA, role-based access, and centralized company oversight.</p>
+      </li>
+      <li class="hwf-feat">
+        <div class="hwf-feat-head">
+          <span class="hwf-feat-num">03</span>
+          <span class="hwf-feat-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+          </span>
+        </div>
+        <h3>Flexible Billing &amp; Pay Later</h3>
+        <p>Support Pay Later (pay after LHDN endorsement) or Pay First workflows with bulk checkout, official invoices, and LHDN e-Invoice.</p>
+      </li>
+      <li class="hwf-feat">
+        <div class="hwf-feat-head">
+          <span class="hwf-feat-num">04</span>
+          <span class="hwf-feat-ico" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+          </span>
+        </div>
+        <h3>7-Year Corporate Audit Vault</h3>
+        <p>Every company submission, adjudication record, official invoice, and stamp certificate is encrypted and archived for 7 years.</p>
+      </li>
+    </ul>
+  </div>
+
+  <script>
+    (function () {
+      var section = document.getElementById('home-workflow');
+      if (!section) return;
+      var stage = document.getElementById('hwfStage');
+      var buttons = section.querySelectorAll('.hwf-switch-btn');
+      var panels = section.querySelectorAll('.hwf-panel');
+      var featLists = section.querySelectorAll('.hwf-feats');
+
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver(function (entries) {
+          section.classList.toggle('is-inview', entries[0].isIntersecting);
+        }, { threshold: 0.05 }).observe(section);
+      } else {
+        section.classList.add('is-inview');
+      }
+
+      buttons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var mode = btn.getAttribute('data-hwf-mode') === 'corporate' ? 'corporate' : 'user';
+          if (stage) stage.setAttribute('data-mode', mode);
+          buttons.forEach(function (b) {
+            var active = b === btn;
+            b.classList.toggle('is-active', active);
+            b.setAttribute('aria-selected', active ? 'true' : 'false');
+          });
+          panels.forEach(function (p) {
+            p.classList.toggle('is-active', p.getAttribute('data-hwf-panel') === mode);
+          });
+          featLists.forEach(function (fl) {
+            fl.classList.toggle('is-active', fl.getAttribute('data-hwf-feats') === mode);
+          });
+        });
+      });
+    })();
+  </script>
+</section>
+
+
       <!-- FAQ -->
       <section id="faq" class="sec-bordered">
         <div class="wrap">
@@ -2468,22 +5074,722 @@
       </div>
     </div>
 
-    <!-- SUBPAGE: LOGIN -->
-    <div class="sub-page" id="page-login">
-      <div class="login-wrap">
-        <div class="login-card">
-          <a class="logo" onclick="showView('home')" style="margin-bottom:18px;cursor:pointer;">
-            <svg class="logo-mark" viewBox="0 0 26 32" fill="none" stroke="currentColor" stroke-width="2.3"><path d="M15 2L4 17h9l-2 13 11-15h-9l2-13z"/></svg>
-            <span class="logo-text"><span class="brand-title"><span class="le">e</span>Stamp</span><span class="brand-sub">DIGITAL STAMPING</span></span>
-          </a>
-          <h1 style="font-size:24px;margin-bottom:6px;">Log In to User Panel</h1>
-          <p class="sub" style="margin-bottom:20px;">Sign in to track your stamping orders and download stamp slips.</p>
-          <div class="field"><label class="field-lbl">Email address</label><div class="input-group plain"><input type="email" placeholder="name@example.com"></div></div>
-          <div class="field"><label class="field-lbl">Password</label><div class="input-group plain"><input type="password" placeholder="Enter your password"></div></div>
-          <button type="button" class="btn primary" style="width:100%;height:46px;" onclick="alert('Demo login preview only.')">Log In</button>
-          <p style="font-size:13px;color:var(--body-ink);text-align:center;margin:16px 0 0;">New user? <a style="color:var(--orange-ink);font-weight:700;cursor:pointer;" onclick="openStampWizard()">Submit a Document</a></p>
+    <!-- SUBPAGE: LOGIN (Synced from Laravel login.blade.php) -->
+    <div class="sub-page" id="page-login" style="padding:0;background:#FFFFFF;">
+      <style>
+        #page-login { padding:0 !important; }
+        
+  /* Figma-inspired 2-Column Split Login Card */
+  .lg-shell{
+    --lg-bg:#F2F3F6;
+    --lg-surface:#FFFFFF;
+    --lg-ink:#0A0F1C;
+    --lg-muted:#374151;
+    --lg-subtle:#4B5563;
+    --lg-line:#D1D5DB;
+    --lg-accent:#0059FF;
+    --lg-accent-h:#0046CC;
+    --lg-accent-soft:#EFF6FF;
+    --lg-ring:rgba(0,89,255,.12);
+    --lg-panel-a:#0A2558;
+    --lg-panel-b:#06173A;
+    --lg-glow-1:#3B82F6;
+    --lg-glow-2:#60A5FA;
+    min-height:100svh;
+    width:100%;
+    padding:0;
+    margin:0;
+    background:var(--lg-surface);
+    transition:background-color .22s ease;
+  }
+  .lg-shell.is-corporate{
+    --lg-bg:#F4F2FA;
+    --lg-accent:#4C1D95;
+    --lg-accent-h:#3B0764;
+    --lg-accent-soft:#F5F3FF;
+    --lg-ring:rgba(91,33,182,.14);
+    --lg-panel-a:#2E1065;
+    --lg-panel-b:#19083A;
+    --lg-glow-1:#8B5CF6;
+    --lg-glow-2:#C4B5FD;
+  }
+  :root[data-theme="dark"] .lg-shell{
+    --lg-bg:#071326;
+    --lg-surface:#0D1F3C;
+    --lg-ink:#F8FAFC;
+    --lg-muted:#94A3B8;
+    --lg-subtle:#64748B;
+    --lg-line:#1E3A5F;
+    --lg-accent-soft:rgba(59,130,246,.16);
+    --lg-ring:rgba(59,130,246,.22);
+  }
+  :root[data-theme="dark"] .lg-shell.is-corporate{
+    --lg-bg:#0E0A1F;
+    --lg-surface:#171030;
+    --lg-line:#2D2056;
+    --lg-accent:#6D28D9;
+    --lg-accent-h:#5B21B6;
+    --lg-accent-soft:rgba(139,92,246,.18);
+    --lg-ring:rgba(139,92,246,.25);
+  }
+
+  .lg-card{
+    width:100%;
+    max-width:none;
+    min-height:100svh;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    background:var(--lg-surface);
+    border-radius:0;
+    box-shadow:none;
+    overflow:hidden;
+    transition:background-color .2s ease;
+  }
+  :root[data-theme="dark"] .lg-card{
+    box-shadow:none;
+  }
+
+  /* Left Column: Pure Spacious Form Surface */
+  .lg-left{
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+    padding:34px 40px 26px;
+    background:var(--lg-surface);
+    min-width:0;
+  }
+  .lg-brand-row{display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .lg-brand-row .logo{margin:0}
+  .lg-shell.is-corporate .logo-mark,.lg-shell.is-corporate .le{color:#7C3AED}
+
+  .lg-form-wrap{
+    width:100%;
+    max-width:392px;
+    margin:26px auto;
+  }
+  .lg-head h1{
+    margin:0 0 6px;
+    font-size:29px;
+    font-weight:700;
+    letter-spacing:-.025em;
+    color:var(--lg-ink);
+    line-height:1.2;
+  }
+  .lg-head .sub{
+    margin:0 0 22px;
+    font-size:14px;
+    line-height:1.5;
+    color:var(--lg-muted);
+  }
+
+  /* Sleek Rounded Portal Switcher matching Figma Input Radius */
+  .login-tabs{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:4px;
+    padding:4px;
+    border-radius:14px;
+    border:1px solid var(--lg-line);
+    background:var(--lg-surface);
+    margin:0 0 16px;
+  }
+  .login-tab{
+    height:38px;
+    border:0;
+    border-radius:10px;
+    background:transparent;
+    font:inherit;
+    font-size:13px;
+    font-weight:600;
+    color:var(--lg-muted);
+    cursor:pointer;
+    transition:background-color .18s ease,color .18s ease;
+  }
+  .login-tab:hover{color:var(--lg-ink)}
+  .login-tab.active{
+    background:var(--lg-accent-soft);
+    color:var(--lg-accent);
+    font-weight:700;
+  }
+  :root[data-theme="dark"] .login-tab.active{color:#FFFFFF}
+
+  /* Figma Centered Divider */
+  .lg-divider{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    margin:0 0 16px;
+    font-size:11.5px;
+    font-weight:500;
+    color:var(--lg-subtle);
+  }
+  .lg-form-wrap:has(#forgot-form[style*="block"]) .lg-divider{display:none}
+  .lg-divider::before,.lg-divider::after{
+    content:"";
+    flex:1;
+    height:1px;
+    background:var(--lg-line);
+  }
+
+  /* Right-Panel Corporate Benefits (NO dropdown, replaces right carousel in Corporate mode) */
+  .lg-corp-panel{display:none;position:relative;z-index:2;max-width:440px}
+  .lg-shell.is-corporate .lg-right-inner{display:none}
+  .lg-shell.is-corporate .lg-corp-panel{display:grid;gap:22px}
+  .lg-corp-kicker{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.72)}
+  .lg-corp-title{margin:6px 0 8px;font-size:28px;font-weight:700;letter-spacing:-.025em;line-height:1.18;color:#FFFFFF}
+  .lg-corp-desc{margin:0;font-size:14px;line-height:1.6;color:rgba(255,255,255,.8)}
+  .lg-corp-list{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+  .lg-corp-list li{display:flex;align-items:flex-start;gap:11px;font-size:14px;line-height:1.5;color:rgba(255,255,255,.92)}
+  .lg-corp-dot{width:7px;height:7px;border-radius:999px;background:#C4B5FD;flex-shrink:0;margin-top:8px}
+  .lg-corp-actions{display:flex;flex-wrap:wrap;gap:10px;padding-top:4px}
+  .lg-corp-btn{display:inline-flex;align-items:center;justify-content:center;height:42px;padding:0 18px;border-radius:11px;font-size:13px;font-weight:700;text-decoration:none;transition:background-color .16s ease,border-color .16s ease}
+  .lg-corp-btn.wa{background:rgba(52,211,153,.16);color:#A7F3D0;border:1px solid rgba(110,231,183,.38);backdrop-filter:blur(6px)}
+  .lg-corp-btn.wa:hover{background:rgba(52,211,153,.26);border-color:rgba(167,243,208,.68);color:#ECFDF5}
+  .lg-corp-btn.inq{background:rgba(255,255,255,.14);color:#FFFFFF;border:1px solid rgba(255,255,255,.32);backdrop-filter:blur(6px)}
+  .lg-corp-btn.inq:hover{background:rgba(255,255,255,.24);border-color:rgba(255,255,255,.65)}
+
+  /* Figma Signature Tall Rounded Stacked Inputs */
+  .lg-field{
+    position:relative;
+    display:flex;
+    align-items:center;
+    gap:12px;
+    height:58px;
+    padding:0 14px;
+    margin-bottom:12px;
+    border-radius:14px;
+    border:1px solid var(--lg-line);
+    background:var(--lg-surface);
+    transition:border-color .16s ease,box-shadow .16s ease;
+  }
+  .lg-field:focus-within{
+    border-color:var(--lg-accent);
+    box-shadow:0 0 0 3px var(--lg-ring);
+  }
+  .lg-field-ico{
+    width:32px;
+    height:32px;
+    border-radius:999px;
+    border:1px solid var(--lg-line);
+    color:var(--lg-ink);
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    flex-shrink:0;
+  }
+  .lg-field-ico svg{width:15px;height:15px;opacity:1;color:var(--lg-ink)}
+  .lg-field-main{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center}
+  .lg-field-lbl{
+    font-size:10.5px;
+    font-weight:600;
+    color:var(--lg-subtle);
+    line-height:1.15;
+    margin-bottom:2px;
+  }
+  .lg-field input{
+    width:100%;
+    border:0;
+    outline:0;
+    background:transparent;
+    padding:0;
+    font:inherit;
+    font-size:13.5px;
+    font-weight:600;
+    color:var(--lg-ink);
+    line-height:1.3;
+  }
+  .lg-field input:-webkit-autofill,
+  .lg-field input:-webkit-autofill:hover,
+  .lg-field input:-webkit-autofill:focus,
+  .lg-field input:-webkit-autofill:active{
+    -webkit-box-shadow:0 0 0 1000px var(--lg-surface) inset !important;
+    box-shadow:0 0 0 1000px var(--lg-surface) inset !important;
+    -webkit-text-fill-color:var(--lg-ink) !important;
+    caret-color:var(--lg-ink);
+    transition:background-color 9999s ease-in-out 0s;
+  }
+  .lg-field input::placeholder{color:#6B7280;font-weight:400}
+  :root[data-theme="dark"] .lg-field input::placeholder{color:#94A3B8}
+  .lg-valid-dot{
+    width:20px;
+    height:20px;
+    border-radius:999px;
+    background:#10B981;
+    color:#FFFFFF;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    flex-shrink:0;
+    opacity:0;
+    transform:scale(.75);
+    transition:opacity .18s ease,transform .2s cubic-bezier(.34,1.56,.64,1);
+    pointer-events:none;
+  }
+  .lg-valid-dot.is-show{opacity:1;transform:scale(1)}
+
+  .lg-eye-btn{
+    width:30px;
+    height:30px;
+    border:0;
+    border-radius:8px;
+    background:transparent;
+    color:var(--lg-muted);
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    cursor:pointer;
+    flex-shrink:0;
+    transition:color .15s ease,background-color .15s ease;
+  }
+  .lg-eye-btn:hover{color:var(--lg-ink);background:var(--lg-accent-soft)}
+  .lg-eye-btn svg{width:17px;height:17px}
+  .lg-eye-btn .eye-off{display:none}
+  .lg-eye-btn.is-shown .eye-on{display:none}
+  .lg-eye-btn.is-shown .eye-off{display:block}
+
+  /* Options Row */
+  .lg-opts{
+    display:flex;
+    align-items:center;
+    justify-content:flex-end;
+    gap:10px;
+    margin:6px 2px 18px;
+    font-size:12px;
+  }
+  .lg-forgot-link{
+    border:0;
+    background:none;
+    padding:0;
+    font:inherit;
+    font-size:12px;
+    font-weight:600;
+    color:var(--lg-ink);
+    text-decoration:underline;
+    text-underline-offset:2px;
+    cursor:pointer;
+  }
+  .lg-forgot-link:hover{color:var(--lg-accent)}
+
+  /* Primary Full-Width Rounded CTA */
+  .lg-submit-btn{
+    width:100%;
+    height:50px;
+    border:0;
+    border-radius:13px;
+    background:var(--lg-accent);
+    color:#FFFFFF;
+    font:inherit;
+    font-size:14.5px;
+    font-weight:700;
+    cursor:pointer;
+    transition:background-color .16s ease,transform .12s ease;
+  }
+  .lg-submit-btn:hover{background:var(--lg-accent-h)}
+  .lg-submit-btn:active{transform:scale(.99)}
+  .lg-submit-btn:disabled{opacity:.7;cursor:wait}
+
+  /* Messages & Footer Links */
+  .lg-form-wrap .err-msg{
+    margin:0 0 12px;
+    font-size:11.8px;
+    text-align:center;
+    white-space:nowrap;
+  }
+  @media (max-width:440px){
+    .lg-form-wrap .err-msg{white-space:normal;}
+  }
+  .lg-form-wrap .ok-msg{
+    margin:12px 0 0;
+    padding:0;
+    border:0;
+    background:transparent;
+    font-size:13px;
+    font-weight:600;
+    color:#059669;
+    text-align:center;
+  }
+  .lg-signup-row{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:6px;
+    margin-top:16px;
+    padding-top:14px;
+    text-align:center;
+    font-size:12.5px;
+    color:var(--lg-muted);
+  }
+  .lg-signup-row a{
+    color:var(--lg-ink);
+    font-weight:700;
+    text-decoration:underline;
+    text-underline-offset:2px;
+    margin-left:3px;
+  }
+  .lg-signup-row a:hover{color:var(--lg-accent)}
+
+  .lg-legal{
+    text-align:center;
+    font-size:11.5px;
+    line-height:1.55;
+    color:var(--lg-subtle);
+    padding-top:12px;
+  }
+  .lg-legal a{
+    color:var(--lg-ink);
+    font-weight:600;
+    text-decoration:underline;
+    text-underline-offset:2px;
+  }
+  .lg-legal a:hover{color:var(--lg-accent)}
+
+  /* Right Column: Full-Bleed AI eStamp Studio Photography (Individual Blue & Corporate Violet) */
+  .lg-right{
+    position:relative;
+    display:flex;
+    flex-direction:column;
+    justify-content:flex-end;
+    padding:44px 40px 38px;
+    background:#071936;
+    color:#FFFFFF;
+    overflow:hidden;
+    isolation:isolate;
+  }
+  .lg-shell.is-corporate .lg-right{background:#180A33}
+  .lg-right-photo{
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    object-position:center 28%;
+    opacity:0;
+    transition:opacity .38s ease,transform .6s cubic-bezier(.22,1,.36,1);
+    transform:scale(1.02);
+    z-index:0;
+    pointer-events:none;
+    user-select:none;
+  }
+  .lg-right-photo.is-ind{opacity:1;transform:scale(1)}
+  .lg-shell.is-corporate .lg-right-photo.is-ind{opacity:0;transform:scale(1.02)}
+  .lg-shell.is-corporate .lg-right-photo.is-corp{opacity:1;transform:scale(1)}
+  .lg-scrim{
+    position:absolute;
+    inset:0;
+    background:linear-gradient(180deg, rgba(6,20,44,.04) 0%, rgba(6,20,44,.16) 42%, rgba(6,20,44,.86) 100%);
+    pointer-events:none;
+    z-index:1;
+  }
+  .lg-shell.is-corporate .lg-scrim{
+    background:linear-gradient(180deg, rgba(24,10,51,.04) 0%, rgba(24,10,51,.2) 40%, rgba(24,10,51,.88) 100%);
+  }
+
+  .lg-right-inner{position:relative;z-index:2;display:grid;gap:22px}
+  .lg-slide-box{position:relative;min-height:132px}
+  .lg-slide{
+    position:absolute;
+    inset:0;
+    opacity:0;
+    transform:translateY(8px);
+    transition:opacity .3s ease,transform .3s cubic-bezier(.22,1,.36,1);
+    pointer-events:none;
+  }
+  .lg-slide.is-active{position:relative;opacity:1;transform:translateY(0);pointer-events:auto}
+  .lg-quote{
+    margin:0;
+    font-size:20px;
+    font-weight:500;
+    line-height:1.45;
+    letter-spacing:-.015em;
+    color:#FFFFFF;
+  }
+  .lg-meta-row{
+    display:flex;
+    align-items:flex-end;
+    justify-content:space-between;
+    gap:16px;
+  }
+  .lg-attr-title{font-size:15px;font-weight:700;color:#FFFFFF;margin-bottom:2px}
+  .lg-attr-sub{font-size:12.5px;color:rgba(255,255,255,.72)}
+  .lg-controls{display:flex;flex-direction:column;align-items:flex-end;gap:12px}
+  .lg-dots{display:flex;align-items:center;gap:6px}
+  .lg-dot{width:6px;height:6px;border-radius:999px;background:rgba(255,255,255,.35);transition:width .22s ease,background-color .22s ease}
+  .lg-dot.is-active{width:20px;background:#FFFFFF}
+  .lg-arrows{display:flex;align-items:center;gap:8px}
+  .lg-arrow-btn{
+    width:36px;
+    height:36px;
+    border-radius:999px;
+    border:1px solid rgba(255,255,255,.38);
+    background:rgba(255,255,255,.08);
+    color:#FFFFFF;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    cursor:pointer;
+    backdrop-filter:blur(6px);
+    transition:background-color .16s ease,border-color .16s ease;
+  }
+  .lg-arrow-btn:hover{background:rgba(255,255,255,.2);border-color:rgba(255,255,255,.75)}
+
+  @media (max-width:860px){
+    .lg-card{grid-template-columns:1fr;min-height:100svh}
+    .lg-right{display:none}
+    .lg-left{padding:28px 24px 24px;min-height:100svh}
+    .lg-form-wrap{margin:24px auto 18px}
+  }
+  @media (max-width:480px){
+    .lg-shell{padding:0}
+    .lg-card{border-radius:0}
+    .lg-left{padding:22px 18px 20px}
+  }
+
+  #idxLgShell .lg-form-wrap:has(#idx-forgot-form[style*="block"]) .lg-divider{display:none}
+      </style>
+      <div class="lg-shell" id="idxLgShell">
+        <div class="lg-card" id="idxLgCard">
+          <!-- Left Column: Figma Clean White Form Panel -->
+          <div class="lg-left">
+            <div class="lg-brand-row">
+              <a class="logo" onclick="showView('home')" style="cursor:pointer;">
+                <svg class="logo-mark" viewBox="0 0 26 32" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2L4 17h9l-2 13 11-15h-9l2-13z"/></svg>
+                <span class="logo-text"><span class="brand-title"><span class="le">e</span>Stamp</span><span class="brand-sub">DIGITAL STAMPING</span></span>
+              </a>
+            </div>
+
+            <div class="lg-form-wrap">
+              <div class="lg-head">
+                <h1 id="idxLgTitle">Customer Login</h1>
+                <p class="sub" id="idxLgSub">Welcome back! Please enter your details.</p>
+              </div>
+
+              <div class="login-tabs" id="idx-login-tabs" role="tablist" aria-label="Account portal">
+                <button type="button" class="login-tab active" data-idx-lg="individual" role="tab" aria-selected="true" onclick="switchIdxLoginTab('individual')">Individual</button>
+                <button type="button" class="login-tab" data-idx-lg="corporate" role="tab" aria-selected="false" onclick="switchIdxLoginTab('corporate')">Corporate</button>
+              </div>
+
+              <div class="lg-divider"><span>Sign in with email</span></div>
+
+              <form id="idx-login-form" onsubmit="event.preventDefault(); alert('Demo login preview only.');">
+                <div class="lg-field">
+                  <span class="lg-field-ico" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><polyline points="3 7 12 13 21 7"/></svg>
+                  </span>
+                  <div class="lg-field-main">
+                    <label class="lg-field-lbl" for="idxLgEmail">Email address</label>
+                    <input type="email" id="idxLgEmail" name="email" required autocomplete="email" placeholder="name@example.com">
+                  </div>
+                  <span class="lg-valid-dot" id="idx-lg-email-ok" aria-hidden="true">
+                    <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                  </span>
+                </div>
+
+                <div class="lg-field">
+                  <span class="lg-field-ico" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+                  </span>
+                  <div class="lg-field-main">
+                    <label class="lg-field-lbl" for="idxLgPass">Password</label>
+                    <input type="password" id="idxLgPass" name="password" required autocomplete="current-password" placeholder="Min. 8 characters">
+                  </div>
+                  <button type="button" class="lg-eye-btn" id="idx-pw-toggle" aria-label="Show password">
+                    <svg class="eye-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"/><circle cx="12" cy="12" r="3"/></svg>
+                    <svg class="eye-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.94 17.94A10.94 10.94 0 0 1 12 19c-7 0-11-7-11-7a21.77 21.77 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 7 11 7a21.8 21.8 0 0 1-2.16 3.19"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
+                  </button>
+                </div>
+
+                <div class="lg-opts" id="idx-lg-opts-row">
+                  <button type="button" class="lg-forgot-link" id="idx-forgot-open">Forgot password?</button>
+                </div>
+
+                <button type="submit" class="lg-submit-btn" id="idxLgBtn">Sign In</button>
+              </form>
+
+              <form id="idx-forgot-form" style="display:none;" onsubmit="event.preventDefault(); var ok=document.getElementById('idx-fp-ok'); if(ok){ ok.textContent='Demo preview: reset link would be sent from hello@estamp.my.'; ok.style.display='block'; }">
+                <p class="sub" style="margin:0 0 14px; font-size:13px; color:var(--lg-muted); line-height:1.5;">Enter your email address to receive a temporary 15-minute password reset link sent from <strong>hello@estamp.my</strong>.</p>
+                <div class="lg-field">
+                  <span class="lg-field-ico" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><polyline points="3 7 12 13 21 7"/></svg>
+                  </span>
+                  <div class="lg-field-main">
+                    <label class="lg-field-lbl" for="idx-fp-email">Email address</label>
+                    <input type="email" id="idx-fp-email" name="email" required autocomplete="email" placeholder="name@example.com">
+                  </div>
+                </div>
+                <div class="ok-msg" id="idx-fp-ok" style="display:none;"></div>
+                <button type="submit" class="lg-submit-btn" id="idx-fp-submit" style="margin-top:6px;">Send Reset Link</button>
+                <div class="lg-signup-row">
+                  <button type="button" id="idx-forgot-back" style="border:0; background:none; padding:0; font:inherit; font-size:12.5px; font-weight:600; color:var(--lg-ink); text-decoration:underline; cursor:pointer;">Back to Sign In</button>
+                </div>
+              </form>
+
+              <div class="login-foot lg-signup-row">
+                <span id="idxLgFootLabel">New user?</span>
+                <a id="idxLgFootLink" href="javascript:void(0)" onclick="openStampWizard()">Submit a Document</a>
+              </div>
+            </div>
+
+            <div class="lg-legal">
+              By logging in, you agree to our <a href="javascript:void(0)" onclick="openLegalModal('terms')">Terms of Service</a> and <a href="javascript:void(0)" onclick="openLegalModal('privacy')">Privacy Policy</a>.
+            </div>
+          </div>
+
+          <!-- Right Column: Full-Bleed AI eStamp Studio Photography -->
+          <aside class="lg-right" aria-label="About eStamp Digital Stamping">
+            <img src="public/images/login-individual.webp" alt="" class="lg-right-photo is-ind" decoding="async" />
+            <img src="public/images/login-corporate.webp" alt="" class="lg-right-photo is-corp" decoding="async" loading="lazy" />
+            <span class="lg-scrim" aria-hidden="true"></span>
+
+            <div class="lg-corp-panel" aria-label="Master Corporate Account Benefits">
+              <div>
+                <span class="lg-corp-kicker">Master Corporate Portal</span>
+                <h2 class="lg-corp-title">Built for teams stamping at scale.</h2>
+                <p class="lg-corp-desc">Manage bulk submissions, staff access, and billing from one dedicated workspace.</p>
+              </div>
+              <ul class="lg-corp-list">
+                <li><span class="lg-corp-dot" aria-hidden="true"></span><span>Bulk document upload &mdash; split into separate orders automatically</span></li>
+                <li><span class="lg-corp-dot" aria-hidden="true"></span><span>Shared multi-staff / branch dashboard with Master User control</span></li>
+                <li><span class="lg-corp-dot" aria-hidden="true"></span><span>Custom corporate service fees &amp; credit payment terms</span></li>
+                <li><span class="lg-corp-dot" aria-hidden="true"></span><span>Google Authenticator 2FA protection for all accounts</span></li>
+              </ul>
+              <div class="lg-corp-actions">
+                <a href="https://wa.me/60194589417?text=Hi%20eStamp%20team%2C%20I%20would%20like%20to%20inquire%20about%20a%20Master%20Corporate%20Account." target="_blank" rel="noopener noreferrer" class="lg-corp-btn wa">WhatsApp Admin</a>
+                <a href="javascript:void(0)" onclick="showView('help')" class="lg-corp-btn inq">Inquire for Account</a>
+              </div>
+            </div>
+
+            <div class="lg-right-inner">
+              <div class="lg-slide-box" id="idxLgSlideBox">
+                <div class="lg-slide is-active" data-idx-slide="0">
+                  <p class="lg-quote">&ldquo;Every agreement calculated accurately, submitted to LHDN cleanly, and archived for seven years &mdash; built for speed and audit readiness.&rdquo;</p>
+                </div>
+                <div class="lg-slide" data-idx-slide="1">
+                  <p class="lg-quote">&ldquo;Upload tenancy, service, or loan agreements from phone or desktop and track every status update in real time.&rdquo;</p>
+                </div>
+                <div class="lg-slide" data-idx-slide="2">
+                  <p class="lg-quote">&ldquo;Built for high-volume teams with bulk uploads, shared multi-staff dashboards, custom corporate fees, and 2FA protection.&rdquo;</p>
+                </div>
+              </div>
+
+              <div class="lg-meta-row">
+                <div>
+                  <div class="lg-attr-title" id="idxLgSlideTitle">eStamp.my</div>
+                  <div class="lg-attr-sub" id="idxLgSlideSub">Digital LHDN Stamping Malaysia</div>
+                </div>
+
+                <div class="lg-controls">
+                  <div class="lg-dots" aria-hidden="true">
+                    <span class="lg-dot is-active" data-idx-dot="0"></span>
+                    <span class="lg-dot" data-idx-dot="1"></span>
+                    <span class="lg-dot" data-idx-dot="2"></span>
+                  </div>
+                  <div class="lg-arrows">
+                    <button type="button" class="lg-arrow-btn" id="idxLgSlidePrev" aria-label="Previous highlight">
+                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+                    </button>
+                    <button type="button" class="lg-arrow-btn" id="idxLgSlideNext" aria-label="Next highlight">
+                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </aside>
         </div>
       </div>
+      <script>
+        function switchIdxLoginTab(mode) {
+          var isCorp = mode === 'corporate';
+          var shell = document.getElementById('idxLgShell');
+          var card = document.getElementById('idxLgCard');
+          if (shell) shell.classList.toggle('is-corporate', isCorp);
+          if (card) card.classList.toggle('is-corporate', isCorp);
+          document.querySelectorAll('[data-idx-lg]').forEach(function (b) {
+            var active = b.getAttribute('data-idx-lg') === mode;
+            b.classList.toggle('active', active);
+            b.setAttribute('aria-selected', active ? 'true' : 'false');
+          });
+          var titleEl = document.getElementById('idxLgTitle');
+          var subEl = document.getElementById('idxLgSub');
+          var btnEl = document.getElementById('idxLgBtn');
+          var footLbl = document.getElementById('idxLgFootLabel');
+          var footLnk = document.getElementById('idxLgFootLink');
+          if (titleEl) titleEl.textContent = isCorp ? 'Corporate Portal Login' : 'Customer Login';
+          if (subEl) subEl.textContent = isCorp ? 'Sign in with your Master Corporate or staff credentials.' : 'Welcome back! Please enter your details.';
+          if (btnEl) btnEl.textContent = isCorp ? 'Sign In to Corporate Portal' : 'Sign In';
+          if (footLbl) footLbl.textContent = isCorp ? 'Need a corporate account?' : 'New user?';
+          if (footLnk) {
+            footLnk.textContent = isCorp ? 'Inquire Here' : 'Submit a Document';
+            footLnk.setAttribute('onclick', isCorp ? "showView('help')" : "openStampWizard()");
+          }
+        }
+
+        (function () {
+          var emailIn = document.getElementById('idxLgEmail');
+          var emailOk = document.getElementById('idx-lg-email-ok');
+          function syncEmailValid() {
+            if (!emailIn || !emailOk) return;
+            var v = emailIn.value.trim();
+            emailOk.classList.toggle('is-show', /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v));
+          }
+          if (emailIn) {
+            emailIn.addEventListener('input', syncEmailValid);
+            syncEmailValid();
+          }
+
+          var pwToggle = document.getElementById('idx-pw-toggle');
+          var pwIn = document.getElementById('idxLgPass');
+          if (pwToggle && pwIn) {
+            pwToggle.addEventListener('click', function () {
+              var showing = pwIn.type === 'text';
+              pwIn.type = showing ? 'password' : 'text';
+              pwToggle.classList.toggle('is-shown', !showing);
+              pwToggle.setAttribute('aria-label', showing ? 'Show password' : 'Hide password');
+            });
+          }
+
+          var loginForm = document.getElementById('idx-login-form');
+          var forgotForm = document.getElementById('idx-forgot-form');
+          var forgotOpen = document.getElementById('idx-forgot-open');
+          var forgotBack = document.getElementById('idx-forgot-back');
+          var fpOk = document.getElementById('idx-fp-ok');
+          if (forgotOpen && forgotForm && loginForm) {
+            forgotOpen.addEventListener('click', function () {
+              loginForm.style.display = 'none';
+              forgotForm.style.display = 'block';
+              if (fpOk) fpOk.style.display = 'none';
+            });
+          }
+          if (forgotBack && forgotForm && loginForm) {
+            forgotBack.addEventListener('click', function () {
+              forgotForm.style.display = 'none';
+              loginForm.style.display = '';
+            });
+          }
+
+          var slides = document.querySelectorAll('.lg-slide[data-idx-slide]');
+          var dots = document.querySelectorAll('.lg-dot[data-idx-dot]');
+          var tEl = document.getElementById('idxLgSlideTitle');
+          var sEl = document.getElementById('idxLgSlideSub');
+          var prev = document.getElementById('idxLgSlidePrev');
+          var next = document.getElementById('idxLgSlideNext');
+          var meta = [
+            { t: 'eStamp.my', s: 'Digital LHDN Stamping Malaysia' },
+            { t: 'Transparent Tracking', s: 'Standard & Express Turnaround' },
+            { t: 'Master Corporate', s: 'B2B Bulk Stamping Workspace' }
+          ];
+          var idx = 0;
+          function showSlide(n) {
+            idx = (n + meta.length) % meta.length;
+            slides.forEach(function (el, i) { el.classList.toggle('is-active', i === idx); });
+            dots.forEach(function (el, i) { el.classList.toggle('is-active', i === idx); });
+            if (tEl) tEl.textContent = meta[idx].t;
+            if (sEl) sEl.textContent = meta[idx].s;
+          }
+          if (prev) prev.addEventListener('click', function () { showSlide(idx - 1); });
+          if (next) next.addEventListener('click', function () { showSlide(idx + 1); });
+        })();
+      </script>
     </div>
 
     <footer>
@@ -2494,8 +5800,8 @@
               <svg class="logo-mark" viewBox="0 0 26 32" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2L4 17h9l-2 13 11-15h-9l2-13z"/></svg>
               <span class="logo-text"><span class="brand-title"><span class="le">e</span>Stamp</span><span class="brand-sub">DIGITAL STAMPING</span></span>
             </a>
-            <p style="font-weight:700;color:var(--charcoal)">ESTAMP SERVICES (202503288707)</p>
-            <p>B2-2-3, Solaris Dutamas, No. 1, Jalan Dutamas 1,<br>50480 Kuala Lumpur, Wilayah Persekutuan</p>
+            <p style="font-weight:700;color:var(--charcoal)">JDK NEXUS SDN. BHD.<br><span style="font-weight:500;font-size:12.5px;color:#64748b;">202601053390 (1715485-T)</span></p>
+            <p>BZ40, Bazaar Primawalk, Jalan Prima 1,<br>Taman Puchong Prima, 47100 Puchong, Selangor</p>
             <p style="margin-bottom:6px"><a href="tel:0194589417">Tel: 019-458 9417</a></p>
             <p style="font-size:12.5px; margin-bottom:12px; line-height:1.6;">
               Document Inquiry: support@estamp.my<br>
@@ -2527,8 +5833,7 @@
         </div>
         <div class="legal">Note: eStamp is a privately operated and independent technology platform, and has no affiliation, endorsement, or representation from the Government of Malaysia or any of its agencies, including the Inland Revenue Board of Malaysia (LHDN). This platform facilitates user access to the stamp duty stamping process through integration with, or links to, systems authorised by the relevant authorities (including the LHDN stamping system and valid related portals, where applicable) through authorised and licensed channels. eStamp does not issue stamp certificates itself and is not responsible for the assessment, issuance, or validity of stamp duty, which remains under the jurisdiction of the relevant authorities. Users are advised to exercise their own judgment and use this service carefully. Use of this service is subject to our Terms of Use and Privacy Policy.</div>
         <div class="foot-bar">
-          <span>&copy; 2026 eStamp Services</span>
-          <a onclick="openLegalModal('privacy')">Privacy notice</a>
+          <span>&copy; 2026 JDK Nexus Sdn. Bhd.</span>
           <span>Clear rates. Fast filing. Compliant stamping.</span>
         </div>
       </div>
@@ -2650,20 +5955,19 @@
 
       <div class="stamp-workspace">
         <div class="stamp-workspace-in">
-          <div class="stamp-ws-bar">
-            <a class="ws-back-link" onclick="showView('home')">&larr; Back to Home</a>
-            <div class="step-kicker" id="st-kicker">1 / 3 &middot; DOCUMENT DETAILS</div>
-          </div>
-          <div class="prog-track" id="st-prog-wrap"><div class="prog-fill" id="st-prog"></div></div>
-
           <div class="stamp-surface">
             <div class="st-wizard-grid">
             <div class="st-wizard-main">
+              <div class="stamp-ws-bar">
+                <a class="ws-back-link" onclick="showView('home')">&larr; Back to Home</a>
+                <div class="step-kicker" id="st-kicker">1 / 3 &middot; DOCUMENT DETAILS</div>
+              </div>
+              <div class="prog-track" id="st-prog-wrap"><div class="prog-fill" id="st-prog"></div></div>
             <!-- STEP 1 -->
             <div class="stamp-step active" data-step="1">
               <div id="st-cart-box" style="display:none; margin-bottom:18px; padding:14px 16px; border-radius:10px; background:#F8FAFC; border:1px solid #E2E8F0;">
                 <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-                  <span style="font-size:11.5px; font-weight:700; text-transform:uppercase; letter-spacing:.06em; color:#111827;">Added Stamps (<span id="st-cart-count">0</span>)</span>
+                  <span style="font-size:11.5px; font-weight:700; text-transform:uppercase; letter-spacing:.06em; color:#111827;">Order List (<span id="st-cart-count">0</span>)</span>
                   <span style="font-size:12px; font-weight:700; color:#0339B8;" id="st-cart-subtotal">RM 0.00</span>
                 </div>
                 <div id="st-cart-items" style="display:grid; gap:8px;"></div>
@@ -2749,22 +6053,13 @@
               <h2>Applicant Details</h2>
               <p class="sub">Enter your contact details for your official LHDN stamp slip and receipt.</p>
 
-              <div class="field">
-                <label class="field-lbl">Account type <span class="req">*</span></label>
-                <div id="st-acct-toggle" style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
-                  <button type="button" class="btn primary" data-acct="individual" style="height:42px;">Individual User</button>
-                  <button type="button" class="btn" data-acct="corporate" style="height:42px;">Corporate User</button>
-                </div>
-              </div>
-
-              <div class="field" id="st-company-wrap" style="display:none;">
-                <label class="field-lbl" for="st-company">Company name <span class="req">*</span></label>
-                <div class="input-group plain"><input type="text" id="st-company" placeholder="e.g. Acme Holdings Sdn Bhd"></div>
-              </div>
+              <input type="hidden" id="st-account-type" value="individual">
+              <input type="hidden" id="st-company" value="">
 
               <div class="field">
-                <label class="field-lbl" for="st-name">Full name <span class="req">*</span></label>
-                <div class="input-group plain"><input type="text" id="st-name" placeholder="e.g. John Doe"></div>
+                <label class="field-lbl" for="st-name">Individual / Company Name <span class="req">*</span></label>
+                <div class="input-group plain"><input type="text" id="st-name" placeholder="e.g. John Doe or Acme Holdings Sdn Bhd"></div>
+                <div class="help-hint" style="margin-top:4px; font-size:11.5px; color:var(--body-ink);">This name will appear directly on your official receipt and invoice.</div>
               </div>
 
               <div class="field">
@@ -2818,7 +6113,7 @@
                   <div style="display:grid; gap:9px; font-size:13px;">
                     <div style="display:flex; justify-content:space-between; gap:10px; align-items:center;"><span style="color:#616772;">Bank</span><strong style="color:#1F2937;">Maybank Berhad</strong></div>
                     <div style="display:flex; justify-content:space-between; gap:10px; align-items:center;"><span style="color:#616772;">Account no.</span><span style="display:inline-flex; align-items:center; gap:8px;"><strong style="color:#1F2937; font-variant-numeric:tabular-nums;">5142 0899 1234</strong><button type="button" onclick="var b=this; navigator.clipboard?.writeText('514208991234').then(function(){ b.textContent='Copied'; setTimeout(function(){ b.textContent='Copy'; }, 1600); });" style="font-size:11.5px; font-weight:600; color:#0059FF; background:#FFFFFF; border:1px solid #BFDBFE; border-radius:7px; padding:3px 10px; cursor:pointer;">Copy</button></span></div>
-                    <div style="display:flex; justify-content:space-between; gap:10px; align-items:center;"><span style="color:#616772;">Account name</span><strong style="color:#1F2937;">eStamp Digital Services</strong></div>
+                    <div style="display:flex; justify-content:space-between; gap:10px; align-items:center;"><span style="color:#616772;">Account name</span><strong style="color:#1F2937;">JDK NEXUS SDN. BHD.</strong></div>
                     <div style="display:flex; justify-content:space-between; gap:10px; align-items:center; padding-top:10px; border-top:1px solid #E2E8F0;"><span style="color:#616772; font-weight:500;">Amount to transfer</span><strong id="st-bank-amt-due" style="color:#032278; font-family:var(--display); font-size:16px; font-weight:800;">RM 30.00</strong></div>
                   </div>
                   <div style="margin-top:14px; padding:14px; border-radius:12px; background:#FFFFFF; border:1px solid #E2E8F0; text-align:center;">
@@ -3177,6 +6472,9 @@
         document.querySelectorAll(".links a[data-nav]").forEach(function (a) {
           a.classList.toggle("active", a.getAttribute("data-nav") === name);
         });
+        var hdr = document.getElementById("site-header");
+        if (hdr) hdr.setAttribute("data-home", name === "home" ? "1" : "0");
+        if (typeof window.__syncDemoHeaderLogin === "function") window.__syncDemoHeaderLogin();
       }
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
@@ -3683,10 +6981,10 @@ var DOC_PAGES = {"tenancy-agreement":{"slug":"tenancy-agreement","type":"sewa","
       var b = document.getElementById("legal-body");
       if (type === "privacy") {
         t.textContent = "Privacy Policy";
-        b.innerHTML = "<p><strong>1. Data Collection:</strong> eStamp Digital Stamping collects your name, email address, phone number, identification details (NRIC/SSM/TIN), and uploaded documents solely to process LHDN stamp duty adjudication and e-Invoice issuance.</p><p><strong>2. Document Confidentiality:</strong> All uploaded agreements and supporting files are encrypted in transit and stored securely with restricted access.</p><p><strong>3. Third-Party Sharing:</strong> Necessary details are transmitted only to Lembaga Hasil Dalam Negeri Malaysia (LHDN / MyInvois) and authorised payment gateways (CHIP) to complete your transaction.</p>";
+        b.innerHTML = "<p><strong>1. Data Collection:</strong> JDK NEXUS SDN. BHD. collects your name, email address, phone number, identification details (NRIC/SSM/TIN), and uploaded documents solely to process LHDN stamp duty adjudication and e-Invoice issuance.</p><p><strong>2. Document Confidentiality &amp; 7-Year LHDN Retention:</strong> All uploaded agreements and stamp certificates are stored privately with restricted access and archived for 7 years in accordance with LHDN statutory retention requirements.</p><p><strong>3. Third-Party Sharing:</strong> Necessary details are transmitted only to Lembaga Hasil Dalam Negeri Malaysia (LHDN / MyInvois) and authorised payment gateways (CHIP) to complete your transaction.</p><p><strong>4. Contact &amp; Rights:</strong> For document inquiries contact <a href=\"mailto:support@estamp.my\">support@estamp.my</a>, for billing contact <a href=\"mailto:billing@estamp.my\">billing@estamp.my</a>, or for general matters contact <a href=\"mailto:hello@estamp.my\">hello@estamp.my</a>.</p>";
       } else {
         t.textContent = "Terms and Conditions";
-        b.innerHTML = "<p><strong>1. Service Scope:</strong> eStamp assists in preparing, submitting, and managing LHDN stamp duty applications and official LHDN e-Invoice requests on your behalf.</p><p><strong>2. Accuracy of Information:</strong> You are responsible for ensuring all agreement details, signing dates, amounts, and taxpayer details are accurate.</p><p><strong>3. Fees &amp; Penalties:</strong> Total payable includes LHDN stamp duty, processing fees, applicable late stamping penalties (>30 days from signing date), and additional certified copies.</p>";
+        b.innerHTML = "<p><strong>1. Service Scope:</strong> JDK NEXUS SDN. BHD. assists in preparing, submitting, and managing LHDN stamp duty applications and official LHDN e-Invoice requests on your behalf.</p><p><strong>2. Accuracy of Information:</strong> You are responsible for ensuring all agreement details, signing dates, amounts, and taxpayer details (NRIC/TIN/SSM) are accurate. Incorrect declarations may incur LHDN penalties or e-Invoice rejection.</p><p><strong>3. Fees &amp; Penalties:</strong> Total payable includes LHDN stamp duty, processing fees, applicable late stamping penalties (&gt;30 days from signing date), and additional certified copies.</p><p><strong>4. Payments &amp; Refunds:</strong> Payments are processed via CHIP. Processing fees are non-refundable once submission to LHDN has commenced.</p>";
       }
       m.style.display = "flex";
     }
@@ -3849,29 +7147,13 @@ var DOC_PAGES = {"tenancy-agreement":{"slug":"tenancy-agreement","type":"sewa","
         setStep(2);
       });
 
-      document.querySelectorAll("#st-acct-toggle button").forEach(function (b) {
-        b.addEventListener("click", function () {
-          acctType = b.getAttribute("data-acct");
-          document.querySelectorAll("#st-acct-toggle button").forEach(function (x) {
-            x.className = x === b ? "btn primary" : "btn";
-          });
-          document.getElementById("st-company-wrap").style.display = acctType === "corporate" ? "block" : "none";
-        });
-      });
-
       document.getElementById("st-back2").addEventListener("click", function () { setStep(1); });
       document.getElementById("st-next2").addEventListener("click", function () {
-        var comp = document.getElementById("st-company").value.trim();
         var nm = document.getElementById("st-name").value.trim();
         var em = document.getElementById("st-email").value.trim();
         var ph = document.getElementById("st-phone").value.trim();
         var dial = document.getElementById("st-cc-dial").textContent.trim();
         var err = document.getElementById("st-err2");
-        if (acctType === "corporate" && !comp) {
-          err.textContent = "Please enter your company name.";
-          err.classList.add("show");
-          return;
-        }
         if (!nm) {
           err.textContent = "Please enter your full name.";
           err.classList.add("show");
@@ -4162,6 +7444,33 @@ var DOC_PAGES = {"tenancy-agreement":{"slug":"tenancy-agreement","type":"sewa","
           if (mEl) mEl.textContent = pad2(Math.floor((secsLeft % 3600) / 60));
           if (sEl) sEl.textContent = pad2(secsLeft % 60);
         }, 1000);
+      })();
+
+      (function initDemoHeaderLoginToggle() {
+        var header = document.getElementById("site-header");
+        var loginBtn = document.getElementById("nav-login-btn");
+        if (!header || !loginBtn) return;
+        function setVisible(show) {
+          loginBtn.classList.toggle("is-visible", show);
+          if (show) {
+            loginBtn.removeAttribute("aria-hidden");
+            loginBtn.removeAttribute("tabindex");
+          } else {
+            loginBtn.setAttribute("aria-hidden", "true");
+            loginBtn.setAttribute("tabindex", "-1");
+          }
+        }
+        function syncLoginBtn() {
+          if (header.getAttribute("data-home") !== "1") { setVisible(true); return; }
+          var hero = document.querySelector("#top .hero");
+          if (!hero) { setVisible(true); return; }
+          var headerH = header.offsetHeight || 72;
+          setVisible(hero.getBoundingClientRect().bottom <= headerH + 8);
+        }
+        window.__syncDemoHeaderLogin = syncLoginBtn;
+        window.addEventListener("scroll", syncLoginBtn, { passive: true });
+        window.addEventListener("resize", syncLoginBtn, { passive: true });
+        syncLoginBtn();
       })();
 
       document.addEventListener("click", function () {
